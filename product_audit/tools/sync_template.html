@@ -45,10 +45,22 @@ async function call(tool,input){const r=await mcp.callTool(SV,tool,input,{cache:
 const digits=s=>String(s||'').replace(/\D/g,'');
 async function lookup(x){
   const seen=new Map();
+  const isHit=p=>x.skus.includes(p.sku)||(digits(p.gtin)&&digits(p.gtin).replace(/^0+/,'')===x.barcode.replace(/^0+/,''));
+  // 1) بحث مباشر بالـSKU (بحث الكلمات في سلة لا يطابق SKU ولا GTIN)
+  for(const sku of [...new Set(x.skus)]){
+    try{
+      const r=await call('products_sku_get',{sku});
+      const d=find(r,'data');const p=Array.isArray(d)?d[0]:d;
+      if(p&&p.id&&isHit(p))return p;
+    }catch(e){
+      if(e&&['not_granted','needs_reauth','server_not_connected','consent_required','capability_disabled','rate_limited'].includes(e.code))throw e;
+    }
+  }
+  // 2) احتياطي: بحث بالكلمات
   for(const kw of [x.barcode,'MNT-R'+x.n]){
     const r=await call('products_list',{keyword:kw,per_page:10});
     for(const p of (find(r,'data')||[])){seen.set(p.id,p)}
-    const hit=[...seen.values()].find(p=>x.skus.includes(p.sku)||(digits(p.gtin)&&digits(p.gtin).replace(/^0+/,'')===x.barcode.replace(/^0+/,'')));
+    const hit=[...seen.values()].find(isHit);
     if(hit)return hit;
   }
   return null;
@@ -95,8 +107,10 @@ async function one(x){
         }
       }
     }
+  }else if(x.old){
+    throw new Error('غير موجود في المتجر بحسب SKU/GTIN، ولن يُنشأ لأنه من منتجات المتجر القديمة. تحقق منه يدوياً.');
   }else{
-    const set=['description','categories','weight','weight_type','require_shipping','quantity','metadata_title','metadata_description','sku','status'];
+    const set=['description','weight','weight_type','require_shipping','quantity','metadata_title','metadata_description','sku','status'];
     const inp={name:x.name,price:x.price,product_type:'product',sku:'MNT-'+x.barcode.replace(/^0+/,''),description:x.description,weight:500,weight_type:'g',require_shipping:true,quantity:x.qty,metadata_title:x.mt,metadata_description:x.md,status:'hidden',set};
     if(x.gtin){inp.gtin=x.gtin;set.push('gtin')}
     const r=await call('products_create',inp);const id=find(r,'id');if(!id)throw new Error('create: '+JSON.stringify(r).slice(0,300));
