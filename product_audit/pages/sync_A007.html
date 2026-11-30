@@ -43,6 +43,17 @@ function chips(){$('chips').replaceChildren(...Object.entries({'محدَّث':C.
 function find(o,k){if(!o||typeof o!=='object')return;if(k in o)return o[k];for(const v of Object.values(o)){const r=find(v,k);if(r!==undefined)return r}}
 async function call(tool,input){const r=await mcp.callTool(SV,tool,input,{cache:false});let p=r.payload??r.structuredContent;if(p===undefined){const t=(r.content||[]).find(b=>b.type==='text');if(t){try{p=JSON.parse(t.text)}catch{p=t.text}}}return p}
 const digits=s=>String(s||'').replace(/\D/g,'');
+const BR={};const normB=t=>String(t||'').toLowerCase().replace(/[^a-z0-9\u0600-\u06ff]/g,'');
+async function resolveBrands(){
+  const names=[...new Set(Q.map(x=>x.brand).filter(Boolean))];let ok=0;const miss=[];
+  for(const b of names){
+    try{const r=await call('products_list',{keyword:b,per_page:10});
+      for(const p of (find(r,'data')||[])){if(p.brand&&p.brand.id&&normB(p.brand.name)===normB(b)){BR[b]=p.brand.id;ok++;break}}
+      if(!BR[b])miss.push(b);
+    }catch(e){miss.push(b);if(e&&e.code==='rate_limited')await sleep(e.retryAfterMs||15000)}
+  }
+  log('الماركات: ربط '+ok+' من '+names.length+(miss.length?' | بلا ماركة في المتجر (تُنشأ من لوحة سلة ثم أعد التشغيل): '+miss.join('، '):''),miss.length?'warn':'ok');
+}
 async function lookup(x){
   const seen=new Map();
   const isHit=p=>x.skus.includes(p.sku)||(digits(p.gtin)&&digits(p.gtin).replace(/^0+/,'')===x.barcode.replace(/^0+/,''));
@@ -76,6 +87,7 @@ function diff(x,p){
   if(Number(pr)!==x.price){u.price=x.price;ch.push('price')}
   if(Number(p.quantity)!==x.qty){u.quantity=x.qty;ch.push('quantity')}
   if(x.gtin&&p.gtin!==x.gtin){u.gtin=x.gtin;ch.push('gtin')}
+  if(x.brand&&BR[x.brand]&&!(p.brand&&p.brand.id===BR[x.brand])){u.brand_id=BR[x.brand];ch.push('brand_id')}
   return {u,ch,oldPrice:pr};
 }
 async function one(x){
@@ -113,6 +125,7 @@ async function one(x){
     const set=['description','weight','weight_type','require_shipping','quantity','metadata_title','metadata_description','sku','status'];
     const inp={name:x.name,price:x.price,product_type:'product',sku:'MNT-'+x.barcode.replace(/^0+/,''),description:x.description,weight:500,weight_type:'g',require_shipping:true,quantity:x.qty,metadata_title:x.mt,metadata_description:x.md,status:'hidden',set};
     if(x.gtin){inp.gtin=x.gtin;set.push('gtin')}
+    if(x.brand&&BR[x.brand]){inp.brand_id=BR[x.brand];set.push('brand_id')}
     const r=await call('products_create',inp);const id=find(r,'id');if(!id)throw new Error('create: '+JSON.stringify(r).slice(0,300));
     res.id=Number(id);res.found='created';res.result='created';res.changed=['all'];res.hasImage=false;res.newPrice=x.price;
   }
@@ -129,6 +142,7 @@ async function run(){
   $('go').disabled=true;$('stop').disabled=false;stop=false;
   try{db=await claude.use('db');mcp=await claude.use('mcp')}catch(e){}
   if(!db||!mcp){log('الصفحة لا تصل إلى سلة أو إلى الحفظ. افتحها من claude.ai وأنت مسجّل الدخول.','bad');$('go').disabled=false;return}
+  try{await resolveBrands()}catch(e){log('تعذر ربط الماركات: '+((e&&e.message)||e),'warn')}
   for(let i=0;i<Q.length&&!stop;i++){
     const x=Q[i];$('pb').style.width=((i+1)/Q.length*100)+'%';$('st').textContent=(i+1)+' / '+Q.length;
     try{const r=await one(x);
