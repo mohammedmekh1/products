@@ -33,7 +33,7 @@ button:focus-visible{outline:3px solid var(--fg);outline-offset:2px}
 </main>
 <script type="application/json" id="q">__DATA__</script>
 <script>
-const Q=JSON.parse(document.getElementById('q').textContent),B='__BATCH__',SV='sallaclaude';
+const Q=JSON.parse(document.getElementById('q').textContent),B='__BATCH__',SV='sallaclaude',DBK='sync'+B+'r2';
 const $=id=>document.getElementById(id);$('cnt').textContent='عدد المنتجات في هذه الصفحة: '+Q.length;
 let stop=false,db=null,mcp=null,redo=false;const C={updated:0,noop:0,created:0,fail:0,skipped:0};
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -79,7 +79,7 @@ function diff(x,p){
   return {u,ch,oldPrice:pr};
 }
 async function one(x){
-  const ref=db.doc('sync'+B+'/n'+x.n);const snap=await wr(()=>ref.get());const st=snap.exists?snap.data():{};
+  const ref=db.doc(DBK+'/n'+x.n);const snap=await wr(()=>ref.get());const st=snap.exists?snap.data():{};
   if(st.done&&!(redo&&st.error))return 'skip';
   let p=await lookup(x),res={n:x.n,name:x.name,at:Date.now()};
   if(p){
@@ -134,7 +134,7 @@ async function run(){
     try{const r=await one(x);
       if(r==='skip')C.skipped++;else if(r==='noop'){C.noop++;log('= '+x.n+' بلا تغيير: '+x.name)}else if(r==='created'){C.created++;log('+ '+x.n+' أُنشئ: '+x.name,'ok')}else{C.updated++;log((r==='updated'?'✓ ':'؟ ')+x.n+' '+x.name,r==='updated'?'ok':'warn')}}
     catch(e){C.fail++;const m=(e&&(e.code?e.code+': ':'')+(e.message||e))||'';log('✗ '+x.n+' '+x.name+' — '+m,'bad');
-      try{const ref=db.doc('sync'+B+'/n'+x.n);const s=await wr(()=>ref.get());await wr(()=>ref.set({...(s.exists?s.data():{n:x.n,name:x.name}),error:String(m).slice(0,300),done:false}))}catch{}
+      try{const ref=db.doc(DBK+'/n'+x.n);const s=await wr(()=>ref.get());await wr(()=>ref.set({...(s.exists?s.data():{n:x.n,name:x.name}),error:String(m).slice(0,300),done:false}))}catch{}
       if(e&&['not_granted','needs_reauth','server_not_connected','consent_required','capability_disabled'].includes(e.code)){log('توقف: يلزم منح الإذن لموصل سلة.','warn');break}
       if(e&&e.code==='rate_limited'){await sleep(e.retryAfterMs||20000);i--;C.fail--;continue}}
     chips();await sleep(300);
