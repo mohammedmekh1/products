@@ -2,7 +2,7 @@
 {
 "n": 781,
 "name": "غارنييه ألترا دوكس شامبو بماء العنب للشعر الجاف 400 مل",
-"brand": "Garnier",
+"brand": "غارنييه",
 "intro": "شامبو غارنييه ألترا دوكس بماء العنب Garnier Ultra Doux Grape Water Shampoo، عبوة 400 مل مخصصة للشعر الجاف، يمنح الشعر شعوراً بالنعومة والانتعاش مع كل غسلة.",
 "info": [
 [
@@ -76,7 +76,7 @@
 {
 "n": 782,
 "name": "غارنييه ألترا دوكس شامبو بماء العنب 200 مل",
-"brand": "Garnier",
+"brand": "غارنييه",
 "intro": "شامبو Garnier Ultra Doux بماء العنب Grape Shampoo بحجم 200 مل، عبوة صغيرة عملية لتجربة الخط أو لحملها في السفر والنادي الرياضي.",
 "info": [
 [
@@ -150,7 +150,7 @@
 {
 "n": 783,
 "name": "غارنييه ألترا دوكس شامبو بماء العنب 600 مل",
-"brand": "Garnier",
+"brand": "غارنييه",
 "intro": "شامبو Garnier Ultra Doux بخلاصة العنب Grape Shampoo عبوة اقتصادية 600 مل، يناسب الاستخدام العائلي المتكرر ويمنح الشعر نظافة ونعومة.",
 "info": [
 [
@@ -224,7 +224,7 @@
 {
 "n": 784,
 "name": "غارنييه ألترا دوكس بلسم بخلاصة العنب 360 مل",
-"brand": "Garnier",
+"brand": "غارنييه",
 "intro": "بلسم Garnier Ultra Doux بخلاصة العنب Grape Moisture Conditioner بحجم 360 مل، خطوة التنعيم التي تلي الشامبو لتسهل التمشيط وتمنح الشعر ملمساً أنعم.",
 "info": [
 [
@@ -297,8 +297,8 @@
 },
 {
 "n": 785,
-"name": "لوريال باريس إلفيف شامبو Collagen Lifter 400 مل",
-"brand": "L'Oreal Paris",
+"name": "لوريال باريس إلفيف شامبو كولاجين ليفتر 400 مل",
+"brand": "لوريال باريس",
 "intro": "شامبو لوريال باريس إلفيف كولاجين ليفتر L'Oréal Paris Elvive Collagen Lifter Shampoo بحجم 400 مل، موجه للشعر الرقيق ويمنحه مظهراً أكثر كثافة وانتفاخاً عند الجذور.",
 "info": [
 [
@@ -371,8 +371,8 @@
 },
 {
 "n": 786,
-"name": "لوريال باريس إلفيف شامبو Collagen Lifter 600 مل",
-"brand": "L'Oreal Paris",
+"name": "لوريال باريس إلفيف شامبو كولاجين ليفتر 600 مل",
+"brand": "لوريال باريس",
 "intro": "شامبو L'Oréal Paris Elvive Collagen Lifter الحجم العائلي 600 مل، لمن تريد عبوة كبيرة من شامبو الكولاجين المخصص للشعر الرقيق.",
 "info": [
 [
@@ -445,8 +445,8 @@
 },
 {
 "n": 787,
-"name": "غارنييه كولور ناتشرالز صبغة شعر 6.31 Caramel Chestnut Blonde",
-"brand": "Garnier",
+"name": "غارنييه كولور ناتشرالز صبغة شعر 6.31 كراميل كستنائي بلوند",
+"brand": "غارنييه",
 "intro": "صبغة شعر غارنييه كولور ناتشورالز Garnier Color Naturals بدرجة 6.31 Caramel Chestnut Blonde، درجة شقراء كستنائية دافئة مناسبة لمن تفضل لوناً دافئاً هادئاً.",
 "info": [
 [
@@ -519,8 +519,8 @@
 },
 {
 "n": 788,
-"name": "غارنييه كولور ناتشرالز صبغة شعر 7.31 Caramel Toffee Blonde",
-"brand": "Garnier",
+"name": "غارنييه كولور ناتشرالز صبغة شعر 7.31 كراميل توفي بلوند",
+"brand": "غارنييه",
 "intro": "صبغة شعر غارنييه كولور ناتشورالز Garnier Color Naturals بدرجة 7.31 Caramel Toffee Blonde، درجة شقراء بنبرة كراميل وتوفي دافئة للشعر.",
 "info": [
 [
@@ -593,8 +593,8 @@
 },
 {
 "n": 789,
-"name": "غارنييه كولور ناتشرالز صبغة شعر 8.31 Honey Blonde",
-"brand": "Garnier",
+"name": "غارنييه كولور ناتشرالز صبغة شعر 8.31 عسل بلوند",
+"brand": "غارنييه",
 "intro": "صبغة شعر غارنييه كولور ناتشورالز Garnier Color Naturals بدرجة 8.31 Honey Blonde، درجة شقراء عسلية فاتحة بنبرة دافئة.",
 "info": [
 [
@@ -667,8 +667,8 @@
 },
 {
 "n": 790,
-"name": "بورجوا أحمر شفاه Rouge Velvet The 01",
-"brand": "Bourjois",
+"name": "بورجوا أحمر شفاه روج مخملي ذا 01",
+"brand": "بورجوا",
 "intro": "أحمر شفاه بورجوا روج فيلفت ذا ليبستيك Bourjois Rouge Velvet The Lipstick بالدرجة 01، درجة معروفة بالرقم ضمن تشكيلة Rouge Velvet.",
 "info": [
 [
@@ -741,8 +741,8 @@
 },
 {
 "n": 791,
-"name": "بورجوا أحمر شفاه Rouge Velvet The 13 Nohalicious",
-"brand": "Bourjois",
+"name": "بورجوا أحمر شفاه روج مخملي ذا 13 نوهاليشس",
+"brand": "بورجوا",
 "intro": "أحمر شفاه بورجوا روج فيلفت ذا ليبستيك Bourjois Rouge Velvet The Lipstick بالدرجة 13 Nohalicious، درجة نيود دافئة تظهر ضمن التشكيلة باسم Nohalicious.",
 "info": [
 [
@@ -815,8 +815,8 @@
 },
 {
 "n": 792,
-"name": "بورجوا أحمر شفاه Rouge Velvet The 20 Plum Royal",
-"brand": "Bourjois",
+"name": "بورجوا أحمر شفاه روج مخملي ذا 20 البرقوق رويال",
+"brand": "بورجوا",
 "intro": "أحمر شفاه بورجوا روج فيلفت ذا ليبستيك Bourjois Rouge Velvet The Lipstick بالدرجة 20 Plum Royal، درجة بنبرة البرقوق تُعرف باسم Plum Royal.",
 "info": [
 [
@@ -888,8 +888,8 @@
 },
 {
 "n": 794,
-"name": "بورجوا أحمر شفاه Rouge Velvet The 26 French Opera",
-"brand": "Bourjois",
+"name": "بورجوا أحمر شفاه روج مخملي ذا 26 الفرنسي أوبرا",
+"brand": "بورجوا",
 "intro": "أحمر شفاه بورجوا روج فيلفت ذا ليبستيك Bourjois Rouge Velvet The Lipstick بالدرجة 26 French Opera، درجة معروفة باسم French Opera عند الموزعين.",
 "info": [
 [
@@ -962,7 +962,7 @@
 {
 "n": 793,
 "name": "ويلا موس نيو ويف لتنعيم الشعر وحمايته 200 مل",
-"brand": "Wella",
+"brand": "ويلا",
 "intro": "موس تصفيف Wella New Wave Smoothing Mousse بحجم 200 مل، رغوة تصفيف خفيفة لتنعيم الشعر وتنظيم مظهره مع حماية أثناء التصفيف.",
 "info": [
 [
@@ -1036,8 +1036,8 @@
 },
 {
 "n": 795,
-"name": "بورجوا ماسكارا Twist Up The Volume بفرشاة تويست",
-"brand": "Bourjois",
+"name": "بورجوا ماسكارا تويست آب ذا فوليوم بفرشاة",
+"brand": "بورجوا",
 "intro": "ماسكارا Bourjois Twist Up The Volume بفرشاة التويست ذات الوضعين، لرموش أكثر طولاً وكثافة في خطوة واحدة.",
 "info": [
 [
@@ -1110,8 +1110,8 @@
 },
 {
 "n": 797,
-"name": "بورجوا ماسكارا Twist Up The Volume بالفرشاة المزدوجة",
-"brand": "Bourjois",
+"name": "بورجوا ماسكارا تويست آب ذا فوليوم بالفرشاة المزدوجة",
+"brand": "بورجوا",
 "intro": "ماسكارا Bourjois Twist Up The Volume، ماسكارا سوداء تعطي الرموش امتداداً وتباعداً ثم حجماً بوضعي الفرشاة المزدوجة.",
 "info": [
 [
@@ -1184,8 +1184,8 @@
 },
 {
 "n": 798,
-"name": "بورجوا ماسكارا Twist Up The Volume Ultra Black",
-"brand": "Bourjois",
+"name": "بورجوا ماسكارا تويست آب ذا فوليوم ألترا أسود",
+"brand": "بورجوا",
 "intro": "ماسكارا Bourjois Twist Up The Volume بدرجة Ultra Black، سواد مكثف مع فرشاة بلاستيكية بوضعين لرموش أكثر حضوراً.",
 "info": [
 [
@@ -1258,8 +1258,8 @@
 },
 {
 "n": 796,
-"name": "ريميل لندن كونسيلر Multi-Tasker 070 Honey",
-"brand": "Rimmel London",
+"name": "ريميل لندن كونسيلر متعدد المهام 070 عسل",
+"brand": "ريميل لندن",
 "intro": "كونسيلر ريميل لندن مالتي تاسكر Rimmel London Multi-Tasker Concealer بالدرجة 070 Honey، كونسيلر سائل لإخفاء العيوب وإضاءة منطقة تحت العين.",
 "info": [
 [
@@ -1336,8 +1336,8 @@
 },
 {
 "n": 799,
-"name": "بورجوا كريم أساس Healthy Mix Clean Radiant 52W Vanilla 30 مل",
-"brand": "Bourjois",
+"name": "بورجوا كريم أساس هيلثي ميكس كلين راديانت 52دبليو فانيليا 30 مل",
+"brand": "بورجوا",
 "intro": "كريم أساس بورجوا هيلثي ميكس Bourjois Healthy Mix Clean Radiant Foundation بالدرجة 52W Vanilla، كريم أساس نباتي المظهر المشرق بعبوة 30 مل.",
 "info": [
 [
@@ -1414,8 +1414,8 @@
 },
 {
 "n": 800,
-"name": "بورجوا كريم أساس Healthy Mix Clean Radiant 50 Rose Ivory 30 مل",
-"brand": "Bourjois",
+"name": "بورجوا كريم أساس هيلثي ميكس كلين راديانت 50 روز عاجي 30 مل",
+"brand": "بورجوا",
 "intro": "كريم أساس بورجوا هيلثي ميكس Bourjois Healthy Mix Clean Radiant Foundation بالدرجة 50 Rose Ivory، كريم أساس نباتي المظهر المشرق بعبوة 30 مل.",
 "info": [
 [
