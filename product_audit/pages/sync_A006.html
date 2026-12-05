@@ -132,7 +132,7 @@ async function one(x){
   if(x.images&&x.images.length&&res.id&&!res.hasImage){
     let have=Number(st.imgsAdded||0);res.imgsAdded=have;
     for(let i=have;i<x.images.length;i++){
-      try{await call('product_image_add',{product:res.id,image_url:x.images[i],alt:(x.alt||x.name).slice(0,200),main:(!res.hasImage&&i===0),sort:i+1});res.imgsAdded=i+1}
+      try{await call('product_image_add',{product:res.id,image_url:x.images[i]});res.imgsAdded=i+1}
       catch(e){res.imgError=String((e&&e.message)||e).slice(0,200);break}
     }
   }
