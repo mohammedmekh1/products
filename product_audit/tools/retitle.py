@@ -91,7 +91,8 @@ def retitle(x):
     # when the type is compound/has a complement (كريم للجسم ... من بالمرز) or the brand and the next word both start with ب
     simple=(typ_phrase in MULTI) or (len(typ_phrase.split())==1)
     clash=bool(brand) and brand.startswith('ب') and tail.startswith('ب')
-    if brand and simple and not clash: new=' '.join(p for p in (typ_phrase,brand,tail) if p)
+    short=len(tail.split())<=2   # owner rule 5 Dec (2): brand goes right after the type only for a short name; otherwise 'من <brand>' at the end
+    if brand and simple and short and not clash: new=' '.join(p for p in (typ_phrase,brand,tail) if p)
     elif brand: new=' '.join(p for p in (typ_phrase,tail,'من',brand) if p); flags.append('min-form')
     else: new=' '.join(p for p in (typ_phrase,tail) if p)
     if not brand: flags.append('no-brand')

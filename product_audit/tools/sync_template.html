@@ -33,7 +33,7 @@ button:focus-visible{outline:3px solid var(--fg);outline-offset:2px}
 </main>
 <script type="application/json" id="q">__DATA__</script>
 <script>
-const Q=JSON.parse(document.getElementById('q').textContent),B='__BATCH__',SV='sallaclaude',DBK='sync'+B+'r4';
+const Q=JSON.parse(document.getElementById('q').textContent),B='__BATCH__',SV='sallaclaude',DBK='sync'+B+'r5';
 const $=id=>document.getElementById(id);$('cnt').textContent='عدد المنتجات في هذه الصفحة: '+Q.length;
 let stop=false,db=null,mcp=null,redo=false;const C={updated:0,noop:0,created:0,fail:0,skipped:0};
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -86,6 +86,7 @@ function diff(x,p){
   const pr=p.price&&typeof p.price==='object'?p.price.amount:p.price;
   if(Number(pr)!==x.price){u.price=x.price;ch.push('price')}
   if(Number(p.quantity)!==x.qty){u.quantity=x.qty;ch.push('quantity')}
+  if(p.weight!==undefined&&p.weight!==null&&!(Number(p.weight)>0)){u.weight=200;u.weight_type='g';ch.push('weight')}
   if(x.gtin&&p.gtin!==x.gtin){u.gtin=x.gtin;ch.push('gtin')}
   if(x.brand&&BR[x.brand]&&!(p.brand&&p.brand.id===BR[x.brand])){u.brand_id=BR[x.brand];ch.push('brand_id')}
   return {u,ch,oldPrice:pr};
@@ -123,7 +124,7 @@ async function one(x){
     throw new Error('غير موجود في المتجر بحسب SKU/GTIN، ولن يُنشأ لأنه من منتجات المتجر القديمة. تحقق منه يدوياً.');
   }else{
     const set=['description','weight','weight_type','require_shipping','quantity','metadata_title','metadata_description','sku','status'];
-    const inp={name:x.name,price:x.price,product_type:'product',sku:'MNT-'+x.barcode.replace(/^0+/,''),description:x.description,weight:500,weight_type:'g',require_shipping:true,quantity:x.qty,metadata_title:x.mt,metadata_description:x.md,status:'hidden',set};
+    const inp={name:x.name,price:x.price,product_type:'product',sku:'MNT-'+x.barcode.replace(/^0+/,''),description:x.description,weight:200,weight_type:'g',require_shipping:true,quantity:x.qty,metadata_title:x.mt,metadata_description:x.md,status:'hidden',set};
     if(x.gtin){inp.gtin=x.gtin;set.push('gtin')}
     if(x.brand&&BR[x.brand]){inp.brand_id=BR[x.brand];set.push('brand_id')}
     const r=await call('products_create',inp);const id=find(r,'id');if(!id)throw new Error('create: '+JSON.stringify(r).slice(0,300));
