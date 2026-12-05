@@ -1,6 +1,6 @@
-"""Make a Salla-ready product image: square 1000x1000, white (or light-gray) background, product centered ~88% of the frame, JPEG q85 (<=300KB).
+"""Make a Salla-ready product image: square 1200x1200, white (or light-gray) background, product centered ~88% of the frame, JPEG q90 (<=450KB).
 usage: python3 product_audit/tools/process_image.py <input file or https url> <output.jpg> [--gray]
-Rejects (exit code 2, message on stderr) images that are too small (<500px on the shorter side), mostly dark/colored backdrops, or heavy transparency issues.
+Rejects (exit code 2, message on stderr) images that are too small (<600px on the shorter side), mostly dark/colored backdrops, or heavy transparency issues.
 It cannot detect logos/watermarks/people: look at the result (contact sheet) before using it."""
 import sys,io,os,urllib.request
 from PIL import Image,ImageChops,ImageOps
@@ -15,7 +15,7 @@ def run(src,dst,gray=False):
     if im.mode in ('RGBA','LA','P'):
         im=im.convert('RGBA'); base=Image.new('RGBA',im.size,bg+(255,)); base.alpha_composite(im); im=base
     im=im.convert('RGB')
-    if min(im.size)<500: raise SystemExit(f'REJECT small {im.size}')
+    if min(im.size)<600: raise SystemExit(f'REJECT small {im.size}')
     # trim near-uniform margins around the product
     diff=ImageChops.difference(im,Image.new('RGB',im.size,im.getpixel((2,2))))
     box=diff.point(lambda p:255 if p>18 else 0).getbbox()
@@ -24,12 +24,12 @@ def run(src,dst,gray=False):
     # background must be light: sample corners
     corners=[im.getpixel(p) for p in ((0,0),(im.width-1,0),(0,im.height-1),(im.width-1,im.height-1))]
     # (after trimming corners are product edges, so judge on original border instead)
-    w,h=im.size; scale=880/max(w,h); im=im.resize((max(1,int(w*scale)),max(1,int(h*scale))),Image.LANCZOS)
-    canvas=Image.new('RGB',(1000,1000),bg); canvas.paste(im,((1000-im.width)//2,(1000-im.height)//2))
-    q=88
+    w,h=im.size; scale=1056/max(w,h); im=im.resize((max(1,int(w*scale)),max(1,int(h*scale))),Image.LANCZOS)
+    canvas=Image.new('RGB',(1200,1200),bg); canvas.paste(im,((1200-im.width)//2,(1200-im.height)//2))
+    q=90
     while True:
         buf=io.BytesIO(); canvas.save(buf,'JPEG',quality=q,optimize=True,progressive=True)
-        if buf.tell()<=300_000 or q<=60: break
+        if buf.tell()<=450_000 or q<=60: break
         q-=4
     os.makedirs(os.path.dirname(dst) or '.',exist_ok=True); open(dst,'wb').write(buf.getvalue())
     return buf.tell()

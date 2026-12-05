@@ -1,0 +1,41 @@
+<title>مزامنة دفعة صور pilot1</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* layout: single column work log; palette: cool paper + teal ink */
+:root{--bg:#f2f5f6;--card:#fff;--fg:#17242a;--muted:#587078;--accent:#0b6e7a;--on-accent:#fff;--line:#d9e2e5;--ok:#1b7f4a;--bad:#b3261e;--warn:#955f00;--chip:#e7eff1}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a1e;--card:#172429;--fg:#e4eef1;--muted:#93aab1;--accent:#4cc3d1;--on-accent:#06262b;--line:#27393f;--ok:#62d492;--bad:#ff8f86;--warn:#e6b955;--chip:#1f3238;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1a1e;--card:#172429;--fg:#e4eef1;--muted:#93aab1;--accent:#4cc3d1;--on-accent:#06262b;--line:#27393f;--ok:#62d492;--bad:#ff8f86;--warn:#e6b955;--chip:#1f3238;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:Tahoma,system-ui,sans-serif;direction:rtl;padding-block:28px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:760px;margin:0 auto;display:grid;gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;display:grid;gap:12px;min-width:0}
+h1{font-size:20px;margin:0}p{margin:0;color:var(--muted);line-height:1.8}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{font:inherit;font-size:15px;background:var(--accent);color:var(--on-accent);border:0;border-radius:8px;padding:10px 16px;cursor:pointer}
+button:disabled{opacity:.5;cursor:default}button.sec{background:transparent;color:var(--fg);border:1px solid var(--line)}
+button:focus-visible{outline:3px solid var(--fg);outline-offset:2px}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden}.bar>i{display:block;height:100%;background:var(--accent);width:0}
+.stats{font-variant-numeric:tabular-nums;color:var(--muted)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{background:var(--chip);border-radius:999px;padding:4px 12px;font-size:13px;font-variant-numeric:tabular-nums}
+#log{max-height:440px;overflow:auto;font-size:13px;line-height:1.7;display:grid;gap:2px;min-width:0}
+.ok{color:var(--ok)}.bad{color:var(--bad)}.warn{color:var(--warn)}
+</style>
+<main><div class="card"><h1>إضافة صور pilot1</h1><p>لكل منتج: يتحقق من خلوّه من الصورة ثم يضيف الصورة. لا يستبدل أي صورة.</p>
+<div class="row"><button id="go" type="button">ابدأ</button></div><div class="stats" id="st">جاهز.</div></div><div class="card"><div id="log"></div></div></main>
+<script type="application/json" id="q">[{"n": 114, "id": 1377910290, "url": "https://raw.githubusercontent.com/mohammedmekh1/products/claude/adoring-darwin-2ctyd2/product_audit/images/files/114_52336909298.jpg", "alt": "جل تثبيت وتصفيف الشعر من جوت تو بي"}, {"n": 150, "id": 872098883, "url": "https://raw.githubusercontent.com/mohammedmekh1/products/claude/adoring-darwin-2ctyd2/product_audit/images/files/150_77315003019.jpg", "alt": "بوماد بوميد لتصفيف الشعر من داكس"}, {"n": 274, "id": 1086478266, "url": "https://raw.githubusercontent.com/mohammedmekh1/products/claude/adoring-darwin-2ctyd2/product_audit/images/files/274_745604461962.jpg", "alt": "مورد القدمين بحجر القرمز من إكسا"}, {"n": 310, "id": 607513278, "url": "https://raw.githubusercontent.com/mohammedmekh1/products/claude/adoring-darwin-2ctyd2/product_audit/images/files/310_745604463430.jpg", "alt": "مرطب شفاه بنكهة قريب فروت من إكسا"}, {"n": 311, "id": 440245388, "url": "https://raw.githubusercontent.com/mohammedmekh1/products/claude/adoring-darwin-2ctyd2/product_audit/images/files/311_745604463447.jpg", "alt": "مرطب شفاه بنكهة فانيلا من إكسا"}]</script>
+<script>
+const Q=JSON.parse(document.getElementById('q').textContent),SV='sallaclaude',$=id=>document.getElementById(id);let mcp=null,db=null;
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+async function wr(fn){for(let i=0;i<4;i++){try{return await fn()}catch(e){if(i===3||!/unavailable|temporar/i.test(String((e&&e.message)||e)))throw e;await sleep(1500*(i+1))}}}
+function find(o,k){if(!o||typeof o!=='object')return;if(k in o)return o[k];for(const v of Object.values(o)){const r=find(v,k);if(r!==undefined)return r}}
+async function call(tool,input){const r=await mcp.callTool(SV,tool,input,{cache:false});let p=r.payload??r.structuredContent;if(p===undefined){const t=(r.content||[]).find(b=>b.type==='text');if(t){try{p=JSON.parse(t.text)}catch{p=t.text}}}return p}
+function log(t,c){const d=document.createElement('div');d.textContent=t;if(c)d.className=c;$('log').prepend(d)}
+async function run(){let ok=0,skip=0,bad=0;db=await claude.use('db');mcp=await claude.use('mcp');
+ for(const x of Q){const ref=db.doc('imgpilot1/n'+x.n);const s=await ref.get();if(s.exists&&s.data().done){skip++;continue}
+  try{const g=await call('products_get',{product:x.id});const p=find(g,'data')||g;
+   if(p.main_image||(p.images&&p.images.length)||p.thumbnail){await ref.set({done:true,result:'has_image'});skip++;log(x.n+' له صورة؛ تخطّي','warn');continue}
+   try{await call('product_image_add',x.alt?{product:x.id,image_url:x.url,alt:x.alt}:{product:x.id,image_url:x.url})}catch(e1){await call('product_image_add',{product:x.id,image_url:x.url})}
+   await ref.set({done:true,result:'added'});ok++;log(x.n+' أُضيفت','ok')}
+  catch(e){bad++;await ref.set({done:false,error:String((e&&e.message)||e).slice(0,150)});log(x.n+' خطأ: '+String((e&&e.message)||e).slice(0,80),'bad')}
+  $('st').textContent='أُضيفت '+ok+' | تخطّي '+skip+' | أخطاء '+bad+' من '+Q.length}}
+$('go').onclick=()=>{$('go').disabled=true;run()};
+</script>
