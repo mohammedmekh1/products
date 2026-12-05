@@ -1,162 +1,182 @@
-"""Owner rules 5 Dec (audit phase): name consistency (title/info/intro/merchant), features filter, drop brand_note, new FAQ bank, re-render.
-usage: python3 product_audit/tools/fix_content.py [A001 A002 ...]   (default: all). Run after retitle.py+fix_titles.py+apply_titles.py"""
-import json,glob,re,sys
+"""Content rebuild from pristine fields (data/content_orig/orig_fields.json) + current names/brands. Idempotent.
+Rules (owner, 5 Dec): name first once; no Latin (except SPF/UV/PA/pH, codes, info brand); no source/store mentions; type-specific FAQ and tips;
+no claims like '16 hours' (instructions kept); broken sentences repaired by clause removal or dropped; 1800-3000 chars (1500-1800 logged).
+usage: python3 product_audit/tools/fix_content.py   (run after retitle/fix_titles/apply_titles)"""
+import json,glob,re,sys,csv,collections
 sys.path.insert(0,'product_audit/tools')
 import render_desc as R
 from retitle import BRAND_FIX
 from tips_bank import T as TIPS, SHADE
 BREN=json.load(open('product_audit/data/brands_en.json'))
-KEEP_UP=re.compile(r'^[A-Z]{1,4}$')
+ORIG=json.load(open('product_audit/data/content_orig/orig_fields.json'))
 SZ=re.compile(r'\s[–-]\s(\d.*)$')
+PRE='على|في|من|إلى|عن|مع|ب|ل|بين|حتى|و|أو|التي|الذي|لـ|ذات|ذو|هذا|هذه|ال|عند|خلال|ضد|حول'
+BRK=re.compile(r'(?:^|\s)(?:'+PRE+r')\s*[.،,؟!]|\b(?:على|في|من|إلى|عن|مع)\s+(?:دون|على|في|من|إلى|عن|مع)\b|\b(\S{3,})\s+\1\b')
+SRC=re.compile(r'أمازون|المتاجر|متاجر|متجر|الموزع|بحسب ما|حسب ما|وفق ما|المصدر|الموقع الرسمي|موقع الشركة|التجزئة|الصفحة الرسمية')
+NUMCL=re.compile(r'\d+\s*(?:ساعة|ساعات|يوماً|يوما|أيام|أسبوع|أسابيع)|(?:ساعة|ساعات)\s*\d+|طوال اليوم|ليوم كامل')
+INSTR=re.compile(r'اختبار|حساسية|قبل|بعد|انتظر|اترك|يُترك|يترك|كل |مرة|بين|تجربة')
+LATW=re.compile(r"(?<![\w\u0621-\u064A])[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ'’&.\-]*(?:\s+[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ'’&.\-]*)*(?![\w\u0621-\u064A])")
+ACR={'AHA':'إيه إتش إيه','BHA':'بي إتش إيه','BB':'بي بي','CC':'سي سي','PDRN':'بي دي آر إن','NAD':'إن إيه دي','AA':'إيه إيه'}
+STATS=collections.Counter(); HOURS=[]
+def al(w): return w[2:] if w.startswith('ال') and len(w)>3 else w
 def first(s,mx=200):
     s=re.sub(r'\s+',' ',str(s)).strip(); m=re.match(r'(.+?[.!؟])(\s|$)',s)
     t=m.group(1) if m and len(m.group(1))>=25 else s
     return t[:mx].rstrip()
-CLS=[('lips',r'شفاه|روج|ملمع'),('eyes',r'ماسكارا|آيلاينر|ظلال|حواجب|رموش|كحل|عيون'),('face',r'كونسيلر|كريم أساس|بودرة|هايلايتر|أحمر خدود|برايمر|باليت|مكياج|فاونديشن'),
-('sun',r'واقي شمس|حماية من الشمس'),('oral',r'أسنان|معجون|غسول فم|خيط'),('deo',r'عرق|رول أون|تعرق'),('hair',r'شعر|شامبو|بلسم|فروة|صبغة'),('perf',r'كولونيا|عطر|معطر'),
-('body',r'جسم|استحمام|صابون|شاور|مقشر'),('skin',r'سيروم|كريم|لوشن|غسول|ماء ميسيلار|بشرة|وجه|محلول|مرطب')]
-Q={'lips':('كيف أضع المنتج على الشفاه؟','ما الذي أنتبه له عند استخدامه؟','لمن يناسب هذا المنتج؟','ما حجم العبوة؟'),
-'eyes':('كيف أطبّقه حول العينين؟','هل من تنبيه عند الاستخدام؟','لمن يناسب هذا المنتج؟','ما حجم العبوة؟'),
-'face':('كيف أضعه على الوجه؟','ما الذي يجب الانتباه إليه؟','لمن يناسب هذا المنتج؟','ما حجم العبوة؟'),
-'sun':('كيف أضع واقي الشمس؟','هل هناك تنبيه عند الاستخدام؟','لمن يناسب هذا المنتج؟','كم حجم العبوة؟'),
-'oral':('كيف أستخدمه للعناية بالفم والأسنان؟','هل هناك تنبيه عند الاستخدام؟','لمن يناسب هذا المنتج؟','ما حجم العبوة؟'),
-'deo':('كيف أستخدمه تحت الإبط؟','هل هناك تنبيه عند الاستخدام؟','لمن يناسب هذا المنتج؟','كم حجم العبوة؟'),
-'hair':('كيف أستخدمه على الشعر؟','هل هناك تنبيه عند الاستخدام؟','لمن يناسب هذا المنتج؟','كم حجم العبوة؟'),
-'perf':('كيف أستخدمه؟','هل هناك تنبيه عند الاستخدام؟','لمن يناسب هذا المنتج؟','كم حجم العبوة؟'),
-'body':('كيف أستخدمه للجسم؟','هل هناك تنبيه عند الاستخدام؟','لمن يناسب هذا المنتج؟','ما حجم العبوة؟'),
-'skin':('كيف أضيفه إلى روتين البشرة؟','ما الذي يجب الانتباه إليه؟','لمن يناسب هذا المنتج؟','ما حجم العبوة؟'),
-'other':('كيف أستخدم المنتج؟','هل هناك تنبيه عند الاستخدام؟','لمن يناسب هذا المنتج؟','ما حجم العبوة؟')}
-def cls(x):
-    t=x['name']
-    for k,p in CLS:
-        if re.search(p,t): return k
-    return 'other'
-BADF=re.compile(r'^(حجم|الحجم|عبوة|بحجم|الدرجة|من خط|للوجه والجسم|مناسب للوجه والجسم)|أطباء|كما ورد|بحسب اسم|[A-Za-z]{3,}|\d+(?:[.,]\d+)?\s*(?:مل|جم|جرام|غرام|غ|لتر|قطعة|ظرف)')
-def feats(x):
-    out=[]
-    for f in x.get('features',[]):
-        f=re.sub(r'\s+',' ',f).strip()
-        if BADF.search(f) or len(f)<18 or f.count(' ')<2: continue
-        if R.BAD.search(f): continue
-        out.append(f)
-    return out if len(out)>=3 else []
-CNT={}
-def faq(x):
-    c=cls(x); q=Q[c]; info=dict((k.strip(),v) for k,v in x['info'])
-    size=str(info.get('الحجم','')).strip()
-    wh=x.get('whom') or ['']
-    a=[first(x.get('usage',''))or 'اتبع طريقة الاستخدام المذكورة في الوصف.', first(x.get('caution','')) or 'اقرأ ما على العبوة وتوقف عن الاستخدام عند ظهور تهيج.', first(wh[0]) , f'يأتي بحجم {size}.' if size else '']
-    out=[[q[i],a[i]] for i in range(4) if a[i] and not (i==1 and CNT.get(a[i],0)>3) and not (i==2 and CNT.get(a[i],0)>3)]
-    if len(out)<3:
-        u=re.sub(r'\s+',' ',str(x.get('usage',''))).strip(); sents=[t.strip() for t in re.split(r'(?<=[.!؟])\s+',u) if len(t.strip())>=20]
-        if len(sents)>1: out.append(['هل هناك خطوة إضافية عند الاستخدام؟',sents[1][:220]])
-    if len(out)<3 and info.get('النوع'): out.append(['ما نوع هذا المنتج؟',f"هو {info['النوع']} من {x.get('brand') or 'الماركة'}."])
-    if len(out)<3 and len(wh)>1 and wh[1]: out.append(['هل يصلح لحالات أخرى؟',first(wh[1])])
-    return out[:4]
-LAT=re.compile(r"(?<![\w\u0600-\u06FF])[A-Za-z][A-Za-z'’&.\-]*(?:\s+[A-Za-z][A-Za-z'’&.\-]*)*(?![\w\u0600-\u06FF])")
-def dlat(t):
+def brand_sub(t,x):
+    ar=(x.get('brand') or '').strip(); ar=BRAND_FIX.get(ar,ar); en=BREN.get(ar,'')
+    oi=dict((k.strip(),v) for k,v in ORIG[str(x['n'])]['info']).get('العلامة التجارية','')
+    for e in {en,re.sub(r'[\u0621-\u064A()]+',' ',str(oi)).strip()}:
+        if e and ar:
+            pat=r'\s*'.join(re.escape(w) for w in e.split())
+            t=re.sub(r'(?<![A-Za-z])'+pat+r'(?![A-Za-z])',ar,t,flags=re.I)
+    return t
+def dlat(t,x=None):
+    t=str(t)
+    if x is not None: t=brand_sub(t,x)
+    for k,v in ACR.items(): t=re.sub(r'(?<![A-Za-z])'+k+r'(?![A-Za-z])',v,t)
     def rep(m):
         r=m.group(0)
-        if re.search(r'\d',r) or (r.upper()==r and len(r.replace(' ',''))<=4): return r
+        if re.search(r'\d',r): return r
+        ws=r.split()
+        if all(len(w)==1 or w.upper() in('SPF','UV','UVA','UVB','PA','PH') for w in ws): return r
         return ' '
-    t=LAT.sub(rep,str(t))
-    t=re.sub(r'\(\s*\)|\[\s*\]','',t); t=re.sub(r'\s+([،.؟!:])',r'\1',t); t=re.sub(r'([(])\s+',r'\1',t); t=re.sub(r'\s+([)])',r'\1',t)
-    t=re.sub(r'،\s*،','،',t); t=re.sub(r'\s+',' ',t).strip(); t=re.sub(r'^[،\-–\s]+','',t)
+    t=LATW.sub(rep,t)
+    t=re.sub(r'\(\s*\)|\[\s*\]','',t); t=re.sub(r'\s+([،.؟!:])',r'\1',t); t=re.sub(r'\(\s+','(',t); t=re.sub(r'\s+\)',')',t)
+    t=re.sub(r'[،,]\s*[،,]','،',t); t=re.sub(r'\.{2,}','.',t); t=re.sub(r'\s+',' ',t).strip(); t=re.sub(r'^[،\-–:\s]+','',t)
     return t
-NUMCL=re.compile(r'\d+\s*(?:ساعة|ساعات|يوماً|يوما|أيام|أسبوع|أسابيع)|(?:ساعة|ساعات)\s*\d+|24\s*ساعة|ليوم كامل|طوال اليوم')
-def dclaim(t):
-    sents=re.split(r'(?<=[.!؟])\s+',str(t)); keep=[z for z in sents if not NUMCL.search(z)]
-    return ' '.join(keep).strip()
-CLAIMLOG=[]
-import check_text as CT
-def dbroken(t):
-    t=re.sub(r'\.{2,}','.',str(t))
-    ss=re.split(r'(?<=[.!؟])\s+',t); keep=[z for z in ss if not any(b.search(z if z.rstrip()[-1:] in '.!؟' else z+'.') for b in CT.BRK) and (z.rstrip()[-1:] in '.!؟' or len(ss)==1 and len(z)<90)]
-    return ' '.join(keep).strip()
-def clean_all(x):
-    n=x['n']
-    for k in ('intro','merchant','usage','caution'):
-        if k in x: x[k]=dlat(x[k])
-    for k in ('about','features','whom'):
-        if k in x: x[k]=[dlat(z) for z in x[k] if dlat(z)]
-    for k in ('intro','merchant'):
-        v=dclaim(dbroken(x[k])); x[k]=v
-    x['about']=[dclaim(dbroken(z)) for z in x['about'] if dclaim(dbroken(z))]
-    if not x['about']: x['about']=[z for z in (x['whom']+x['features'])[:3]]
-    x['features']=[dbroken(z) for z in x['features'] if not NUMCL.search(z) and dbroken(z)]
-    for k in ('usage','caution'):
-        x[k]=dbroken(x[k]) or ('اقرأ ما على العبوة قبل الاستخدام وتوقف عند ظهور تهيج.' if k=='caution' else 'اتبع إرشادات الاستخدام المدونة على العبوة.')
-    x['whom']=[dbroken(z) for z in x['whom'] if not NUMCL.search(z) and dbroken(z)] or ['لمن يبحث عن هذا النوع من المنتجات.']
-    for k in ('usage','caution'):
-        if NUMCL.search(x.get(k,'')): CLAIMLOG.append((n,k,x[k][:120]))
-def shortfall(x):
-    return len(re.sub('<[^>]+>','',R.render(x)))
-def add_tips(x):
-    c=cls(x); pool=list(TIPS[c]); off=int(x['n'])%max(1,len(pool)); pool=pool[off:]+pool[:off]
-    base=(x.get('usage','')+x.get('caution','')).replace(' ','')
-    tips=[]
-    if c in('lips','face','eyes') and re.search(r'درجة|\d{2}',x['name']): tips.append(SHADE)
-    x['tips']=tips
-    i=0
-    while shortfall(x)<1850 and i<len(pool) and len(x['tips'])<5:
-        t=pool[i]; i+=1
-        if t.replace(' ','')[:30] in base: continue
+def sents(t): return [z for z in re.split(r'(?<=[.!؟])\s+',str(t).strip()) if z.strip()]
+def fixsent(z):
+    zz=z if z.rstrip()[-1:] in '.!؟' else z+'.'
+    if not BRK.search(zz): return z,'ok'
+    cl=[c.strip() for c in re.split(r'،',zz.rstrip('.!؟'))]
+    good=[c for c in cl if c and not BRK.search(c+'.') and len(c.split())>=3]
+    if good and len(' '.join(good))>=25 and len(good)<len(cl): return '، '.join(good)+'.','repaired'
+    return '','dropped'
+def clean_text(t,x,instr_ok=False):
+    t=dlat(t,x); out=[]
+    for z in sents(t):
+        if SRC.search(z): continue
+        if NUMCL.search(z) and not (instr_ok or INSTR.search(z)): STATS['claim_removed']+=1; continue
+        z2,st=fixsent(z); STATS[st]+=1
+        if z2: out.append(z2)
+    return ' '.join(out).strip()
+CLS=[('sun',r'واقي شمس|عامل حماية'),('toothpaste',r'معجون'),('brush',r'فرشاة أسنان|فرش أسنان|فرشاة'),('mouthwash',r'غسول فم|مضمضة'),('floss',r'خيط'),
+('lips',r'شفاه|روج|ملمع'),('eyes',r'ماسكارا|آيلاينر|ظلال|حواجب|رموش|كحل'),('face',r'كونسيلر|أساس|بودرة|هايلايتر|أحمر خدود|برايمر|باليت|فاونديشن|مكياج'),
+('deo',r'عرق|رول أون|تعرق'),('shampoo',r'شامبو'),('conditioner',r'بلسم|ماسك للشعر|ماسك شعر'),('hairdye',r'صبغة'),('hair',r'شعر|فروة'),
+('perf',r'كولونيا|عطر|معطر'),('bodywash',r'غسول جسم|شاور|استحمام|صابون|حمام'),('bodycare',r'جسم|مقشر|يدين|قدمين|كعب|الأيدي'),
+('facewash',r'غسول|ميسيلار|منظف|مزيل مكياج'),('serum',r'سيروم|أمبول|محلول|تونر|إسنس'),('facecare',r'كريم|لوشن|مرطب|بشرة|وجه'),('baby',r'أطفال|بيبي')]
+def cls(x):
+    for k,p in CLS:
+        if re.search(p,x['name']): return k
+    return 'other'
+def faq(x):
+    info=dict((k.strip(),v) for k,v in x['info']); nm=x['name']; main=nm.split(' – ')[0]
+    size=str(info.get('الحجم','')).strip(); typ=str(info.get('النوع','')).strip(); br=x.get('brand','')
+    usage=re.sub(r'\s+','',x.get('usage','')); out=[]
+    def add(q,a):
+        a=a.strip()
+        if not a or len(a)<8: return
+        k=re.sub(r'\s+','',a)
+        if k in usage or (len(k)>25 and usage.startswith(k[:25])): return
+        out.append([q,a])
+    m=re.search(r'درجة\s+(.+?)(?:\s+من\s+|$)',main)
+    if m and len(m.group(1))<40: add('ما الدرجة المتوفرة؟',f'الدرجة {m.group(1).strip()}.')
+    m=re.search(r'عامل حماية\s*(\+?\d+\+?)',main)
+    if m: add('ما عامل الحماية؟',f'عامل الحماية {m.group(1)}.')
+    m=re.search(r'(بنكهة|برائحة|بعطر)\s+(\S+(?:\s\S+)?)',main)
+    if m:
+        _w=m.group(2).split()
+        while len(_w)>1 and _w[-1] in ('من','مع','في','و','على','ل','ب'): _w.pop()
+        m=re.match(r'(.+?) (.+)$',m.group(1)+' '+' '.join(_w))
+        add('ما النكهة؟' if m.group(1)=='بنكهة' else 'ما الرائحة؟',f'{m.group(1)} {m.group(2)}.'.replace('بنكهة','النكهة:').replace('برائحة','الرائحة:').replace('بعطر','العطر:'))
+    m=re.search(r'(?:للبشرة|للشعر|لفروة)(?:\s+(?!من\b)\S+){1,2}',main)
+    if m: add('لأي نوع يناسب؟',f'مخصص {m.group(0)}.')
+    m=re.search(r'(\d+)\s*(قطعة|ظرف|كيس|ورقة|حبة|منديل)',size or main)
+    if m: add('كم عدد القطع في العبوة؟',f'تحتوي العبوة على {m.group(1)} {m.group(2)}.')
+    if size: add('كم حجم العبوة؟',f'حجم العبوة {size}.')
+    wh=(x.get('whom') or [''])[0]
+    if wh: add('لمن يناسب هذا المنتج؟',wh)
+    if x.get('features'): add('ما أبرز ما يقدمه هذا المنتج؟',x['features'][0])
+    if typ and br: add('ما نوع هذا المنتج؟',f'هو {typ} من {br}.')
+    ab=first((x.get('about') or [''])[0],220) if x.get('about') else ''
+    if ab: add('ما الذي يميّز هذا المنتج؟',ab)
+    return out[:4]
+def tips(x):
+    c=cls(x); pool=list(TIPS.get(c,[]))
+    if not pool: return []
+    off=int(x['n'])%len(pool); pool=pool[off:]+pool[:off]
+    res=[SHADE] if c in('lips','eyes','face') and re.search(r'درجة',x['name']) else []
+    base=re.sub(r'\s+','',x.get('usage','')+x.get('caution',''))
+    x['tips']=res
+    for t in pool:
+        if R_len(x)>=1900 or len(x['tips'])>=5: break
+        if re.sub(r'\s+','',t)[:25] in base: continue
         x['tips'].append(t)
-ORIG=json.load(open('product_audit/data/content_orig/orig_fields.json'))
+    return x['tips']
+def R_len(x): return len(re.sub('<[^>]+>','',R.render(x)))
+def intro(n,x,S):
+    S=first(S,260) if S else ''
+    nt={al(w) for w in n.split(' – ')[0].split()}
+    ws=S.rstrip('.').split()
+    while ws and (re.fullmatch(r'[\d.,+×x]+|مل|جم|جرام|غرام|غ|لتر|كجم|أونصة|سائلة',ws[0]) or al(ws[0]) in nt or ws[0] in('من','في','هو','هي','بحجم','بوزن','بسعة','بحجمه')): ws.pop(0)
+    R_=' '.join(ws).strip('،: ')
+    if len(R_)<15: return n+'.'
+    sep=' ' if re.match(r'^(ب|ل|ي|ت|ي|م)',R_) else '، '
+    return n+sep+R_.rstrip('.')+'.'
 def fix(x):
     for k,v in ORIG[str(x['n'])].items():
-        if k not in('faq',): x[k]=json.loads(json.dumps(v))
-    n=x['name']; b=(x.get('brand') or '').strip()
+        if k!='faq': x[k]=json.loads(json.dumps(v))
+    n=x['name']; b=BRAND_FIX.get((x.get('brand') or '').strip(),(x.get('brand') or '').strip()); en=BREN.get(b,''); x['brand_en']=en
     m=SZ.search(n); size=m.group(1).strip() if m else ''
-    info=[[k,v] for k,v in x['info']]
-    d={k.strip():i for i,(k,v) in enumerate(info)}
+    info=[[k,v] for k,v in x['info']]; d={k.strip():i for i,(k,v) in enumerate(info)}
     if 'الأسم' in d: info[d['الأسم']][1]=n
     else: info.insert(0,['الأسم',n])
     d={k.strip():i for i,(k,v) in enumerate(info)}
     if size and 'الحجم' in d: info[d['الحجم']][1]=size
-    x['info']=info
-    x['intro']=re.sub(r'\s+',' ',x['intro']).strip(); x['merchant']=re.sub(r'\s+',' ',x['merchant']).strip()
-    clean_all(x)
-    x['intro']=(n+'. '+x['intro']).strip()
-    mer=(n+'. '+x['merchant']).strip()
-    if len(mer)<520:
-        for z in list(x['about'])+list(x['whom'])+list(x['features']):
-            if len(mer)>=520: break
-            mer+=' '+z
-    x['merchant']=mer[:1000].rsplit(' ',1)[0] if len(mer)>1000 else mer
-    x['features']=feats(x); x['brand_note']=''; x['faq']=faq(x)
-    b=BRAND_FIX.get(b,b); en=BREN.get(b,'') ; x['brand_en']=en
-    info=[[k,v] for k,v in x['info']]; d={k.strip():i for i,(k,v) in enumerate(info)}
     if 'العلامة التجارية' in d: info[d['العلامة التجارية']][1]=en or b
     for i,(k,v) in enumerate(info):
-        if k.strip() in ('النوع','الحجم'): info[i][1]=dlat(v) or v
+        if k.strip() in('النوع','الحجم'): info[i][1]=dlat(v,x) or v
     x['info']=info
-    add_tips(x)
+    for s_ in ('intro','merchant','about','features','whom','usage','caution'):
+        v=x[s_]
+        for z in (v if isinstance(v,list) else [v]):
+            for q in sents(z):
+                if NUMCL.search(q): HOURS.append((x['n'],n,s_,q,'مُبقى (تعليمات)' if INSTR.search(q) else 'محذوف (ادعاء)'))
+    x['intro_src']=clean_text(x['intro'],x)
+    x['about']=[clean_text(z,x) for z in x['about']]; x['about']=[z for z in x['about'] if z]
+    x['features']=[clean_text(z,x) for z in x['features']]
+    x['features']=[z for z in x['features'] if z and not re.search(r'^(حجم|الحجم|عبوة|بحجم|الدرجة|من خط|للوجه والجسم)|أطباء|كما ورد|بحسب اسم|\d+(?:[.,]\d+)?\s*(?:مل|جم|جرام|غرام|غ|لتر|قطعة|ظرف)',z) and len(z)>=18 and not R.BAD.search(z)]
+    if len(x['features'])<3: x['features']=[]
+    x['whom']=[clean_text(z,x) for z in x['whom']]; x['whom']=[z for z in x['whom'] if z] or ['لمن يبحث عن هذا النوع من المنتجات.']
+    x['usage']=clean_text(x['usage'],x,True) or 'اتبع إرشادات الاستخدام المدونة على العبوة.'
+    x['caution']=clean_text(x['caution'],x,True) or 'اقرأ ما على العبوة قبل الاستخدام وتوقف عند ظهور تهيج.'
+    if not x['about']: x['about']=(x['whom']+x['features'])[:3]
+    x['intro']=intro(n,x,x['intro_src']); x.pop('intro_src',None)
+    mer=clean_text(x['merchant'],x)
+    mer=(n+'. '+mer).strip()
+    for z in x['about']+x['whom']+x['features']:
+        if len(mer)>=520: break
+        mer+=' '+z
+    x['merchant']=mer[:1000].rsplit(' ',1)[0] if len(mer)>1000 else mer
+    x['brand_note']=''; x['faq']=faq(x)
+    if len(x['faq'])<3:
+        extra=[('ما اسم الماركة؟',f'الماركة {b}.' if b else ''),('ما نوع هذا المنتج؟',f"هو {dict((k.strip(),v) for k,v in x['info']).get('النوع','')} من {b}.")]
+        for q,a in extra:
+            if len(x['faq'])<3 and a and a not in [y[1] for y in x['faq']]: x['faq'].append([q,a])
+    x['tips']=[]; tips(x)
     return x
-SHORT=[]
 if __name__=='__main__':
-    sel=sys.argv[1:]; tot=0; nof=0; bad=0
-    import collections
-    cc=collections.Counter()
-    for f in glob.glob('product_audit/batches_v2/*.out.json'):
-        for x in json.load(open(f)): cc[first(x.get('caution',''))]+=1; cc[first((x.get('whom') or [''])[0])]+=1
-    CNT.update(cc)
+    SHORT=[]; nof=0; tot=0
     for f in sorted(glob.glob('product_audit/batches_v2/*.out.json')):
-        if sel and not any(f.split('/')[-1].startswith(b) for b in sel): continue
         d=json.load(open(f))
         for x in d:
-            fix(x); tot+=1; nof+=not x['features']
-            x['d']=R.render(x)
-            L=len(re.sub('<[^>]+>','',x['d']))
-            SHORT.append((x['n'],L)) if L<1800 else None
-            pr=R.check(x) if hasattr(R,'check') else []
-            bad+=bool(pr); x['_pr']=pr
-        for x in d: x.pop('_pr',None)
+            fix(x); x['d']=R.render(x); tot+=1; nof+=not x['features']
+            L=R_len(x)
+            if L<1800: SHORT.append((x['n'],L))
         json.dump(d,open(f,'w'),ensure_ascii=False,indent=0)
-    import csv
     with open('product_audit/data/short_descriptions.csv','w',newline='',encoding='utf-8-sig') as o:
         w=csv.writer(o); w.writerow(['n','chars']); w.writerows(sorted(SHORT))
-    with open('product_audit/data/numeric_claims_review.csv','w',newline='',encoding='utf-8-sig') as o:
-        w=csv.writer(o); w.writerow(['n','field','text']); w.writerows(CLAIMLOG)
-    print('short(<1800):',len(SHORT),'claims in usage/caution:',len(CLAIMLOG))
-    print('items',tot,'| without features section',nof,'| with check problems',bad)
+    with open('product_audit/data/hours_review.csv','w',newline='',encoding='utf-8-sig') as o:
+        w=csv.writer(o); w.writerow(['n','name','field','sentence','action']); w.writerows(HOURS)
+    print('items',tot,'| no features',nof,'| short<1800',len(SHORT),'| sentences',dict(STATS),'| hours rows',len(HOURS))

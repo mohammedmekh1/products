@@ -1,21 +1,29 @@
-"""Checks description text: latin words in intro/d, numeric hour/day claims, broken sentences. Prints counts + first examples."""
+"""Checker: Latin (>=2 letters; allowed SPF/UV/UVA/UVB/PA/pH, codes with digits, info brand row), source/store mentions, prep+punctuation (broken sentences), numeric-hour claims (non-instruction), FAQ answers repeating usage."""
 import html,json,glob,re,collections
-LAT=re.compile(r"(?<![\w؀-ۿ])[A-Za-z][A-Za-z'’&.\-]*(?:\s+[A-Za-z][A-Za-z'’&.\-]*)*(?![\w؀-ۿ])")
-NUM=re.compile(r'\d+\s*(?:ساعة|ساعات|يوماً|يوما|أيام|أسبوع|أسابيع)|24\s*ساعة|طوال اليوم')
-PP='على|في|من|إلى|عن|مع|ب|ل|بين|حتى'
-BRK=[re.compile(r'\b(?:'+PP+r')\s+(?:دون|على|في|من|إلى|عن|مع|هذا|هذه)\b'),re.compile(r'(?:\s(?:'+PP+r'|و|أو|التي|الذي|لـ|ذات|ذو))\s*[.؟!]'),re.compile(r'\b(\S{3,})\s+\1\b'),re.compile(r'\b(?:فيتامين|زبدة|زيت|خلاصة|مستخلص)\s+(?:هذا|هذه|ذلك)')]
-def sents(t): return [z for z in re.split(r'(?<=[.!؟])\s+',re.sub('<[^>]+>','. ',t)) if z.strip()]
+LAT=re.compile(r"(?<![\w\u0621-\u064A])[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ'’&.\-]+")
+OK={'SPF','UV','UVA','UVB','PA','PH'}
+SRC=re.compile(r'أمازون|المتاجر|متاجر|الموزع|بحسب ما|حسب ما|وفق ما|المصدر|الموقع الرسمي')
+PRE='على|في|من|إلى|عن|مع|ب|ل|بين|حتى|و|أو|التي|الذي|لـ|ذات|ذو|عند|خلال'
+BRK=re.compile(r'(?:^|\s)(?:'+PRE+r')\s*[.،,؟!]')
+NUM=re.compile(r'\d+\s*(?:ساعة|ساعات|يوماً|يوما|أيام)')
+INSTR=re.compile(r'اختبار|حساسية|قبل|بعد|انتظر|اترك|يُترك|يترك|كل |مرة|بين|تجربة')
 if __name__=='__main__':
-    c=collections.Counter(); ex=collections.defaultdict(list)
+    c=collections.Counter(); ex=collections.defaultdict(list); desc=collections.defaultdict(set)
     for f in sorted(glob.glob('product_audit/batches_v2/*.out.json')):
         for x in json.load(open(f)):
-            txt=re.sub(r'<p>معلومات المنتج:</p><ul>.*?</ul>','',x['d']); plain=html.unescape(re.sub('<[^>]+>',' ',txt))
-            for m in LAT.finditer(plain):
-                r=m.group(0)
-                if re.search(r'\d',r) or (r.upper()==r and len(r.replace(' ',''))<=4): continue
-                c['latin']+=1; ex['latin'].append((x['n'],r)); break
-            if NUM.search(plain.replace(x['name'],'')): c['num']+=1; ex['num'].append(x['n'])
-            for z in sents(txt.replace(x['name'],' ')):
-                if any(b.search(z) for b in BRK): c['broken']+=1; ex['broken'].append((x['n'],z[:110])); break
-    print(dict(c))
-    for k in ex: print(k,ex[k][:6])
+            t=re.sub(r'<p>معلومات المنتج:</p><ul>.*?</ul>','',x['d'])
+            plain=html.unescape(re.sub(r'</(p|li)>','. ',t)); plain=re.sub('<[^>]+>',' ',plain)
+            for w in LAT.findall(plain):
+                if w.upper() in OK or re.search(r'\d',w): continue
+                desc['latin'].add(x['n']); ex['latin'].append((x['n'],w)); break
+            if SRC.search(plain): desc['src'].add(x['n']); ex['src'].append((x['n'],SRC.search(plain).group(0)))
+            pl=plain.replace(x['name'],' ')
+            if BRK.search(re.sub(r'\s+',' ',pl)): desc['broken'].add(x['n']); ex['broken'].append((x['n'],BRK.search(pl).group(0)))
+            for z in re.split(r'(?<=[.!؟])\s+',pl):
+                if NUM.search(z) and not INSTR.search(z): desc['num'].add(x['n']); ex['num'].append((x['n'],z[:70])); break
+            us=re.sub(r'\s+','',x.get('usage',''))
+            for q,a in x['faq']:
+                k=re.sub(r'\s+','',a)
+                if k in us or (len(k)>25 and us.startswith(k[:25])): desc['faq-usage'].add(x['n']); break
+    print({k:len(v) for k,v in desc.items()})
+    for k in ex: print(k,ex[k][:5])
