@@ -17,6 +17,8 @@ def arabize_tech(t):
     t=re.sub(r'درجة\s+(?:[\u0600-\u06FF]+\s+){1,3}(?=\d+[A-Za-z]?(?:\s|$))','',t)
     for pat,rep in TECH: t=re.sub(pat,rep,t)
     return re.sub(r'\s+',' ',t).strip()
+COMPL=re.compile(r'(?:ال|لل|ل)?(?:شفاه|جسم|وجه|شعر|يدين|أيدي|يد|عين|عيون|أسنان|قدمين|قدم|بشرة|رموش|حواجب|حاجب|أظافر|فم|لسان|أطفال|بشره|الجسم|الوجه|الشعر|الشفاه|الأسنان|العين|العيون)')
+COMPL_WORDS={'أساس','عرق','ميسيلار','مكياج','خدود','سائل','سائلة','مضغوطة','سائبة','رول','أون','ستيك','حفاض'}
 def strip_al(w): return w[2:] if w.startswith('ال') and len(w)>3 else w
 BRAND_FIX={'الذراع & هامر':'آرم آند هامر','الفم بي':'أورال بي','الصيف إيف':'سمرز إيف','أزرق ماجيك':'بلو ماجيك','أحمر فوكس':'ريد فوكس','هيرب & زيت':'عشبة وزيت','هيرب و زيت':'عشبة وزيت','جونسون بيبي':'جونسون'}
 def retitle(x):
@@ -62,7 +64,27 @@ def retitle(x):
     toks=rest.split(' '); typ_phrase=''
     for t in MULTI:
         if rest.startswith(t+' ') or rest==t: typ_phrase=t; break
-    if not typ_phrase and toks: typ_phrase=toks[0]; flags.append('type-guess')
+    if not typ_phrase:
+        # 1) the product type stated in the info block (النوع): longest word-prefix of the title that matches it
+        tv=''
+        for k,v in x.get('info',[]):
+            if k.strip()=='النوع': tv=str(v); break
+        tw=[strip_al(w) for w in tv.split()]
+        for k in (3,2,1):
+            if len(tw)>=k and len(toks)>=k and [strip_al(w) for w in toks[:k]]==tw[:k]: typ_phrase=' '.join(toks[:k]); break
+    if not typ_phrase and toks:
+        typ_phrase=toks[0]; flags.append('type-guess')
+    # extend with its complement so the brand never splits the type (لوشن للجسم، ملمع شفاه، مرطب الشفاه، كريم فرد الشعر ...)
+    tp=typ_phrase.split(' ') if typ_phrase else []
+    for _ in range(2):
+        nxt=toks[len(tp)] if len(toks)>len(tp) else ''
+        if tp and nxt and len(tp)<4 and (COMPL.fullmatch(nxt) or nxt in COMPL_WORDS) and strip_al(nxt) not in [strip_al(w) for w in tp]:
+            tp.append(nxt)
+        else: break
+    # a body-part complement followed by its adjective (للبشرة الجافة، البشرة الخشنة، للشعر الدهني) stays together
+    if tp and len(tp)<6 and re.fullmatch(r'(?:ال|لل|ل)?(?:بشرة|بشره|شعر|وجه|جسم)',tp[-1]) and len(toks)>len(tp) and toks[len(tp)].startswith('ال') and toks[len(tp)] not in ('الأصلي','الأصلية'):
+        tp.append(toks[len(tp)])
+    typ_phrase=' '.join(tp)
     tail=rest[len(typ_phrase):].strip()
     tail=re.sub(r'\bدرجة\s+(?=\S*\d)','',tail)
     new=' '.join(p for p in (typ_phrase,brand,tail) if p)
