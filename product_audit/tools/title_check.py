@@ -17,6 +17,11 @@ def problems(x):
     c=collections.Counter(lw)
     if any(v>1 and k not in ('من','مع','للبشرة','بدون') for k,v in c.items()): p.append('dup-word')
     if len(t)>150: p.append('long')
+    if ' – ' in t:
+        tail=t.split(' – ',1)[1]
+        if ' من ' in tail or not re.fullmatch(r'[\d.,+×x\s]*\d[\d.,+×x\s]*\S*(?:\s\S+){0,2}',tail) or len(tail.split())>5: p.append('size-before')
+    for w1,w2 in [('ماء','ميسيلار'),('معجون','أسنان'),('مزيل','عرق'),('كريم','أساس'),('أحمر','شفاه'),('أحمر','خدود'),('فرشاة','أسنان'),('غسول','فم'),('خيط','أسنان'),('زيت','شعر')]:
+        if toks and toks[0]==w1 and w2 in toks[2:7] and toks[1]!=w2 and not toks[1].startswith('و'): p.append('split-phrase')
     if any(w in ('حجم','بحجم','سعة') for w in toks[-2:]): p.append('dangling')
     if len(toks)<2: p.append('short')
     h=toks[0]

@@ -33,7 +33,7 @@ button:focus-visible{outline:3px solid var(--fg);outline-offset:2px}
 </main>
 <script type="application/json" id="q">__DATA__</script>
 <script>
-const Q=JSON.parse(document.getElementById('q').textContent),B='__BATCH__',SV='sallaclaude',DBK='sync'+B+'r5';
+const Q=JSON.parse(document.getElementById('q').textContent),B='__BATCH__',SV='sallaclaude',DBK='sync'+B+'r6';
 const $=id=>document.getElementById(id);$('cnt').textContent='عدد المنتجات في هذه الصفحة: '+Q.length;
 let stop=false,db=null,mcp=null,redo=false;const C={updated:0,noop:0,created:0,fail:0,skipped:0};
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -45,10 +45,10 @@ async function call(tool,input){const r=await mcp.callTool(SV,tool,input,{cache:
 const digits=s=>String(s||'').replace(/\D/g,'');
 const BR={};const normB=t=>String(t||'').toLowerCase().replace(/[^a-z0-9\u0600-\u06ff]/g,'');
 async function resolveBrands(){
-  const names=[...new Set(Q.map(x=>x.brand).filter(Boolean))];let ok=0;const miss=[];
+  const AR={};Q.forEach(x=>{if(x.brand)AR[x.brand]=x.brandAr});const names=[...new Set(Q.map(x=>x.brand).filter(Boolean))];let ok=0;const miss=[];
   for(const b of names){
-    try{const r=await call('products_list',{keyword:b,per_page:10});
-      for(const p of (find(r,'data')||[])){if(p.brand&&p.brand.id&&normB(p.brand.name)===normB(b)){BR[b]=p.brand.id;ok++;break}}
+    try{for(const kw of [b,AR[b]].filter(Boolean)){if(BR[b])break;const r=await call('products_list',{keyword:kw,per_page:10});
+      for(const p of (find(r,'data')||[])){if(p.brand&&p.brand.id&&(normB(p.brand.name)===normB(b)||normB(p.brand.name)===normB(AR[b]))){BR[b]=p.brand.id;ok++;break}}}
       if(!BR[b])miss.push(b);
     }catch(e){miss.push(b);if(e&&e.code==='rate_limited')await sleep(e.retryAfterMs||15000)}
   }

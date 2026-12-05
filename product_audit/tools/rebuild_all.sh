@@ -7,9 +7,11 @@ for i in 01 02 03 04 05 06 07 08 09 10 11 12; do b=A0$i; python3 product_audit/t
 python3 - <<'P'
 import csv,glob,json
 g=json.load(open('product_audit/data/gpc_map.json')); allr=[]
+be={str(x['n']):x.get('brand_en') for f in glob.glob('product_audit/batches_v2/*.out.json') for x in json.load(open(f))}
 for f in sorted(glob.glob('product_audit/merchant/MERCHANT_A0*.csv')):
     rows=list(csv.DictReader(open(f,encoding='utf-8-sig'))); fl=list(rows[0].keys())
     for r in rows:
+        if be.get(r['n']): r['brand']=be[r['n']]
         for k,v in g.get(r['n'],{}).items():
             if not r.get(k): r[k]=v
     w=csv.DictWriter(open(f,'w',newline='',encoding='utf-8-sig'),fieldnames=fl); w.writeheader(); w.writerows(rows); allr+=rows

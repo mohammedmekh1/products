@@ -3,14 +3,16 @@ Edits data/titles_v2.csv 'new' column. Run: retitle.py -> fix_titles.py -> apply
 import csv,json,glob,re,sys
 sys.path.insert(0,'product_audit/tools')
 import title_check as tc
+from retitle import BRAND_FIX
 norm=tc.norm
 brand={}; isize={}
 for f in glob.glob('product_audit/batches_v2/*.out.json'):
     for x in json.load(open(f)):
-        brand[int(x['n'])]=(x.get('brand') or '').strip()
+        brand[int(x['n'])]=BRAND_FIX.get((x.get('brand') or '').strip(),(x.get('brand') or '').strip())
         for k,v in x.get('info',[]):
             if k.strip()=='الحجم' and re.match(r'\d',str(v).strip()): isize[int(x['n'])]=str(v).strip()
-MANUAL={520:'واقي شمس أنثيليوس يو في ميون 400 فلويد عامل حماية 50+ من لاروش بوزيه – 50 مل'}
+PHRASES=[('ماء','ميسيلار'),('معجون','أسنان'),('مزيل','عرق'),('كريم','أساس'),('أحمر','شفاه'),('أحمر','خدود'),('فرشاة','أسنان'),('غسول','فم'),('خيط','أسنان'),('زيت','شعر'),('ظلال','عيون'),('واقي','شمس'),('كريم','أساس')]
+MANUAL={1583:'واقي شمس ماكس كريم جل عامل حماية 50 من ديسار – 50 جم',520:'واقي شمس أنثيليوس يو في ميون 400 فلويد عامل حماية 50+ من لاروش بوزيه – 50 مل'}
 SIZE=re.compile(r'\s[–-]\s(\d.*)$')
 def fix(n,t):
     b=brand.get(n,'')
@@ -19,11 +21,19 @@ def fix(n,t):
     # dash inside main followed by a size-like tail (e.g. "... 16 - 0.4 أونصة سائلة من X")
     mm=re.search(r'\s[–-]\s(\d[\d.,]*\s*[^\d\s]+(?:\s+\S+)?)(?=\s+من\s|$)',main)
     if mm and not size: size=mm.group(1); main=(main[:mm.start()]+main[mm.end():]).strip()
+    if size and ' من ' in size:
+        size,rest=size.split(' من ',1); main=main+' من '+rest
     main=main.replace('—',' ').replace(' - ',' ')
     toks=main.split()
     if toks and toks[0]=='أحمر' and len(toks)>2 and toks[1] not in ('شفاه','خدود') and 'شفاه' in toks[2:]:
         toks.remove('شفاه'); toks.insert(1,'شفاه')
     if not size and isize.get(n) and len(isize[n])<25: size=isize[n]
+    toks=[t for t in toks if t!='&']
+    # fixed phrases must never be split: move the 2nd word right after the 1st
+    for w1,w2 in PHRASES:
+        if toks and toks[0]==w1 and len(toks)>2 and toks[1]!=w2 and not toks[1].startswith('و') and w2 in toks[2:7]:
+            toks.remove(w2); toks.insert(1,w2)
+    if len(toks)>3 and toks[0]=='مزيل' and toks[1]=='كريم' and toks[2]=='عرق': toks[1],toks[2]='عرق','كريم'
     # drop a later duplicate of the leading type word
     if toks and toks.count(toks[0])>1 and len(toks[0])>2:
         i=toks.index(toks[0],1); toks.pop(i)
@@ -45,6 +55,8 @@ def fix(n,t):
         if toks[i] in DANG and (i==len(toks)-1 or toks[i+1]=='من'): toks.pop(i)
     while toks and toks[-1] in tc.PREP: toks.pop()
     main=' '.join(toks)
+    main=re.sub(r'\bمن\s+من\b','من',main)
+    for _ in range(3): main=re.sub(r'(\sمن\s+(.+?))(?:\s+من\s+\2)+(?=\s|$)',r'\1',main)
     return main+(' – '+size if size else '')
 p='product_audit/data/titles_v2.csv'
 rows=list(csv.DictReader(open(p,encoding='utf-8-sig'))); fl=list(rows[0].keys()); ch=0
