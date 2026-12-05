@@ -3,6 +3,8 @@ usage: python3 product_audit/tools/make_sync_page.py A001 product_audit/batches/
 Output: product_audit/pages/sync_<BATCH>.html  (published as an Artifact; data embedded)."""
 import json,sys,csv
 NEWOK={195,193,150,142,126,120,114,113,106,105,104}  # verified absent from the store (SKU/GTIN/name search); may be created hidden
+import os
+if os.path.exists('product_audit/data/newok_r1.json'): NEWOK|=set(json.load(open('product_audit/data/newok_r1.json')))
 batch=sys.argv[1]; files=sys.argv[2:]
 idx={int(r['n']):r for r in csv.DictReader(open('product_audit/data/master_index.csv',encoding='utf-8-sig'))}
 skip=set(json.load(open('product_audit/data/skip_%s.json'%batch))) if __import__('os').path.exists('product_audit/data/skip_%s.json'%batch) else set()
