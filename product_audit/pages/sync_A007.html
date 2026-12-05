@@ -132,7 +132,7 @@ async function one(x){
   if(x.images&&x.images.length&&res.id&&!res.hasImage){
     let have=Number(st.imgsAdded||0);res.imgsAdded=have;
     for(let i=have;i<x.images.length;i++){
-      try{await call('product_image_add',{product:res.id,image_url:x.images[i]});res.imgsAdded=i+1}
+      try{const alt=(x.alt||x.name||'').replace(/[^\u0600-\u06FFA-Za-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim().slice(0,120);try{await call('product_image_add',alt?{product:res.id,image_url:x.images[i],alt:alt}:{product:res.id,image_url:x.images[i]})}catch(e1){await call('product_image_add',{product:res.id,image_url:x.images[i]})}res.imgsAdded=i+1}
       catch(e){res.imgError=String((e&&e.message)||e).slice(0,200);break}
     }
   }
