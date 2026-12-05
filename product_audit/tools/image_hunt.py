@@ -11,15 +11,19 @@ BAD=re.compile(r'openbeautyfacts|openfoodfacts|reddit|pinterest|facebook|instagr
 GOOD=re.compile(r'walmartimages|ulta\.com|target\.scene7|sephora|boots\.com|amazon|media-amazon|cdn\.salla\.sa|salla|zid\.store|noon|iherb|ssl-images|eucerin|nivea|dove|colgate|loreal|garnier|maybelline|vaseline|dabur|himalaya|johnson|pantene|headandshoulders|sensodyne|oralb|listerine|vichy|bioderma|laroche|cerave|theordinary|skin1004|cosrx|nars|mac|hudabeauty|essence|rimmel|bourjois|dermazone|chemist|lookfantastic|cultbeauty|beautybay|superdrug|asos|jumia|nahdi|whites|sakhr|faces|bloomingdales|macys|kohls|cvs|walgreens',re.I)
 def rest(q):
     global ki
+    waits=[10,30,60]; tries=0
     while True:
+        time.sleep(3.5)
         req=urllib.request.Request('https://api.firecrawl.dev/v2/search',data=json.dumps({'query':q,'sources':['images'],'limit':8}).encode(),headers={'Authorization':'Bearer '+keys[ki],'Content-Type':'application/json'})
         try: return json.loads(urllib.request.urlopen(req,timeout=40).read())
         except urllib.error.HTTPError as e:
             body=e.read().decode('utf8','ignore')
-            if e.code in(402,429) or re.search('insufficient|credit|limit',body,re.I):
+            if e.code==429 and not re.search('insufficient|credit',body,re.I):
+                if tries<3: print('429: انتظار',waits[tries],'ث',flush=True); time.sleep(waits[tries]); tries+=1; continue
+                open(R+'data/IMAGE_STOP.txt','w',encoding='utf-8').write('توقف: 429 (حد معدل) بعد 3 محاولات تراجع. أعد التشغيل لاحقاً؛ يستأنف من آخر منتج.'); raise SystemExit('STOP 429')
+            if e.code==402 or re.search('insufficient|credit',body,re.I):
                 if ki+1<len(keys): ki+=1; print('تبديل المفتاح إلى',ki+1,flush=True); continue
-                open(R+'data/IMAGE_STOP.txt','w',encoding='utf-8').write(f'توقف البحث: {e.code} {body[:200]}\nأحتاج مفتاح Firecrawl جديداً. أضفه إلى FIRECRAWL_KEYS ثم أعد التشغيل؛ يستأنف من آخر منتج.')
-                raise SystemExit('STOP '+str(e.code))
+                open(R+'data/IMAGE_STOP.txt','w',encoding='utf-8').write(f'توقف: رصيد Firecrawl نفد ({e.code}). أحتاج مفتاحاً جديداً في FIRECRAWL_KEYS ثم أعد التشغيل.'); raise SystemExit('STOP '+str(e.code))
             return {}
         except Exception: time.sleep(3); return {}
 def score(it):

@@ -1,0 +1,2 @@
+توقف البحث: 429 {"success":false,"error":"Rate limit exceeded. Consumed (req/min): 11, Remaining (req/min): 0. Upgrade your plan at https://www.firecrawl.dev/app/t/0bf87285-306d-42e4-9358-6c088eed2160/settings?tab=bi
+أحتاج مفتاح Firecrawl جديداً. أضفه إلى FIRECRAWL_KEYS ثم أعد التشغيل؛ يستأنف من آخر منتج.
