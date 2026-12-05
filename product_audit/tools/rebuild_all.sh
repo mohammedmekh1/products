@@ -2,7 +2,7 @@
 # full regeneration: titles -> content -> merchant (+ gpc restore) -> checks.  run from repo root
 set -e
 python3 product_audit/tools/retitle.py >/dev/null; python3 product_audit/tools/fix_titles.py; python3 product_audit/tools/apply_titles.py|tail -1
-python3 product_audit/tools/fix_content.py
+python3 product_audit/tools/fix_content.py; python3 product_audit/tools/apply_verified.py
 for i in 01 02 03 04 05 06 07 08 09 10 11 12; do b=A0$i; python3 product_audit/tools/build_merchant.py $b "product_audit/batches_v2/${b}_*.out.json" >/dev/null 2>&1; done
 python3 - <<'P'
 import csv,glob,json

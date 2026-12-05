@@ -1,0 +1,27 @@
+n,field,current,correct,source,confidence
+814,shade_flavor,"53 (بدون اسم الدرجة)","بيج ذهبي (Golden Beige 53)",https://gomla.sa/en/product/bourjois-healthy-clean-concealer-53-golden-beige-6ml,medium
+835,claim,"يحتوي أوكسيد الزنك وحمض الهيالورونيك",DELETE,https://www.vidal.fr/parapharmacie/bioderma-cicabio-creme-soin-ultra-reparateur-apaisant-250033.html (INCI لا يذكر أوكسيد الزنك؛ حمض الهيالورونيك مذكور),medium
+836,claim,"33% عوامل مرطبة بحسب المصادر","يزيد ترطيب البشرة بنسبة 26% بعد 27 يوماً من الاستخدام (اختبار كورنيومتري على 52 متطوعاً)",https://www.bioderma.ca/en/all-products/atoderm/cleansing-oil,high
+843,claim,"جل بتقشير مزدوج ميكانيكي وكيميائي. حبيبات كروية ناعمة",DELETE,https://www.bioderma.co.uk/our-products/sebium/exfoliating-purifying-gel-cleanser (لم يُذكر حبيبات؛ حمض الساليسيليك مذكور),low
+848,title,"كريم دوليس واقٍ من الشمس للوجه عامل حماية 50+ من إيه سي إم – 50 مل","كريم ديوليس واقٍ من الشمس للوجه عامل حماية 50+ من إيه سي إم – 50 مل",http://bixoto.com/fr/p/laboratoire-acm-duolys-creme-solaire-anti-age-spf-50-50-ml-b1b39phxx4,medium
+827,not_found,"بخاخ جاين في منظف للمنطقة الحساسة من يرياج – 50 مل","","",low
+828,not_found,"فرشاة تقشير جاف بشعر الخيل مع شريط قطني بروفيشنال مساج","","",low
+863,claim,"غير مسبب لانسداد المسام","DELETE",https://int.eucerin.com/products/hypersensitive-skin/ultrasensitive-soothing-care-dry-skin,low
+858,title,"لوشن يوريا ريبير بلس 10% يوريا للبشرة الجافة جداً من يوسيرين – 400 مل","لوشن يوريا ريبير بلس 10% للبشرة الجافة جداً من يوسيرين – 400 مل",https://images-us.eucerin.com/eucerin%20relaunch/home/products/urea-repair/plus-lotion-10percent-urea-variant-400ml,high
+859,title,"كريم يوريا ريبير بلس لليدين 5% يوريا من يوسيرين – 75 مل","كريم يوريا ريبير بلس لليدين 5% من يوسيرين – 75 مل",https://int.eucerin.com/products/urea-repair/hand-cream-5-percent-urea,high
+873,not_found,"كريم كلاسيكي بعلبة معدنية من نيفيا – 250 مل","","",low
+900,claim,"مدة الاستخدام 21 يوماً بعد التفعيل",DELETE,https://int.eucerin.com/products/hyaluron-filler/vitamin-c-booster,low
+906,claim,"يحتوي زيت اللوز والجوجوبا وزبدة الشيا بحسب الوصف","يحتوي على زبدة الشيا",https://www.nivea-me.com/en-me/products/labello-strawberry-shine-lip-balm-40060000052700214.html,high
+909,title,"جل يوريا ريبير استحمام 5% يوريا من يوسيرين – 400 مل","جل يوريا ريبير استحمام 5% من يوسيرين – 400 مل","",low
+910,title,"كريم يوريا ريبير وجه 5% يوريا من يوسيرين – 50 مل","كريم يوريا ريبير وجه 5% من يوسيرين – 50 مل",https://www.eucerin.co.uk/products?category=Face,high
+926,not_found,"مطوّر ويلوكسون بيرفكت كريمي 9% (30 فوليوم) من ويلا – 60 مل","","",low
+942,not_found,"شامبو للأطفال بالبابونج للجلد الحساس من سيباميد","","",low
+953,title,"مشروب عشبة وزيت اليانسون – 25 ظرف","مشروب اليانسون من عشبة وزيت – 25 ظرف",https://herbandoil1.com/products/anise-tea-herbandoil,high
+954,title,"مشروب عشبة وزيت الكركديه – 25 ظرف","مشروب الكركديه من عشبة وزيت – 25 ظرف",https://herbandoil1.com/products/hibiscus-tea-herbandoil,high
+955,title,"مشروب عشبة وزيت الشاي الأخضر – 25 ظرف","شاي أخضر من عشبة وزيت – 25 ظرف",https://herbandoil1.com/products/green-tea-herbandoil,high
+956,title,"مشروب عشبة وزيت البابونج – 25 ظرف","مشروب البابونج من عشبة وزيت – 25 ظرف",https://rozy.com.sa/products/%D8%B9%D8%B4%D8%A8%D8%A9-%D9%88%D8%B2%D9%8A%D8%AA-%D9%85%D8%B4%D8%B1%D9%88%D8%A8-%D8%A7%D9%84%D8%A8%D8%A7%D8%A8%D9%88%D9%86%D8%AC-25-%D8%B8%D8%B1%D9%81,medium
+979,not_found,"ماكينة إنتويشن حلاقة نسائية بالصبار وفيتامين إي من شيك","","",low
+994,not_found,"بخاخ معطر للمنطقة الخارجية الحساسة اليومي نضارة من فيمفريش – 125 مل","","",low
+998,not_found,"كريم تصفيف الشعر المرطب الأحمر عبوة كبيرة من بريلكريم","","",low
+894,feature,"زيت الجوجوبا وفيتامين","زيت الجوجوبا وفيتامين E","https://gomla.sa/en/product/nivea-soft-refreshingly-moisturizing-cream-tube-75ml",high
+938,feature,"تتوفر بأسماء تجارية متعددة لنفس المنتج","DELETE","https://gomla.sa/en/product/head-and-shoulders-daily-clean-shampoo-1000ml",medium
