@@ -15,7 +15,7 @@ def run(src,dst,gray=False):
     if im.mode in ('RGBA','LA','P'):
         im=im.convert('RGBA'); base=Image.new('RGBA',im.size,bg+(255,)); base.alpha_composite(im); im=base
     im=im.convert('RGB')
-    if min(im.size)<600: raise SystemExit(f'REJECT small {im.size}')
+    if min(im.size)<int(os.environ.get('MIN_PX','600')): raise SystemExit(f'REJECT small {im.size}')
     # trim near-uniform margins around the product
     diff=ImageChops.difference(im,Image.new('RGB',im.size,im.getpixel((2,2))))
     box=diff.point(lambda p:255 if p>18 else 0).getbbox()
