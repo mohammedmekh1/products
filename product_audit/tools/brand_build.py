@@ -15,8 +15,9 @@ for r in src.iter_rows(min_row=2,values_only=True):
 items=json.load(open(R+'/content.json',encoding='utf-8'))
 import shutil; os.makedirs(R+'/logos',exist_ok=True)
 for b in items:   # 'candidate' = file picked from brands/candidates; it is published as the brand logo
-    if b.get('candidate') and not b.get('logo') and os.path.exists(R+'/candidates/'+b['candidate']):
-        b['logo']=re.sub(r'[^a-z0-9]+','-',b['english'].lower()).strip('-')[:50]+'.png'; shutil.copy(R+'/candidates/'+b['candidate'],R+'/logos/'+b['logo'])
+    cf=next((R+d+b['candidate'] for d in ('/candidates/','/candidates3/') if b.get('candidate') and os.path.exists(R+d+b['candidate'])),None)
+    if cf and not b.get('logo'):
+        b['logo']=re.sub(r'[^a-z0-9]+','-',b['english'].lower()).strip('-')[:50]+'.png'; shutil.copy(cf,R+'/logos/'+b['logo'])
 wb=openpyxl.Workbook(); ws=wb.active; ws.append(hdr); err=[]; seen=set(); n=0
 for b in items:
     e=[]; en=b['english'].strip(); ar=(b.get('arabic') or '').strip()
