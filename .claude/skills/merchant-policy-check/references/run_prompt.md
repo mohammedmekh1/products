@@ -7,6 +7,11 @@
 استخدم مهارة merchant-policy-check. راجع الملف merchant/MERCHANT_A001.csv (أو الدفعة A001) وفق references/policies.md. اكتب التقرير في product_audit/data/merchant_policy_review.csv مع ملخص بالأعداد. لا تعدّل الملفات المصدر ولا ترفع شيئاً إلى سلة ولا تغيّر حالة منتج ولا تحفظ مفاتيح.
 ```
 
+## تشخيص رفض الحساب (ابدأ من هنا)
+```
+استخدم مهارة merchant-policy-check واقرأ references/account_misrepresentation.md. استخدم Firecrawl (scrape) على صفحات montnero.com: الرئيسية، من نحن، اتصل بنا، الإرجاع، الشحن، الشروط، الخصوصية، وصفحة منتج. استخرج الاسم والعنوان والهاتف والبريد والسجل التجاري ومدة الإرجاع وتكلفة الشحن وأي رابط معطل. قارنها بمعلومات النشاط التي سأعطيك إياها وبملف الميرشنت، واكتب النتيجة في product_audit/data/account_audit.md مع ما ينقص وما يتعارض، ونصوص مقترحة لصفحات السياسات في product_audit/data/site_policy_drafts.md. قراءة فقط: لا تنشر ولا ترفع إلى سلة ولا إلى Merchant Center.
+```
+
 ## مراجعة وتصحيح دفعة قبل المزامنة (الأساسي)
 شغّل من جذر المستودع بعد `git pull origin claude/adoring-darwin-2ctyd2` وتصدير مفاتيح Firecrawl في البيئة (لا تكتبها في ملف):
 ```
