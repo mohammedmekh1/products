@@ -1,0 +1,20 @@
+{
+ "english": "Harrogate",
+ "arabic": "هاروجيت",
+ "products": "1",
+ "example": "هاروجيت صابون الكبريت الإنجليزي Sulphur 100 جم",
+ "sources": [
+  "https://en.wikipedia.org/wiki/Harrogate"
+ ],
+ "wiki": {
+  "about": "Harrogate is a spa town and civil parish in North Yorkshire, England, historically part of the West Riding of Yorkshire.",
+  "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Harrogate_War_Memorial_-_Cenotaph.jpg/3840px-Harrogate_War_Memorial_-_Cenotaph.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "url": "https://en.wikipedia.org/wiki/Harrogate"
+ },
+ "candidates": [
+  {
+   "file": "harrogate_0.png",
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Harrogate_War_Memorial_-_Cenotaph.jpg/3840px-Harrogate_War_Memorial_-_Cenotaph.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  }
+ ]
+}

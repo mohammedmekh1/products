@@ -1,0 +1,28 @@
+n,field,current,correct,source,confidence
+633,feature,"يستهدف أيضاً البهتان والجفاف.","يستهدف الجفاف والتيبّس وتقصف الأطراف والهشاشة والملمس القشّي (خمس علامات تلف)","https://www.loreal-paris-me.com/en/elvive/total-repair-5/total-repair-5-shampoo-400ml",high
+636,not_found,"زيت للشعر المصبوغ إلفيف إكسترا أوردنري من لوريال باريس – 100 مل","","بحث: لا مقتطف مطابق",low
+675,not_found,"ماسكارا الرموش سنسيشنال ضد الماء مقاومة أسود من ميبيلين نيويورك","","بحث: لا مقتطف مطابق (الحجم غير مذكور)",low
+698,not_found,"ماسكارا ميبيلين نيويورك كولوسال بابل","","بحث: لا مقتطف مطابق (الحجم غير مذكور)",low
+706,not_found,"كريم ألترا دوكس شعر بزيت الزيتون بدون شطف من غارنييه – 200 مل","","بحث: لا مقتطف مطابق",low
+708,not_found,"ماء ميسيلار سكين أكتيف كلاسيك للوجه من غارنييه – 700 مل","","بحث: لا مقتطف مطابق",low
+709,feature,"استخدام 3 في 1 كماسك أو بلسم أو بدون شطف","ثلاث طرق استخدام: حمام زيت دافئ، أو ماسك للشعر المبلل، أو كريم بدون شطف","https://www.garnierarabia.com/en/about-our-brands/ultra-doux/hair-food/banana-hair-food",high
+719,feature,"يحتوي اليوريا والنياسيناميد والبانثينول بحسب قائمة المكونات","يحتوي اليوريا بنسبة 10% والنياسيناميد","https://www.idivia.com/en/product/mixa-urea-cica-repair-repair-balm-400ml (وكذلك nationalpharmacies.com.au: 10% urea)",medium
+722,size,"بدون حجم في العنوان","118 مل (الحجم القياسي) أو 30 مل (الحجم الصغير) - يُحدد حسب العبوة","https://www.sephora.com/product/urban-decay-all-nighter-matte-setting-spray-P518809",medium
+723,not_found,"غسول جسم مرطب للبشرة الجافة من سيرافي – 10 أونصة","","بحث: لا مقتطف مطابق",low
+725,title,"غسول وجه رغوي للبشرة الدهنية من سيرافي – 16 أونصة","غسول وجه رغوي للبشرة العادية إلى الدهنية من سيرافي – 16 أونصة","https://www.cerave.com/skincare/cleansers/foaming-facial-cleanser?bvstate=pg:8/ct:r (الباركود 3606000559912 لم يظهر في المقتطفات؛ الكتالوج يذكر 3606000537705 بالحجم نفسه)",high
+732,size,"بدون حجم في العنوان","2.5 مل","https://tdawi.com/en-GB/rimmel-london-exaggerate-waterproof-liquid-eyeliner-black-2-5-ml",high
+736,not_found,"صبغة كولور ناتشرالز شعر 7.7 دير بني غزالي من غارنييه","","بحث: لا مقتطف مطابق",low
+741,size,"بدون حجم في العنوان","200 مل أو 600 مل (يُحدد حسب العبوة)","https://www.garnierarabia.com/en/about-our-brands/ultra-doux/organic-almond-milk-agave-hydrating/hydrating-shampoo-with-organic-almond-milk-agave",high
+745,feature,"تحتاج لاختبار حساسية قبل الاستخدام.","DELETE","https://www.garnierusa.com/about-our-brands/hair-color/olia/olia-1-0-black (لم يظهر ذكر اختبار الحساسية في المقتطف)",low
+746,feature,"تحتاج لاختبار حساسية قبل الاستخدام.","DELETE","https://www.garnier.com.au/about-our-brands/hair-colour/olia/olia-permanent-hair-colour-415-iced-chocolate (لم يظهر في المقتطف)",low
+747,feature,"تحتاج لاختبار حساسية قبل الاستخدام.","DELETE","https://www.garnierusa.com/about-our-brands/hair-color/olia/olia-5-3-medium-golden-brown (لم يظهر في المقتطف)",low
+748,not_found,"صبغة أوليا شعر أشقر 8/0 من غارنييه","","بحث: لا مقتطف مطابق",low
+749,title,"صبغة أوليا شعر أشقر رمادي مشرق 10/1 من غارنييه","صبغة أوليا شعر أشقر رمادي فاتح جداً 10/1 من غارنييه","https://www.garnier.com.au/about-our-brands/hair-colour/olia/olia-permanent-hair-colour-10-1-very-light-ashy-blonde",high
+749,feature,"تحتاج لاختبار حساسية قبل الاستخدام.","DELETE","https://www.garnier.com.au/about-our-brands/hair-colour/olia/olia-permanent-hair-colour-10-1-very-light-ashy-blonde (لم يظهر في المقتطف)",low
+750,not_found,"صبغة أوليا شعر أحمر غامق 4/6 من غارنييه","","بحث: لا مقتطف مطابق",low
+768,not_found,"بلسم ألترا دوكس بالزيتون الأسطوري من غارنييه","","بحث: لا مقتطف مطابق (الحجم غير مذكور)",low
+772,size,"بدون حجم في العنوان","400 مل","https://www.garnierarabia.com/en/about-our-brands/ultra-doux/rice-water/rice-water-shampoo",high
+778,size,"بدون حجم في العنوان","360 مل","https://care-outlet.com/en/products/garnier-ultra-doux-rice-water-starch-shampoo-400ml (ظهر البلسم كمنتج مرتبط فقط)",low
+795,size,"بدون حجم في العنوان","8 مل","https://bourjois.fr/products/mascara-twist-up-the-volume-24h-edition-3614227182455",high
+797,size,"بدون حجم في العنوان","8 مل","https://bourjois.fr/products/mascara-twist-up-the-volume-24h-edition-3614227182455 (المقاس الموحد للخط؛ الباركود نفسه لم يظهر)",medium
+798,size,"بدون حجم في العنوان","8 مل","https://bourjois.fr/products/mascara-volume-longueur-twist-up-the-volume-ultra-black-3616302737352",high

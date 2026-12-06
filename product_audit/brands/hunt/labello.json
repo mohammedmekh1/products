@@ -1,0 +1,42 @@
+{
+ "english": "Labello",
+ "arabic": "لابيللو",
+ "products": "3",
+ "example": "لابيلو Strawberry Shine مرطب شفاه بالفراولة 4.8 غ",
+ "sources": [
+  "https://www.labello.com/",
+  "https://en.wikipedia.org/wiki/Labello"
+ ],
+ "site": "https://www.labello.com/",
+ "snippet": "Overview of all Labello websites around the world. WELCOME TO Labello. SELECT A LOCAL MARKET WEBSITE. Copyright © Beiersdorf 2026",
+ "site_title": "WELCOME TO Labello",
+ "site_desc": "Overview of all Labello websites around the world. Please choose your country. ",
+ "about": "![Labello sitechooser](https://img.nivea.com/-/media/miscellaneous/media-center-items/5/4/d/4654c13f5e5240099144f55cd79373aa-original.jpg?rx=0&ry=1322&rw=5046&rh=1971&hash=6AA79A85F9F86310E23935B678712196)\n\n# Welcome to the Sitechooser\n\n### PLEASE SELECT A LOCAL MARKET WEBSITE\n\n[logo](https://www.labello.com/ \"logo\")\n\n#### Labello\n\n[Deutschland\\\\\n\\\\\nGermany](https://www.labello.de/)\n\n[Global](https://int.labello.com/)\n\n[Italia\\\\\n\\\\\nItaly](https://www.labello.it/)\n\n[México\\\\\n\\\\\nMexico](https://www.labello.com.mx/)\n\n[العربية ‎\\- الشرق الأوسط\\\\\n\\\\\nMiddle East](https://www.labello-me.com/ar-me)\n\n[Middle East - English\\\\\n\\\\\nMiddle East](https://www.labello-me.com/en-me)\n\n[Nederland\\\\\n\\\\\nThe Netherlands](https://www.labello.nl/)\n\n[Portugal](https://www.labello.pt/)\n\n[South Africa](https://www.labello.co.za/)\n\n[Schweiz - Deutsch\\\\\n\\\\\nSwitzerland](https://www.labello.ch/)\n\n[Suisse - Français\\\\\n\\",
+ "wiki": {
+  "about": "Labello is a brand of lip balm stick. It is produced by Beiersdorf AG in Germany and Austria. The labello lip care sticks are also sold under the name Labello Nivea, Liposan and Nivea Lip Care. Labello makes lip care products that are used for medical treatments, moisturizing, protection from sun or solely for cosmetic purposes.",
+  "img": null,
+  "url": "https://en.wikipedia.org/wiki/Labello"
+ },
+ "candidates": [
+  {
+   "file": "labello_0.png",
+   "src": "https://img.nivea.com/-/media/miscellaneous/media-center-items/5/4/d/4654c13f5e5240099144f55cd79373aa-original.jpg?rx=406&ry=1209&rw=4234&rh=2349&hash=321A19137871894D0463C4A3B213669F"
+  },
+  {
+   "file": "labello_1.png",
+   "src": "https://img.nivea.com/-/media/miscellaneous/media-center-items/5/4/d/4654c13f5e5240099144f55cd79373aa-original.jpg?rx=406&ry=1209&rw=4234&rh=2349&hash=321A19137871894D0463C4A3B213669F"
+  },
+  {
+   "file": "labello_2.png",
+   "src": "https://img.nivea.com/-/media/labellox/homepage/round-icon-114x114.png"
+  },
+  {
+   "file": "labello_3.png",
+   "src": "https://img.nivea.com/-/media/labellox/homepage/round-icon-114x114.png"
+  },
+  {
+   "file": "labello_4.png",
+   "src": "https://www.google.com/s2/favicons?domain=www.labello.com&sz=256"
+  }
+ ]
+}

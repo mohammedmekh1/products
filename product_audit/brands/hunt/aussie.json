@@ -1,0 +1,46 @@
+{
+ "english": "Aussie",
+ "arabic": "أوسي",
+ "products": "2",
+ "example": "Aussie Total Miracle بخاخ حماية الشعر من الحرارة 252 مل",
+ "sources": [
+  "https://aussie.com/en-us",
+  "https://en.wikipedia.org/wiki/Australians"
+ ],
+ "site": "https://aussie.com/en-us",
+ "snippet": "Aussie shampoos, stylers, and everything in between. Find the perfect collection of products that bring out the best in your hair. OUR PRODUCTS ARE CRUELTY-FREE",
+ "site_title": "Hair Products for Aussome Hair | Aussie",
+ "site_desc": "Aussie shampoos, stylers, and everything in between. Find the perfect collection of products that bring out the best in your hair.",
+ "about": "![](https://aussie.com/static/media/dot.svg)\n\n[Skip to main content](https://aussie.com/en-us#main)\n\n- [HOME](https://aussie.com/en-us)\n- SHOP\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n![](https://images.ctfassets.net/r62kv71tcwon/3HjDPl2TIJAeAAsmqzeXRW/ae734b75e7e184c3c54ac11138eeb89c/hair_type.png)\n\n\n\n![](https://images.ctfassets.net/r62kv71tcwon/3HjDPl2TIJAeAAsmqzeXRW/ae734b75e7e184c3c54ac11138eeb89c/hair_type.png)\n\n\n\n![](https://aussie.com/static/media/aussie-kangoroo-menu.svg)\n\n\n\n\n\n\n\n## Hair Type\n\n\n\n  - [Straight](https://aussie.com/en-us/shop?hairtype=Straight)\n\n  - [Wavy](https://aussie.com/en-us/shop?hairtype=Wavy)\n\n  - [Curly](https://aussie.com/en-us/shop?hairtype=Curly)\n\n  - [Coily](https://aussie.com/en-us/shop?hairtype=Coily)\n\n\n## PRODUCT TYPE\n\n  - [Shampoo](https://aussie.com/en-us/shop?type=Shampoo-Hair-Products)\n\n  - [Conditioner](https://aussie.com/en-us/shop?type=Conditioner-Hair-Products)\n\n  - [D",
+ "wiki": {
+  "about": "Australians, colloquially known as Aussies, are the citizens, nationals and individuals associated with the country Australia. This connection may be residential, legal, historical or ethno-cultural. For most Australians, several of these connections exist and are collectively the source of their being Australian. The country's law does not provide for any racial or ethnic component of nationality, instead relying on citizenship to define one as an Australian. In early colonial times, the term was primarily used for the native-born children of British and European settlers and convicts, before later broadening in scope. Since the postwar period, Australia has pursued an official policy of multiculturalism; it has the world's eighth-largest migrant population, with immigrants accounting for 30 percent of the population in 2019. Australian culture is of primarily Western origins, and is de",
+  "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Flag_of_Australia_%28converted%29.svg/1280px-Flag_of_Australia_%28converted%29.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "url": "https://en.wikipedia.org/wiki/Australians"
+ },
+ "candidates": [
+  {
+   "file": "aussie_0.png",
+   "src": "https://aussie.com/aussieFavicon.png"
+  },
+  {
+   "file": "aussie_1.png",
+   "src": "https://aussie.com/aussieFavicon.png"
+  },
+  {
+   "file": "aussie_2.png",
+   "src": "https://images.ctfassets.net/r62kv71tcwon/1phuLBifda8eQ16jd8PC9W/575c4b2a13792a998a832a41625568d3/172_Aussie-Logo.webp"
+  },
+  {
+   "file": "aussie_3.png",
+   "src": "https://images.ctfassets.net/r62kv71tcwon/5TJcdSkJMeCIc9nJ4udvUD/53bff9f8ddc0d24ed37e5565151591cc/Aussie_KIDS_Logo_RGB_Logo-White__1_.webp"
+  },
+  {
+   "file": "aussie_4.png",
+   "src": "https://www.google.com/s2/favicons?domain=aussie.com&sz=256"
+  },
+  {
+   "file": "aussie_5.png",
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Flag_of_Australia_%28converted%29.svg/1280px-Flag_of_Australia_%28converted%29.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  }
+ ]
+}
