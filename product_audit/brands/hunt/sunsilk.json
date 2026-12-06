@@ -1,0 +1,42 @@
+{
+ "english": "Sunsilk",
+ "arabic": "صن سيلك",
+ "products": "2",
+ "example": "صانسيلك شامبو إنستانت ريستور للشعر التالف 400 مل",
+ "sources": [
+  "https://www.unilever.com/brands/beauty-wellbeing/sunsilk/",
+  "https://en.wikipedia.org/wiki/Sunsilk"
+ ],
+ "site": "https://www.unilever.com/brands/beauty-wellbeing/sunsilk/",
+ "snippet": "Welcome to the Sunsilkhood! At Sunsilk we believe in supporting & inspiring girls to open up possibilities and giving them hair ready for all possibilities.",
+ "site_title": "Sunsilk | Unilever",
+ "site_desc": "At Sunsilk, we believe in supporting and inspiring girls to open up possibilities and giving them hair ready for all possibilities.",
+ "about": "[Skip to content](https://www.unilever.com/brands/beauty-wellbeing/sunsilk/#main)\n\nDefault Theme\n\nDefaultLightDark\n\n[What is a theme? (Opens in new window)](https://notices.unilever.com/corporate/en/sustainability/#what-is-a-theme)\n\nUnilever Global [Change location](https://www.unilever.com/location-selector/)\n\n[![Unilever logo - go to homepage](https://www.unilever.com/core-assets/logos/logo-wordmark.svg)](https://www.unilever.com/)\n\n[Menu](https://www.unilever.com/brands/beauty-wellbeing/sunsilk/#uco-header-menu)\n\n- Our company\n\n\n[Skip to Latest news stories](https://www.unilever.com/brands/beauty-wellbeing/sunsilk/#uco-header-menu-0-1) [Back](https://www.unilever.com/brands/beauty-wellbeing/sunsilk/#uco-header-menu-0-0)\n\n## Our company\n\n\n\n  - ![](https://www.unilever.com/content-images/92ui5egz/production/aed0e76715b584d2eae9b46fcfacabafa0ce7a88-1920x1080.jpg?rect=3,0,1914,1080&w=140&",
+ "wiki": {
+  "about": "Sunsilk is a British hair care brand produced by the company Unilever. The brand was introduced in 1954 in the UK and available in most countries globally.",
+  "img": "https://upload.wikimedia.org/wikipedia/commons/7/7e/Sunsilk_%282022%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "url": "https://en.wikipedia.org/wiki/Sunsilk"
+ },
+ "candidates": [
+  {
+   "file": "sunsilk_0.png",
+   "src": "https://www.unilever.com/content-images/92ui5egz/production/78ad2bde1d1366776ad298d63ed36d893e396a69-1920x1080.png?rect=0,36,1920,1008&w=1200&h=630&fm=jpg"
+  },
+  {
+   "file": "sunsilk_1.png",
+   "src": "https://www.unilever.com/content-images/92ui5egz/production/78ad2bde1d1366776ad298d63ed36d893e396a69-1920x1080.png?rect=0,36,1920,1008&w=1200&h=630&fm=jpg"
+  },
+  {
+   "file": "sunsilk_3.png",
+   "src": "https://www.unilever.com/apple-touch-icon.png"
+  },
+  {
+   "file": "sunsilk_5.png",
+   "src": "https://www.google.com/s2/favicons?domain=www.unilever.com&sz=256"
+  },
+  {
+   "file": "sunsilk_6.png",
+   "src": "https://upload.wikimedia.org/wikipedia/commons/7/7e/Sunsilk_%282022%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+  }
+ ]
+}
