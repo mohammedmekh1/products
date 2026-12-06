@@ -33,7 +33,7 @@ button:focus-visible{outline:3px solid var(--fg);outline-offset:2px}
 </main>
 <script type="application/json" id="q">__DATA__</script>
 <script>
-const Q=JSON.parse(document.getElementById('q').textContent),B='__BATCH__',SV='sallaclaude',DBK='sync'+B+'r14';
+const Q=JSON.parse(document.getElementById('q').textContent),B='__BATCH__',SV='sallaclaude',DBK='sync'+B+'r15';
 const $=id=>document.getElementById(id);$('cnt').textContent='عدد المنتجات في هذه الصفحة: '+Q.length;
 let stop=false,db=null,mcp=null,redo=false;const C={updated:0,noop:0,created:0,fail:0,skipped:0};
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
