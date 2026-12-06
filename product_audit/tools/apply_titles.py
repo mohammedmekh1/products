@@ -4,6 +4,9 @@ import csv,json,glob
 MAN={953:'مشروب عشبة وزيت اليانسون – 25 ظرف',954:'مشروب عشبة وزيت الكركديه – 25 ظرف',955:'مشروب عشبة وزيت الشاي الأخضر – 25 ظرف',956:'مشروب عشبة وزيت البابونج – 25 ظرف',1391:'زيت السعد عشبة وزيت – 250 مل'}
 new={}
 for x in csv.DictReader(open('product_audit/data/titles_v2.csv',encoding='utf-8-sig')): new[int(x['n'])]=MAN.get(int(x['n']),x['new'])
+import os
+if os.path.exists('product_audit/data/title_overrides.json'):   # owner decisions: final titles (r12)
+    for k,v in json.load(open('product_audit/data/title_overrides.json')).items(): new[int(k)]=v
 ch=0;changed=[]
 for f in sorted(glob.glob('product_audit/batches_v2/*.out.json')):
     d=json.load(open(f)); c=False
