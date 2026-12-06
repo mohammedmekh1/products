@@ -5,6 +5,7 @@ usage: python3 product_audit/tools/verify_search.py [--limit N] [--credits]   (r
 import os,sys,csv,json,time,re,urllib.request,urllib.error
 R='product_audit/data'
 KEYS=[k.strip() for k in ([os.environ.get('FIRECRAWL_API_KEY','')]+os.environ.get('FIRECRAWL_KEYS','').split(',')) if k.strip()]
+KEYS=list(dict.fromkeys(KEYS))
 if not KEYS: sys.exit('Set FIRECRAWL_API_KEY / FIRECRAWL_KEYS first.')
 def call(path,body=None,key=None):
     req=urllib.request.Request('https://api.firecrawl.dev'+path,data=json.dumps(body).encode() if body else None,headers={'Authorization':'Bearer '+key,'Content-Type':'application/json'})

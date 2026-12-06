@@ -1,3 +1,37 @@
 ﻿batch,n,field,current,correct,source,confidence,reason
 A001,45,not_found,مزيل عرق رول أون من ريكسونا – 50 مل,,,low,لم يظهر الباركود 59096849 في أي مصدر
 A005,828,not_found,,,,low,لا نتائج بالباركود أو بالاسم لفرشاة Move On؛ الباركود المجاور 3667890045336 يخص ليفة من Professional
+A001,50,not_found,,,,low,no matching source
+A001,82,not_found,,,,low,no matching source
+A001,91,not_found,زيت فيتامين إي للبشرة من دي لا كروز – 65 مل,,,low,no matching source
+A001,120,not_found,,,,low,no matching source
+A001,121,not_found,,,,low,no matching source
+A001,153,not_found,,,,low,no matching source
+A001,158,not_found,,,,low,no matching source
+A001,193,not_found,لوشن للجسم بحليب الأفوكادو من كلير – 400 مل,,,low,no matching source
+A002,264,not_found,,,,low,no matching source
+A002,270,not_found,,,,low,no matching source
+A002,271,not_found,,,,low,no matching source
+A002,295,not_found,,,,low,no matching source (barcode results unrelated; also brand field Move On conflicts with title/desc which say Exa)
+A002,296,not_found,بوكس إكسا معجون أسنان بنكهة الكرز مع فرشاة أطفال,,,low,no matching source
+A002,298,not_found,,,,low,no matching source
+A002,300,not_found,,,,low,no matching source
+A002,312,not_found,مرطب شفاه بنكهة فراولة من إكسا – 20 جرام,,,low,no matching source
+A002,319,not_found,,,,low,no matching source
+A002,393,not_found,,,,low,no matching source
+A003,563,not_found,,,,low,no matching source
+A003,566,not_found,,,,low,no matching source
+A003,584,not_found,,,,low,no matching source
+A003,591,not_found,,,,low,no matching source
+A004,746,not_found,صبغة أوليا شعر شوكولاتة ثلجي 4/15 من غارنييه,,,low,no matching source
+A004,747,not_found,,,,low,no matching source
+A004,750,not_found,,,,low,no matching source
+A004,754,not_found,,,,low,no matching source
+A004,794,not_found,,,,low,no matching source
+A005,820,not_found,,,,low,no matching source
+A005,821,not_found,,,,low,no matching source
+A005,841,not_found,,,,low,no matching source
+A005,862,not_found,,,,low,no matching source
+A005,901,not_found,,,,low,no matching source
+A005,940,not_found,,,,low,no matching source
+A006,1026,not_found,صابون هاروجيت الكبريت الإنجليزي – 100 جم,,,low,no matching source
