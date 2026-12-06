@@ -17,10 +17,39 @@ def clean(m):
     r=' '.join(out)
     if ch and len(r)<500: r+=' يُنصح بقراءة تعليمات الاستخدام والمكونات على العبوة قبل الاستعمال، وبحفظه في مكان بارد وجاف بعيداً عن متناول الأطفال.'
     return r,ch
+# ---- page description (d, HTML): same rules + extra
+DROPD=DROP+[r'اختباراً سريرياً|سريرياً|سريريا|تفتيح البشرة|تحت إشراف طبي|مجرب|بعض البائعين.*(يقوي|ينشط)|ينشط الجذور|يقوي الشعر|تقوي الشعر|يقوي مينا|يعزز مستويات الرطوبة']
+import html as H
+def clean_d(h):
+    ch=[]
+    for s in dc.sents(re.sub(r'<[^>]+>','\n',h)):
+        s0=s; s=H.unescape(s).strip()
+        drop=any(re.search(p,s) for p in DROPD)
+        if re.search(r'(?<![ء-ي])يضمن(?![ء-ي])|(?<![ء-ي])مضمون(?![ء-ي])',s):
+            s2=re.sub(r'فهذا يضمن|ما يضمن|يضمن لك|يضمن','يساعد على',s); s2=s2.replace('خيار مضمون','خيار مألوف').replace('اختيار مضمون بالمعنى العملي','اختيار مألوف').replace('مضمون','مألوف')
+            if s2!=s and s0 in h: h=h.replace(s0,s2,1); ch.append(('soft',s)); continue
+        if drop and s0 in h:
+            n=h.replace(s0,'',1)
+            n=re.sub(r'<(p|li)>\s*[.،]*\s*</\1>','',n)
+            h=n; ch.append(('drop',s))
+    return h,ch
 log=[]
 for f in sorted(glob.glob('product_audit/batches_v2/*.out.json')):
     d=json.load(open(f)); dirty=False
     for x in d:
+        if x['n'] in (1949,1950,1951):
+            keep=x.get('name_old'); js=json.dumps(x,ensure_ascii=False)
+            ns=re.sub(r'BB(?=\s*لاب)','بي بي',js).replace('بي بي لاب بي بي لاب','بي بي لاب').replace('بي بي لاب، بي بي لاب','بي بي لاب')
+            if ns!=js:
+                x.clear(); x.update(json.loads(ns)); 
+                if keep is not None: x['name_old']=keep
+                dirty=True; log.append((x['n'],'bb-fix','all'))
+        d0=x.get('d','')
+        if d0:
+            nd,chd=clean_d(d0)
+            if chd and nd!=d0:
+                x['d']=nd; dirty=True
+                for a,s_ in chd: log.append((x['n'],'page-'+a,s_[:160]))
         m=x.get('merchant','')
         if not m: continue
         nm,ch=clean(m)
@@ -28,5 +57,9 @@ for f in sorted(glob.glob('product_audit/batches_v2/*.out.json')):
             x['merchant']=nm; dirty=True
             for a,s in ch: log.append((x['n'],a,s[:160]))
     if dirty: json.dump(d,open(f,'w'),ensure_ascii=False,indent=0)
-w=csv.writer(open('product_audit/data/verify_final/DESC_FIXES.csv','w',newline='',encoding='utf-8-sig')); w.writerow(['n','action','sentence']); w.writerows(log)
+import os
+LP='product_audit/data/verify_final/DESC_FIXES.csv'
+old=[tuple(r) for r in list(csv.reader(open(LP,encoding='utf-8-sig')))[1:]] if os.path.exists(LP) else []
+log=old+[(str(a),b,c) for a,b,c in log]; log=list(dict.fromkeys(tuple(l) for l in log))
+w=csv.writer(open(LP,'w',newline='',encoding='utf-8-sig')); w.writerow(['n','action','sentence']); w.writerows(log)
 print(len(log),'changes',len({l[0] for l in log}),'products')

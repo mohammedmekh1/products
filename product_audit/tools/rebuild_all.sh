@@ -17,4 +17,5 @@ for f in sorted(glob.glob('product_audit/merchant/MERCHANT_A0*.csv')):
     w=csv.DictWriter(open(f,'w',newline='',encoding='utf-8-sig'),fieldnames=fl); w.writeheader(); w.writerows(rows); allr+=rows
 w=csv.DictWriter(open('product_audit/merchant/MERCHANT_FEED_ALL.csv','w',newline='',encoding='utf-8-sig'),fieldnames=fl); w.writeheader(); w.writerows(allr)
 P
+python3 product_audit/tools/exclude_supplements.py
 python3 product_audit/tools/check_names.py|tail -1; python3 product_audit/tools/title_check.py; python3 product_audit/tools/validate_merchant.py 2>&1|tail -1

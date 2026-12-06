@@ -10,7 +10,7 @@ rows=[]
 for n,x in sorted(it.items()):
     t=x.get('name','')+' '+x.get('merchant','')
     nm=x.get('name','')
-    if re.search(r'مكمل|\d+\s*(حبة|قرص|كبسولة|كبسولات)|أقراص|حلوى|مشروب|ظرف|ساشيه|علكة',nm) and not re.search(r'غسول|شامبو|كريم|سيروم|مقشر',nm):
+    if re.search(r'مكمل|\d+\s*(حبة|قرص|كبسولة|كبسولات)|أقراص|حلوى|مشروب|ظرف|ساشيه|علكة',nm) and 'قطن' not in nm and not re.search(r'غسول|شامبو|كريم|سيروم|مقشر',nm):
         h=[w for w,_ in dc.hits(x.get('merchant',''))]
         rows.append([n,x.get('name',''),x.get('brand',''),';'.join(sorted(set(h))),'مراجعة يدوية: لا ادعاء صحي، العبارة "ليس دواءً" موجودة' if re.search(r'لا يُعد دواء|ليس دواء|لا يعد دواء|مكمل غذائي',x['merchant']) else 'أضف تنبيه: مكمل غذائي وليس دواءً'])
 w=csv.writer(open(V+'SUPPLEMENTS_REVIEW.csv','w',newline='',encoding='utf-8-sig')); w.writerow(['n','name','brand','claim_words','note']); w.writerows(rows)
