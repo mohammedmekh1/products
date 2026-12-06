@@ -7,7 +7,8 @@ for f in glob.glob('product_audit/batches_v2/*.out.json'):
     for x in json.load(open(f)): it[str(x['n'])]=x
 fx=json.load(open('product_audit/data/verified_fixes.json')); have={(str(r['n']),r['old'],r['new']) for r in fx}
 rows=[]
-for f in sorted(glob.glob(V+'A00?_fc.csv')): rows+=[dict(r,batch='A%03d'%int(r['batch']) if r['batch'].isdigit() else r['batch']) for r in csv.DictReader(open(f,encoding='utf-8-sig'))]
+import sys
+for f in ([sys.argv[1]] if len(sys.argv)>1 else sorted(glob.glob(V+'A00?_fc.csv'))): rows+=[dict(r,batch='A%03d'%int(r['batch']) if r['batch'].isdigit() else r['batch']) for r in csv.DictReader(open(f,encoding='utf-8-sig'))]
 app=[];skip=[];nd=[];ns=[]
 for r in rows:
     if r['field']=='not_found': ns.append(r); continue
