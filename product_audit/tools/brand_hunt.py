@@ -38,6 +38,21 @@ def logo(src,dst):
     if box: rgb=rgb.crop(box)
     w,h=rgb.size; s=480/max(w,h); rgb=rgb.resize((max(1,int(w*s)),max(1,int(h*s))),Image.LANCZOS)
     c=Image.new('RGB',(600,600),(255,255,255)); c.paste(rgb,((600-rgb.width)//2,(600-rgb.height)//2)); c.save(dst,'PNG',optimize=True); return True
+def html_cands(html,base):
+    out=[]
+    def add(u):
+        if not u: return
+        u=urllib.parse.urljoin(base,u.strip().split(' ')[0])
+        if u.startswith('http') and not u.lower().split('?')[0].endswith(('.svg','.gif')) and u not in out: out.append(u)
+    for m in re.finditer(r'<link[^>]+rel=["\'](?:apple-touch-icon[^"\']*|icon|shortcut icon)["\'][^>]*>',html,re.I):
+        h=re.search(r'href=["\']([^"\']+)',m.group(0)); add(h and h.group(1))
+    for m in re.finditer(r'<img[^>]+>',html,re.I):
+        t=m.group(0)
+        if re.search(r'logo',t,re.I):
+            for a in ('data-src','src','data-lazy-src'):
+                h=re.search(a+r'=["\']([^"\']+)',t); 
+                if h: add(h.group(1))
+    return out[:6]
 def wiki(name):
     out={}
     for t in (name,name+' (brand)',name+' (company)'):
@@ -47,6 +62,20 @@ def wiki(name):
                 out={'about':d['extract'][:900],'img':(d.get('originalimage') or d.get('thumbnail') or {}).get('source'),'url':d.get('content_urls',{}).get('desktop',{}).get('page')}; break
         except Exception: pass
     return out
+a=sys.argv[1:]
+if '--retry-nologo' in a:
+    import glob
+    for fp in sorted(glob.glob(ROOT+'/hunt/*.json')):
+        f=json.load(open(fp,encoding='utf-8'))
+        if f.get('candidates') or not f.get('site'): continue
+        sc=api('scrape',{'url':f['site'],'formats':['rawHtml'],'onlyMainContent':False}); time.sleep(3.5)
+        d=sc.get('data') or {}; dom=urllib.parse.urlparse(f['site']).netloc
+        cl=html_cands(d.get('rawHtml') or '',f['site'])+['https://www.google.com/s2/favicons?domain=%s&sz=256'%dom]
+        s_=os.path.basename(fp)[:-5]; ok=0
+        for k,u in enumerate(cl):
+            if logo(u,'%s/candidates/%s_%d.png'%(ROOT,s_,k)): ok+=1; f.setdefault('candidates',[]).append({'file':'%s_%d.png'%(s_,k),'src':u})
+        json.dump(f,open(fp,'w',encoding='utf-8'),ensure_ascii=False,indent=1); print('retry',f['english'],'| logos',ok)
+    sys.exit(0)
 a=sys.argv[1:]; lim=int(a[a.index('--limit')+1]) if '--limit' in a else 10**9; start=int(a[a.index('--start')+1]) if '--start' in a else 0
 rows=list(csv.DictReader(open(ROOT+'/todo.csv',encoding='utf-8-sig')))
 st=json.load(open(ROOT+'/hunt_state.json')) if os.path.exists(ROOT+'/hunt_state.json') else {'done':[]}
@@ -61,10 +90,12 @@ for i,b in enumerate(rows):
     cands=[]
     if site:
         f['site']=site['url']; f['sources'].append(site['url']); f['snippet']=(site.get('description') or '')[:400]
-        sc=api('scrape',{'url':site['url'],'formats':['markdown'],'onlyMainContent':True}); time.sleep(3.5)
+        sc=api('scrape',{'url':site['url'],'formats':['markdown','rawHtml'],'onlyMainContent':False}); time.sleep(3.5)
         d=sc.get('data') or {}; m=d.get('metadata') or {}
         f['site_title']=m.get('title'); f['site_desc']=(m.get('description') or '')[:400]; f['about']=(d.get('markdown') or '')[:900]
         cands+= [u for u in (m.get('ogImage'),m.get('og:image'),m.get('favicon')) if isinstance(u,str) and u.startswith('http')]
+        cands+= html_cands(d.get('rawHtml') or '',site['url'])
+        dom=urllib.parse.urlparse(site['url']).netloc; cands.append('https://www.google.com/s2/favicons?domain=%s&sz=256'%dom)
     w=wiki(b['english'])
     if w: f['wiki']=w; f['sources'].append(w.get('url')); cands.append(w.get('img'))
     ok=0
