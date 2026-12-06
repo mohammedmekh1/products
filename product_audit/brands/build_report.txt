@@ -1,2 +1,2 @@
-rows written: 60
+rows written: 143
 rejected: 0

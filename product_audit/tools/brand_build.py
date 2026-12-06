@@ -14,10 +14,16 @@ for r in src.iter_rows(min_row=2,values_only=True):
     for p in re.split(r'\|',r[0] or ''): have.add(key(p))
 items=json.load(open(R+'/content.json',encoding='utf-8'))
 import shutil; os.makedirs(R+'/logos',exist_ok=True)
-for b in items:   # 'candidate' = file picked from brands/candidates; it is published as the brand logo
-    cf=next((R+d+b['candidate'] for d in ('/candidates/','/candidates3/') if b.get('candidate') and os.path.exists(R+d+b['candidate'])),None)
-    if cf and not b.get('logo'):
-        b['logo']=re.sub(r'[^a-z0-9]+','-',b['english'].lower()).strip('-')[:50]+'.png'; shutil.copy(cf,R+'/logos/'+b['logo'])
+from PIL import Image
+def to_logo(src,dst,size=600):
+    """square, white background, JPEG"""
+    im=Image.open(src).convert('RGBA'); bg=Image.new('RGBA',im.size,(255,255,255,255)); bg.alpha_composite(im); im=bg.convert('RGB')
+    w,h=im.size; side=int(max(w,h)*1.12); cv=Image.new('RGB',(side,side),(255,255,255)); cv.paste(im,((side-w)//2,(side-h)//2))
+    cv.resize((size,size),Image.LANCZOS).save(dst,'JPEG',quality=90)
+for b in items:   # 'candidate' = file picked from brands/<dir>; processed into logos/<slug>.jpg
+    d=b.get('dir','candidates'); src=R+'/'+d+'/'+b.get('candidate','')
+    if b.get('candidate') and os.path.exists(src):
+        b['logo']=re.sub(r'[^a-z0-9]+','-',b['english'].lower()).strip('-')[:50]+'.jpg'; to_logo(src,R+'/logos/'+b['logo'])
 wb=openpyxl.Workbook(); ws=wb.active; ws.append(hdr); err=[]; seen=set(); n=0
 for b in items:
     e=[]; en=b['english'].strip(); ar=(b.get('arabic') or '').strip()
