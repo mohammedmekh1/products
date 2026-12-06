@@ -5,6 +5,7 @@ sys.path.insert(0,'product_audit/tools'); import desc_claims as dc
 DROP=[r'العبوة أصلية من|تُباع بعبوتها الأصلية|يقدَّم بعبوته الأصلية|المنتج أصلي|يتوفر المنتج من .* بعبوته الأصلية|يصل في عبوته الأصلية|اختُبر تحت إشراف أطباء|مجربة تحت إشراف طبي|تأتي بعبوتها الأصلية',
  r'يقوي مينا|يقوي صفيحة الظفر|تقوي الشعر وتغذيه|يقوي حاجزها|يقوي الخصلات']
 SOFT=[(r'ومختبر جلدياً ونسائياً|مختبر جلدياً ونسائياً|ومختبر جلدياً|مختبر جلدياً','بحسب الماركة اختُبر جلدياً')]
+SIZEFIX={2027:('50 مل','35 مل'),2099:('100 مل','100 جم'),2135:('100 مل','100 جم'),2183:('250 مل','250 غ'),2184:('250 مل','250 غ'),2185:('250 مل','250 غ'),1265:('150 جم','150 مل'),1438:('400 جم','600 جم'),1439:('400 جم','600 جم')}
 def clean(m):
     ch=[]; out=[]
     for s in dc.sents(m):
@@ -44,6 +45,13 @@ for f in sorted(glob.glob('product_audit/batches_v2/*.out.json')):
                 x.clear(); x.update(json.loads(ns)); 
                 if keep is not None: x['name_old']=keep
                 dirty=True; log.append((x['n'],'bb-fix','all'))
+        if x['n'] in SIZEFIX:
+            keep=x.get('name_old'); js=json.dumps(x,ensure_ascii=False); o_,n_=SIZEFIX[x['n']]
+            ns=js.replace(o_,n_)
+            if ns!=js:
+                x.clear(); x.update(json.loads(ns))
+                if keep is not None: x['name_old']=keep
+                dirty=True; log.append((x['n'],'size-fix',o_+'>'+n_))
         d0=x.get('d','')
         if d0:
             nd,chd=clean_d(d0)

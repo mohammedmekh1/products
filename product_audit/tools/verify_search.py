@@ -38,6 +38,8 @@ def search(q):
                 continue
             if e.code==429 and wait: time.sleep(wait); continue
             return None
+        except (TimeoutError,OSError,urllib.error.URLError) as e:
+            time.sleep(10); continue
     return None
 cnt=0
 for r in rows:
@@ -51,7 +53,7 @@ for r in rows:
         name=x.get('name_en') or x.get('title_en') or r['title']
         res=search(' '.join(filter(None,[brand,name,size]))); time.sleep(3.5)
         out={'n':r['n'],'query':' '.join(filter(None,[brand,name,size])),'mode':'name','results':res or []}
-    with open(R+'/verify_search/A00%s.jsonl'%r['batch'],'a',encoding='utf-8') as f: f.write(json.dumps(out,ensure_ascii=False)+'\n')
+    with open(R+'/verify_search/A%03d.jsonl'%int(r['batch']),'a',encoding='utf-8') as f: f.write(json.dumps(out,ensure_ascii=False)+'\n')
     done.add(r['n']); cnt+=1
     if cnt%10==0: json.dump({'done':sorted(done)},open(R+'/verify_search_state.json','w'))
 json.dump({'done':sorted(done)},open(R+'/verify_search_state.json','w')); print('done',cnt)
