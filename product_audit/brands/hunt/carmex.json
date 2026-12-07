@@ -1,0 +1,20 @@
+{
+ "english": "Carmex",
+ "arabic": "كارمكس",
+ "products": "3",
+ "example": "كارميكس مرطب شفاه فريش تشيري 10 جم",
+ "sources": [
+  "https://en.wikipedia.org/wiki/Carmex"
+ ],
+ "wiki": {
+  "about": "Carmex, headquartered in Franklin, Wisconsin, is a lip balm brand produced by Carma Laboratories, Inc. It is sold in jars, sticks, and squeezable containers.",
+  "img": "https://upload.wikimedia.org/wikipedia/en/4/4f/Carmex_Containers.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "url": "https://en.wikipedia.org/wiki/Carmex"
+ },
+ "candidates": [
+  {
+   "file": "carmex_0.png",
+   "src": "https://upload.wikimedia.org/wikipedia/en/4/4f/Carmex_Containers.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+  }
+ ]
+}

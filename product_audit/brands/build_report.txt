@@ -1,0 +1,4 @@
+rows written: 220
+rejected: 0
+weak logos: 72
+repeated generated sentences: 0

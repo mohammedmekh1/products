@@ -1,0 +1,50 @@
+{
+ "english": "Eagle",
+ "arabic": "إيجل",
+ "products": "2",
+ "example": "Eagle حناء للشعر لون أسود 6 أكياس × 10 جم",
+ "sources": [
+  "https://eagleaesthetics.net/skincare-products",
+  "https://en.wikipedia.org/wiki/Eagle"
+ ],
+ "site": "https://eagleaesthetics.net/skincare-products",
+ "snippet": "Explore our premium skincare products, including Colorescience sunscreen, Epionce and Obagi skincare. Enhance your beauty and health with expert selections!",
+ "site_title": "Skincare Products",
+ "site_desc": "Explore our premium skincare products, including Colorescience sunscreen, Epionce and Obagi skincare. Enhance your beauty and health with expert selections!",
+ "about": "[![Eagle Aesthetics](https://img1.wsimg.com/isteam/ip/28279d9f-06f0-4d80-bac2-b983f7f76662/eagle%20logo.jpg/:/rs=h:104,cg:true,m/qt=q:95)](https://eagleaesthetics.net/ \"Eagle Aesthetics\")\n\n[Hamburger Site Navigation Icon](https://eagleaesthetics.net/skincare-products#)\n\n[![Eagle Aesthetics](https://img1.wsimg.com/isteam/ip/28279d9f-06f0-4d80-bac2-b983f7f76662/eagle%20logo.jpg/:/rs=h:104,cg:true,m/qt=q:95)](https://eagleaesthetics.net/ \"Eagle Aesthetics\")\n\n- [Home](https://eagleaesthetics.net/)\n- [About](https://eagleaesthetics.net/about)\n- [Specials!](https://eagleaesthetics.net/specials-1)\n- [How Do Treatments Work?](https://eagleaesthetics.net/how-do-treatments-work%3F)\n- [Skincare Products](https://eagleaesthetics.net/skincare-products)\n- [Contact](https://eagleaesthetics.net/contact)\n- [More](https://eagleaesthetics.net/skincare-products#)\n\n  - [Home](https://eagleaesthetics.net/)\n  ",
+ "wiki": {
+  "about": "Eagle is the common name for certain large predatory birds of prey within the family of the Accipitridae. While on a genetic level, only the subfamily Aquilinae comprises \"true eagles\", many other species are commonly referred to as eagles, such as the bald eagle, and the term generally carries no taxonomic weight. Most of the 68 species of eagles are from Eurasia and Africa. Outside this area, just 14 species can be found—two in North America, nine in Central and South America, and three in Australia.",
+  "img": "https://upload.wikimedia.org/wikipedia/commons/6/60/Eagles_together.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "url": "https://en.wikipedia.org/wiki/Eagle"
+ },
+ "candidates": [
+  {
+   "file": "eagle_0.png",
+   "src": "https://img1.wsimg.com/isteam/getty/477566013"
+  },
+  {
+   "file": "eagle_1.png",
+   "src": "https://img1.wsimg.com/isteam/getty/477566013"
+  },
+  {
+   "file": "eagle_6.png",
+   "src": "https://img1.wsimg.com/isteam/ip/28279d9f-06f0-4d80-bac2-b983f7f76662/eagle%20logo.jpg/:/rs=w:114,h:114,m"
+  },
+  {
+   "file": "eagle_7.png",
+   "src": "https://img1.wsimg.com/isteam/ip/28279d9f-06f0-4d80-bac2-b983f7f76662/eagle%20logo.jpg/:/rs=w:120,h:120,m"
+  },
+  {
+   "file": "eagle_8.png",
+   "src": "https://img1.wsimg.com/isteam/ip/28279d9f-06f0-4d80-bac2-b983f7f76662/eagle%20logo.jpg/:/rs=w:144,h:144,m"
+  },
+  {
+   "file": "eagle_9.png",
+   "src": "https://www.google.com/s2/favicons?domain=eagleaesthetics.net&sz=256"
+  },
+  {
+   "file": "eagle_10.png",
+   "src": "https://upload.wikimedia.org/wikipedia/commons/6/60/Eagles_together.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "english": "Pantene",
+ "arabic": "بانتين",
+ "products": "12",
+ "example": "بانتين بخاخ حماية من الحرارة Pro-V جولد سيريز 190 مل",
+ "sources": [
+  "https://pantene.com/en-us",
+  "https://en.wikipedia.org/wiki/Pantene"
+ ],
+ "site": "https://pantene.com/en-us",
+ "snippet": "Get shiny, healthy looking hair with Pantene shampoos, conditioners, styling products and hair treatments, designed to meet your hair's individual needs.",
+ "site_title": "Pantene",
+ "site_desc": "Get shiny, healthy looking hair with Pantene shampoos, conditioners, styling products and hair treatments, designed to meet your hair&#39;s individual needs.",
+ "about": "- ![](https://pantene.com/en-us)\n\n- Shop\n- Our Story\n- Blog\n- Discover\n\nUnited States - EN\n\n\nRegion/Country\n\n#### AUSTRALIA\n\n- [Australia](https://pantene.com/en-us)\n\n#### ASIA\n\n- [Chinese Mainland – Greater China](https://pantene.com/en-us)\n- [India - English](https://pantene.com/en-us)\n- [Indonesia - Bahasa](https://pantene.com/en-us)\n- [Japan](https://pantene.com/en-us)\n- [Malaysia](https://pantene.com/en-us)\n- [Philippine](https://pantene.com/en-us)\n- [Singapore](https://pantene.com/en-us)\n- [Thailand](https://pantene.com/en-us)\n\n#### EUROPE\n\n- [Belgium - Dutch](https://pantene.com/en-us)\n- [Belgium - French](https://pantene.com/en-us)\n- [Germany - German](https://pantene.com/en-us)\n- [Greece](https://pantene.com/en-us)\n- [Ireland](https://pantene.com/en-us)\n- [Italy - Italian](https://pantene.com/en-us)\n- [Netherlands](https://pantene.com/en-us)\n- [Poland](https://pantene.com/en-us)",
+ "wiki": {
+  "about": "Pantene is an American brand of hair care products now owned by Procter & Gamble (P&G). The product line originated in Europe in 1945 by Hoffmann-La Roche of Switzerland, which based the name on panthenol. It started to be introduced in the United States and around the world in 1985 when it was purchased by Richardson Vicks (Vicks) of the United States. That company was taken over in the same year by P&G in order for P&G to compete in the \"beauty product\" market rather than only functional products.",
+  "img": null,
+  "url": "https://en.wikipedia.org/wiki/Pantene"
+ },
+ "candidates": [
+  {
+   "file": "pantene_0.png",
+   "src": "http://pantene.com/cdn/shop/files/pantene_logo_1_1080x1080.png?v=1789408478"
+  },
+  {
+   "file": "pantene_1.png",
+   "src": "http://pantene.com/cdn/shop/files/pantene_logo_1_1080x1080.png?v=1789408478"
+  }
+ ]
+}
