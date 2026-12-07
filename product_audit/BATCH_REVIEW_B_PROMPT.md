@@ -5,8 +5,8 @@
 - لا تكتب/تطبع/تحفظ أي مفتاح. Firecrawl من متغيرات البيئة فقط (FIRECRAWL_API_KEY/FIRECRAWL_KEYS)؛ عند 402 توقف عن البحث وأبلغني.
 - لا معلومة في وصف بلا source_url مسجّل؛ إن لم تجد مصدراً احذف الادعاء. لا تخمّن ماركة أو GTIN.
 - اعمل commit بعد كل خطوة (git fetch ثم merge FETCH_HEAD ثم push)، وتوقف بعد كل دفعة وانتظر موافقتي.
-## الخطوة 0: الجرد
-ابحث عن ملف تصدير سلة في product_audit/data/store_export/ (xlsx/csv). إن لم يوجد: اسحب المنتجات بـproducts_list (per_page=50، كل الصفحات، خزّن الناتج في ملفات داخل scratchpad ثم اقرأه بـjq/python ولا تطبع JSON كاملاً). ابنِ product_audit/data/other_inventory.csv: id,sku,barcode/gtin,name,price,status,qty,brand,categories,weight,images_count,desc_len,url. استبعد ما هو في batches_v2 (طابق بالاسم/SKU/الباركود مع data/master_index.csv).
+## الخطوة 0: الجرد (المصدر: ملف في المستودع)
+المصدر المعتمد: `المنتجات/بيوتي ون1.xlsx` (ورقة «قائمة المنتجات»: الباركود، وصف المنتج، السعر؛ 1471 صفاً، 1464 باركوداً فريداً، 7 مكررات). يتقاطع 193 باركوداً منها مع الدفعات A001–A012 (data/master_index.csv) فتُستبعد، ويبقى نحو 1271 منتجاً جديداً للدفعات B. ابنِ product_audit/data/other_inventory.csv: barcode,name_raw,price,in_A(0/1),dup(0/1),gtin_valid,live_id,live_status,live_qty. طابق الباقي بالمتجر الحي لمعرفة وجوده وحالته: products_sku_get/products_list بـkeyword=الباركود أو SKU «MNT-<barcode>» (دفعات صغيرة، النتائج الكبيرة تُحفظ بملفات ثم jq). ملاحظة: المتجر الحي 4759 منتجاً بينما الملفان (مخزون محل جديد + بيوتي ون1) نحو 3550 فريداً؛ اكتب في التقرير المنتجات الحية غير المطابقة لأي باركود (≈1200) في data/live_unmatched.csv ولا تعالجها الآن. لا حاجة لتصدير سلة.
 ## الخطوة 1: قائمة المخاطر (قراءة فقط) → data/other_risk.csv
 منشورة بها: تفتيح/تبييض/علاج/تنحيف/ينمي الشعر، مكملات ومواد صحية، «مستوحى/تقليد/بديل» لعطور، باركود داخلي 2781، «عضوي 100%»/«خالٍ من البارابين بحسب أمازون»/«أصلي 100%»، أسعار أو مخزون غير منطقي. استخدم الأدوات: tools/desc_claims.py وexclude_supplements.py وغيرها. اعرض لي الملخص قبل أي تعديل؛ المعتمد يُصلح بـproducts_update_propose→apply بموافقتي، وإلا يُخفى بقراري.
 ## الخطوة 2: ترتيب الأولوية → data/other_priority.csv
