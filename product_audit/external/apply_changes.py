@@ -18,11 +18,14 @@ def main():
         for i,c in enumerate(hdr):
             if name not in col and c and f(c):col[name]=i+1
     skuc=next((i+1 for i,c in enumerate(hdr) if c.upper().startswith('SKU')),None)
+    noc=next((i+1 for i,c in enumerate(hdr) if c in('No.','No','row')),None)
+    nomap={str(ws.cell(r,noc).value).strip():r for r in range(h+1,ws.max_row+1) if noc and ws.cell(r,noc).value is not None}
     ok=bad=0;errs=[]
     with open(chg,encoding='utf-8-sig',newline='') as f:
         for rec in csv.DictReader(f):
             try: row=int(str(rec['row']).strip());cn=rec['column'].strip();txt=rec['new_text']
             except Exception: errs.append(('سطر غير مفهوم',rec));bad+=1;continue
+            if str(rec['row']).strip() in nomap: row=nomap[str(rec['row']).strip()]
             if cn not in col: errs.append(('عمود غير مسموح: '+cn,row));bad+=1;continue
             if skuc and str(ws.cell(row,skuc).value or '').strip()!=str(rec.get('SKU','')).strip():
                 errs.append(('SKU لا يطابق الصف',row));bad+=1;continue
