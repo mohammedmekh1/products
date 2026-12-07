@@ -48,9 +48,11 @@ def sanitize(html):
         if HEAD.match(b):
             nxt=out[i+1] if i+1<len(out) else ''
             sec=not txt(b).endswith(('؟','?'))
-            empty=(not nxt) or (HEAD.match(nxt) and (not sec or not txt(nxt).endswith(('؟','?'))))
+            faq=bool(re.search(r'(?:ال)?[أا]سئلة',txt(b)))
+            empty=(not nxt) or (HEAD.match(nxt) and (not sec or not txt(nxt).endswith(('؟','?')) or not faq))
             if empty:removed.append('[عنوان بلا محتوى] '+txt(b));continue
         res.append(b)
-    h=''.join(res);h2=re.sub(r'^(<p(?:\s[^>]*)?>)\s*:\s*',r'\1',h)
+    h=re.sub(r'<p(?:\s[^>]*)?>\s*</p>','',''.join(res));h2=re.sub(r'^(<p(?:\s[^>]*)?>)\s*:\s*',r'\1',h)
     if h2!=h:removed.append('[بادئة ":" في أول الوصف]')
+    h2=re.sub(r'<p(?:\s[^>]*)?>\s*</p>','',h2)
     return h2,removed
