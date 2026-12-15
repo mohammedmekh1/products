@@ -1,12 +1,17 @@
 """Clean customer-facing text of an Instinct package: drop source-voice phrases/sentences and internal notes.
 usage: python3 cleanup_pkg200.py in.json out.json"""
 import json,re,sys
-TRAIL=re.compile(r'[\s،]*(?:بحسب|حسب|كما\s+(?:تصفها|تذكر|تؤكد|تنشر|يصفها|يذكر|يؤكد|تذكره|تصفه))\s*(?:صفحة|موقع)?\s*(?:العلامة(?:\s+التجارية)?|المصدر|المصادر|المرجع|الإصدار|بيانات\s+المنتج|وصف\s+(?:المجموعة|الصانع|العلامة|البائع)|المورد|الشركة|صفحة\s+\S+|\w+)\b(?:\s+(?:الرسمية|البريطانية|الرسمي))?')
+TRAIL=re.compile(r'[\s،]*(?:كما\s+(?:تذكر|تصف|تصفها|تذكره|تصفه|تؤكد|تنشر|يذكر|يصف|يصفها|يذكره)(?:ه|ها)?|بحسب|حسب)\s*(?:(?:صفحة|موقع)\s+)?(?:(?:العلامة(?:\s+التجارية)?|المصدر|المصادر|المرجع|الإصدار|بيانات\s+المنتج|وصف\s+(?:المجموعة|الصانع|العلامة|البائع)|المورد|الشركة|مواصفات(?:\s+(?:العلامة|المنتج(?:\s+المنشورة)?))?|المواصفات(?:\s+المنشورة)?|البائع|المطابقة|المنتج|dm|Amazon|تسمية(?:\s+المورد)?|تخصيص\s+النسخة|وصف|بيانات)\b(?:\s+(?:الرسمية|البريطانية|الرسمي|المنشورة))?|\w+\s+(?:Amazon|dm)\b)')
+LEAD=re.compile(r'^\s*و?(?:تذكر|تصف|تؤكد|تنشر|توثق)\s+(?:المواصفات|مواصفات)?\s*(?:العلامة|المنتج|الشركة)?\s*(?:المنشورة\s+)?(?:بأن(?:ه|ها)?\s+|أن(?:ه|ها)?\s+)?')
 BADSENT=re.compile(r'البائع|Amazon|متجر آخر|المتجر السعودي|استُبعد|مسار رابط|المصدرين|المرجع|مرجع|صفحة|موقع|dm\b|تُعتمد|ملاحظة:|المصدر|المصادر|الرمز|الجرد|تسمية المورد|بيانات المنتج|كما تذكر|كما تؤكد')
 SIZE=re.compile(r'\d+(?:\.\d+)?\s*(?:مل|جم|جرام|غ|أونصة|أونصات)')
 def clean_sentence(s):
     t=s.strip()
     if not t:return ''
+    m=LEAD.match(t)
+    if m and len(t)>m.end()+8:
+        t=re.sub(r'\s+بأن(?:ه|ها)\s+',' ',t[m.end():]).strip()
+        t=re.sub(r'^،\s*','',t)
     if 'البائع' in t and SIZE.search(t) and len(t)<80: return re.sub(TRAIL,'',re.sub(r'\s*(?:حسب|بحسب)\s+(?:صفحة|وصف)\s+البائع','',t))
     t2=re.sub(TRAIL,'',t).strip()
     if BADSENT.search(t2):return ''
@@ -39,12 +44,15 @@ def clean_html(h):
     return ''.join(out)
 if __name__=='__main__':
     d=json.load(open(sys.argv[1],encoding='utf-8'))
+    raw_first={x['n']:x['description_html'] for x in d if x.get('upload_ready')}
     for x in d:
         if not x.get('upload_ready'):continue
         x['description_html']=clean_html(x['description_html'])
         for k in('merchant_description','meta_description','short_desc'):
             x[k]=clean_plain(x[k]) if k=='merchant_description' else (re.sub(TRAIL,'',x[k]).strip().rstrip('،')+('' if x[k].strip().endswith('.') else '.') if x[k] else x[k])
         h=x['description_html']
+        if LEAD.match(re.sub(r'<[^>]+>','',re.match(r'<p>(.*?)</p>',raw_first[x['n']]).group(1)) if raw_first.get(x['n']) else ''):
+            h=re.sub(r'^<p>(.*?)</p>',lambda m:'<p>%s: %s</p>'%(x['name_ar'],m.group(1)),h,count=1)
         first=re.match(r'<p>(?!<strong>)(.*?)</p>',h)
         if not first or len(first.group(1))<40:
             m=re.split(r'(?<=[.!؟])\s+',x['merchant_description'])[0] if x['merchant_description'] else ''
@@ -73,6 +81,8 @@ if __name__=='__main__':
      153:'بخاخ بانتين من خط Gold Series يُرش على الشعر قبل أدوات التصفيف الحرارية، في عبوة 190 مل (6.4 أونصة سائلة).',
      169:'مرطب شفاه فازلين ليب ثيرابي بإصدار زبدة الكاكاو (كوكوا بتر) في عبوة ميني 7 جم، بلسم هلامي.',
      174:'بخاخ أوسي توتال ميراكل بالمشمش للحماية من حرارة التصفيف في عبوة 252 مل، بزيت نواة المشمش وزيت المكاديميا.',
+     160:'برايمر سوفت مات من نارس في عبوة 30 مل، بقوام جل مائي خفيف يتحول إلى لمسة مخملية مطفية مع تقنية للتحكم باللمعان.',
+     176:'جل حواجب شفاف من بنفِت براو سيتر في عبوة 7 مل، بتركيبة مرنة سريعة الجفاف بلا قشور وعصا مزدوجة الجانبين.',
      175:'بخاخ أوسي ميراكل ريبيرر بالألوفيرا للحماية من حرارة التصفيف في عبوة 251 مل بصيغة غير مضغوطة.'}
     for x in d:
         if x['n'] in META:x['meta_description']=META[x['n']]
@@ -80,4 +90,14 @@ if __name__=='__main__':
         if x['n']==100:x['description_html']=x['description_html'].replace('الطبيعية','')
         for k in('description_html','merchant_description','meta_description'):
             if x.get(k):x[k]=x[k].replace('ويُترك ليثبت','ويُترك ليجف').replace('يُترك لحظة ليثبت','يُترك لحظة ليجف').replace('ليثبت','ليجف')
+    MID=re.compile(r'،\s*و?(?:تذكر|تصف)\s+(?:مواصفات|المواصفات)?\s*(?:العلامة|المنتج|العبوة)?\s*(?:المنشورة\s+)?(?:بأن(?:ه|ها)?\s+|أن(?:ه|ها)?\s+)?')
+    START=re.compile(r'(^|[.!؟]\s+)(?:تذكر|تصف)\s+(?:مواصفات|المواصفات)?\s*(?:العلامة|المنتج|العبوة)?\s*(?:بأن(?:ه|ها)?\s+|أن(?:ه|ها)?\s+)?')
+    for x in d:
+        if not x.get('upload_ready'):continue
+        for k in('description_html','merchant_description','meta_description','short_desc'):
+            t=x.get(k) or ''
+            t=MID.sub('، ',t);t=START.sub(lambda m:m.group(1),t)
+            t=t.replace('، وأن ','، و').replace(': وأن ',': ').replace('. وأن ','. ').replace('.، ','. ')
+            t=re.sub(r'\s+بأنه\s+',' ',t) if False else t
+            x[k]=t
     json.dump(d,open(sys.argv[2],'w',encoding='utf-8'),ensure_ascii=False,indent=1)
