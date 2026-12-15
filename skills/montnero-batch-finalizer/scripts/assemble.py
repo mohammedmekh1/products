@@ -11,7 +11,7 @@ inv={int(r['رقم المنتج']):r for r in (dict(zip(h,x)) for x in it) if r[
 def ok(g):
     g=str(g or '').strip()
     if not g.isdigit() or len(g) not in(8,12,13,14):return False
-    d=[int(c) for c in g[::-1]];s=sum(x*(3 if i%2 else 1) for i,x in enumerate(d[1:]));return (10-s%10)%10==d[0]
+    d=[int(c) for c in g[::-1]];s=sum(x*(3 if i%2==0 else 1) for i,x in enumerate(d[1:]));return (10-s%10)%10==d[0]
 iss=json.load(open(os.path.join(W,'issues.json'))) if os.path.exists(os.path.join(W,'issues.json')) else {}
 rows=[];stat=collections.Counter()
 for fo in sorted(glob.glob(os.path.join(W,'out','out_*.json'))):
