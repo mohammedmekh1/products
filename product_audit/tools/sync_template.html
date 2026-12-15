@@ -88,6 +88,10 @@ function diff(x,p){
   if(Number(p.quantity)!==x.qty){u.quantity=x.qty;ch.push('quantity')}
   {const w=Number(p.weight),g=p.weight_type==='kg'?w*1000:w; /* no confirmed weight in our data: replace empty/zero/default 500 g with 0.2 kg; keep any other value */ if(!(w>0)||g===500){u.weight=0.2;u.weight_type='kg';ch.push('weight','weight_type')}}
   if(x.gtin&&p.gtin!==x.gtin){u.gtin=x.gtin;ch.push('gtin')}
+  {const FS=2097581875;const cur=(p.categories||[]).map(c=>Number(c.id));
+   if(x.price<290&&!cur.includes(FS)){u.categories=[...cur,FS];ch.push('categories')}}
+  {const slug=String(x.name).replace(/[^\u0600-\u06FFA-Za-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,90);
+   if(slug&&(m.url||'')!==slug){u.metadata_url=slug;ch.push('metadata_url')}}
   if(x.brand&&BR[x.brand]&&!(p.brand&&p.brand.id===BR[x.brand])){u.brand_id=BR[x.brand];ch.push('brand_id')}
   return {u,ch,oldPrice:pr};
 }
@@ -115,6 +119,8 @@ async function one(x){
         }catch(e){
           const m=String((e&&e.message)||e);
           if(attempt===0&&chx.includes('gtin')&&/gtin/i.test(m)){chx=chx.filter(k=>k!=='gtin');delete ux.gtin;res.gtinDuplicate=true;
+            if(!chx.length){res.result='noop';res.changed=[];break}continue}
+          if(attempt===0&&chx.includes('metadata_url')&&/url|slug|رابط/i.test(m)){chx=chx.filter(k=>k!=='metadata_url');delete ux.metadata_url;res.urlSkipped=true;
             if(!chx.length){res.result='noop';res.changed=[];break}continue}
           throw e;
         }
