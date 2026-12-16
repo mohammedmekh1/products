@@ -5,7 +5,7 @@ Images: file names in the package are turned into <images_base_url><file> (https
 already has an image (package images are extra; the product's own image stays main)."""
 import json,sys,csv,re
 def faq_acc(h):
-    m=re.search(r'(<p><strong>أسئلة شائعة</strong></p>)<ul>(.*?)</ul>',h,re.S)
+    m=re.search(r'(<p><strong>(?:ال)?أسئلة (?:ال)?شائعة</strong></p>)<ul>(.*?)</ul>',h,re.S)
     box='border:1px solid #e3e3e3;border-radius:14px;padding:12px 16px;margin:8px 0;background:#fff'
     if not m:
         m2=re.search(r'(<p><strong>أسئلة شائعة</strong></p>)((?:<p><strong>[^<]+</strong></p><p>[^<]*</p>)+)\s*$',h,re.S)
