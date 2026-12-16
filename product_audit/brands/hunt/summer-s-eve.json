@@ -1,0 +1,30 @@
+{
+ "english": "Summer's Eve",
+ "arabic": "الصيف إيف",
+ "products": "1",
+ "example": "Summer's Eve غسول نسائي ليلي بالخزامى 354 مل",
+ "sources": [
+  "https://www.summerseve.com/",
+  "https://en.wikipedia.org/wiki/Summer's_Eve"
+ ],
+ "site": "https://www.summerseve.com/",
+ "snippet": "Summer's Eve® products are made specifically for your vaginal area. Visit our site and find out which product is right for you.",
+ "site_title": "Summers Eve® Feminine Hygiene Products",
+ "site_desc": "Summer’s Eve® products are made specifically for your vaginal area. Visit our site and find out which product is right for you.",
+ "about": "[Skip to main content](https://www.summerseve.com/#main-content)\n\n[Find Your Favorite Summer's Eve](https://www.summerseve.com/quiz-ps)\n\n[Summer's Eve home](https://www.summerseve.com/)\n\n[Find Your Favorite Summer's Eve](https://www.summerseve.com/quiz-ps)\n\n## Main navigation\n\n- [Products](https://www.summerseve.com/feminine-hygiene-products)  - [New Arrivals](https://www.summerseve.com/feminine-hygiene-products?by_product_type%5B611%5D=611)\n  - [All Products](https://www.summerseve.com/feminine-hygiene-products)\n  - [Cleansing Washes](https://www.summerseve.com/feminine-hygiene-products?by_product_type%5B516%5D=516)\n  - [Cleansing Cloths](https://www.summerseve.com/feminine-hygiene-products?by_product_type%5B521%5D=521)\n  - [Douches](https://www.summerseve.com/feminine-hygiene-products?by_product_type%5B536%5D=536)\n  - [Freshening Sprays](https://www.summerseve.com/feminine-hygiene-prod",
+ "wiki": {
+  "about": "Summer's Eve is an American brand of feminine hygiene products that is produced by the C.B. Fleet Company, a subsidiary of Prestige Consumer Healthcare.",
+  "img": null,
+  "url": "https://en.wikipedia.org/wiki/Summer's_Eve"
+ },
+ "candidates": [
+  {
+   "file": "summer-s-eve_0.png",
+   "src": "https://www.summerseve.com/sites/summerseve/themes/custom/summerseve_theme/images/opengraph-image.png"
+  },
+  {
+   "file": "summer-s-eve_1.png",
+   "src": "https://www.summerseve.com/sites/summerseve/themes/custom/summerseve_theme/images/opengraph-image.png"
+  }
+ ]
+}

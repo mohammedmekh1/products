@@ -1,0 +1,30 @@
+{
+ "english": "Gillette Venus",
+ "arabic": "جيليت فينوس",
+ "products": "3",
+ "example": "جيليت فينوس شفرات حلاقة للنساء Venus Oceana عدد 3",
+ "sources": [
+  "https://www.gillettevenus.com/en-us/?srsltid=AY6E962Phl1-FrX1qyu79QX-o2DMayJeKrXr97n5d5krqDKN1PuM9pfZ",
+  "https://en.wikipedia.org/wiki/Gillette"
+ ],
+ "site": "https://www.gillettevenus.com/en-us/?srsltid=AY6E962Phl1-FrX1qyu79QX-o2DMayJeKrXr97n5d5krqDKN1PuM9pfZ",
+ "snippet": "Collection of Venus razors, blades, shave gel, electric devices and more, all designed especially for women to give you a close shave and silky skin.",
+ "site_title": "Explore Women's Razors and Shaving Products | Venus US",
+ "site_desc": "Collection of Venus razors, blades, shave gel, electric devices and more, all designed especially for women to give you a close shave and silky skin.",
+ "about": "[Skip to Content](https://www.gillettevenus.com/en-us/#content-wrapper)\n\n[![Gillette Venus logo](https://images.ctfassets.net/a1k1e8b6hae3/01Gy0ppXLuWc5X7aTtQohW/e45db6dd85bd26907b6869e92344e60d/Vector.svg?fm=webp&q=80)](https://www.gillettevenus.com/en-us/)\n\nProducts\n\nArticles\n\nAbout US\n\nAlso explore: [![JOY](https://images.ctfassets.net/a1k1e8b6hae3/6zeGS8YnDqFggnMBFBaGJu/14c267a33b685e62fdd7dc530e15640a/joy-glee-logo.png)](https://www.gillettevenus.com/en-us/joy-and-glee/)\n\nSearch\n\n[Country Selector](https://www.gillettevenus.com/en-us/country-selector/)\n\n![Extra Smooth Sensitive Refillable razor](https://images.ctfassets.net/a1k1e8b6hae3/6iFZ8kQ3Zsf2ghNCxg5LXB/589373272512c2ad32599dc8327f0436/Venus_Homepage_Banner_2_DT.jpg?fm=webp&q=80)\n\n# Designed to help protect sensitive skin\n\n[Discover the Razor](https://www.gillettevenus.com/en-us/products/refillable-razors/extra-smooth-sensitiv",
+ "wiki": {
+  "about": "Gillette is an American brand of safety razors and other personal care products including shaving supplies, owned by the multi-national corporation Procter & Gamble (P&G). Based in Boston, Massachusetts, United States, it was owned by The Gillette Company, a supplier of products under various brands until that company merged into P&G in 2005. The Gillette Company was founded by King C. Gillette in 1901 as a safety razor manufacturer.",
+  "img": null,
+  "url": "https://en.wikipedia.org/wiki/Gillette"
+ },
+ "candidates": [
+  {
+   "file": "gillette-venus_0.png",
+   "src": "https://images.ctfassets.net/a1k1e8b6hae3/5NeIsZebsIMkPxYXfvhuG3/8d5859ca74374c612902cec861182ae7/About_Us_IMG_2_DT.jpg"
+  },
+  {
+   "file": "gillette-venus_1.png",
+   "src": "https://images.ctfassets.net/a1k1e8b6hae3/5NeIsZebsIMkPxYXfvhuG3/8d5859ca74374c612902cec861182ae7/About_Us_IMG_2_DT.jpg"
+  }
+ ]
+}

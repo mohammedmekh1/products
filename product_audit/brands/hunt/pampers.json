@@ -1,0 +1,38 @@
+{
+ "english": "Pampers",
+ "arabic": "بامبرز",
+ "products": "1",
+ "example": "بامبرز مناديل مبللة للأطفال 99% ماء 60 قطعة",
+ "sources": [
+  "https://www.pampers.com/en-us",
+  "https://en.wikipedia.org/wiki/Pampers"
+ ],
+ "site": "https://www.pampers.com/en-us",
+ "snippet": "Our Products · Pampers® Cruisers 360°™. PULL-ON DIAPERS; ACTIVE FIT · Pampers® Swaddlers 360°™. DIAPERS; EASY CHANGES · Pampers® Easy Ups™. DIAPERS; EASY ON EASY ...",
+ "site_title": "Diapers, Baby Care, and Parenting Information | Pampers US",
+ "site_desc": "Discover Pampers — quality diapers, wipes, and pants plus trusted diapering & parenting advice, tools & rewards to support your baby’s journey with care and expert knowledge",
+ "about": "[Skip to main content](https://www.pampers.com/en-us#to-main-content \"Skip to main content\") [Skip to search](https://www.pampers.com/en-us#to-search \"Skip to search\")\n\n[![Pampers logo](https://images.ctfassets.net/pfeg73t23esw/7kSccXJcqkQ9i65rLfoiwN/41259ca8e5eda76d4aa1b07cd43662cd/Pampers_Logo_Revamp.svg?w=3840&q=75)](https://www.pampers.com/en-us)\n\n[Rewards](https://app.adjust.com/ysjv7c?campaign=Top_Navigation&adgroup=Button_App&creative=Mobile_Button_App_Apr26&fallback=https%3A%2F%2Fwww.pampers.com%2Fen-us%2Fapp-qr-code)\n\n[Sign in to your account](https://www.pampers.com/en-us/auth?flowname=register)\n\n[![Pampers logo](https://images.ctfassets.net/pfeg73t23esw/7kSccXJcqkQ9i65rLfoiwN/41259ca8e5eda76d4aa1b07cd43662cd/Pampers_Logo_Revamp.svg?w=3840&q=75)](https://www.pampers.com/en-us)\n\n[Products](https://www.pampers.com/en-us/products)\n\nPampers is the #1 Pediatrician Recommended Brand\n",
+ "wiki": {
+  "about": "Pampers is an American brand that sells baby and toddler products marketed by Procter & Gamble. This includes diapers, wipes etc.",
+  "img": "https://thumb.wikimedia.org/wikipedia/en/thumb/1/17/Pampers_logo.svg/500px-Pampers_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "url": "https://en.wikipedia.org/wiki/Pampers"
+ },
+ "candidates": [
+  {
+   "file": "pampers_0.png",
+   "src": "https://images.ctfassets.net/pfeg73t23esw/2wLBJOnQPQaVfpzXVOazaC/ff7e0f17405c4041d0f9f285301a16f6/favicon_Pampers_teal_1.png"
+  },
+  {
+   "file": "pampers_1.png",
+   "src": "https://images.ctfassets.net/pfeg73t23esw/2wLBJOnQPQaVfpzXVOazaC/ff7e0f17405c4041d0f9f285301a16f6/favicon_Pampers_teal_1.png"
+  },
+  {
+   "file": "pampers_5.png",
+   "src": "https://www.google.com/s2/favicons?domain=www.pampers.com&sz=256"
+  },
+  {
+   "file": "pampers_6.png",
+   "src": "https://thumb.wikimedia.org/wikipedia/en/thumb/1/17/Pampers_logo.svg/500px-Pampers_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  }
+ ]
+}

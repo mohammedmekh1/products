@@ -1,0 +1,34 @@
+{
+ "english": "Arm & Hammer",
+ "arabic": "الذراع & هامر",
+ "products": "8",
+ "example": "Arm & Hammer مزيل عرق Essentials فريش 71 جم",
+ "sources": [
+  "https://www.armandhammer.com/en",
+  "https://en.wikipedia.org/wiki/Arm_%26_Hammer"
+ ],
+ "site": "https://www.armandhammer.com/en",
+ "snippet": "Explore all of ARM and HAMMER products for your household or personal care needs. Find baking soda, cat litter, laundry detergent, toothpaste, deodorant",
+ "site_title": "\n    ARM & HAMMER™ Products | More Power to You™\n",
+ "site_desc": "Explore all of ARM and HAMMER products for your household or personal care needs. Find baking soda, cat litter, laundry detergent, toothpaste, deodorant and more.",
+ "about": "- [About Us](https://www.armandhammer.com/en/about-us)\n- Where To Buy\n\n- [FAQ's](https://www.armandhammer.com/en/faq)\n\nUS/ENG\n\n- [US/ENG](https://www.armandhammer.com/en/)\n- [CA/ENG](https://www.armandhammer.com/en-ca/)\n- [CA/FR](https://www.armandhammer.com/fr-ca/)\n- [US/ESP](https://www.armandhammer.com/es/)\n\n[![AHLogoSmall](https://www.armandhammer.com/-/media/aah/common/ahlogosmall.png?h=62&w=62&hash=6461CB7C1FAA1737BCF644DA8C1BFD79)](https://www.armandhammer.com/)\n\nClose PopUp\n\nClose\n\nThe resource you are looking for has been removed, had its name changed, or is temporarily unavailable.\n\nUS/ENG\n\n- [US/ENG](https://www.armandhammer.com/en/)\n- [CA/ENG](https://www.armandhammer.com/en-ca/)\n- [CA/FR](https://www.armandhammer.com/fr-ca/)\n- [US/ESP](https://www.armandhammer.com/es/)\n\nBack To Menu\n\n- Baking Soda\n\n\n\n\n\n\n\n\n\n\n[Baking Soda](https://www.armandhammer.com/en/baking-soda)\n\n\n\n  - [B",
+ "wiki": {
+  "about": "Arm & Hammer is a brand of baking soda–based consumer products marketed by Church & Dwight, a major American manufacturer of household products. The logo of the brand depicts the ancient symbol of a muscular arm holding a hammer inside a red circle with the brand name and slogan. Originally associated solely with baking soda and washing soda, the company began to expand the brand to other products in the late 1970s by using baking soda as a deodorizing ingredient. The new products included toothpaste, laundry detergent, underarm deodorant, and cat litter.",
+  "img": "https://thumb.wikimedia.org/wikipedia/en/thumb/0/07/Arm_%26_Hammer_logo.svg/330px-Arm_%26_Hammer_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "url": "https://en.wikipedia.org/wiki/Arm_%26_Hammer"
+ },
+ "candidates": [
+  {
+   "file": "arm-hammer_0.png",
+   "src": "https://www.armandhammer.com/-/media/aah/common/ahlogo.png"
+  },
+  {
+   "file": "arm-hammer_1.png",
+   "src": "https://www.armandhammer.com/-/media/aah/common/ahlogo.png"
+  },
+  {
+   "file": "arm-hammer_4.png",
+   "src": "https://thumb.wikimedia.org/wikipedia/en/thumb/0/07/Arm_%26_Hammer_logo.svg/330px-Arm_%26_Hammer_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  }
+ ]
+}

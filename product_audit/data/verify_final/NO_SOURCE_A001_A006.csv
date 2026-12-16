@@ -1,0 +1,162 @@
+﻿batch,n,field,current,correct,source,confidence,reason
+A001,45,not_found,مزيل عرق رول أون من ريكسونا – 50 مل,,,low,لم يظهر الباركود 59096849 في أي مصدر
+A005,828,not_found,,,,low,لا نتائج بالباركود أو بالاسم لفرشاة Move On؛ الباركود المجاور 3667890045336 يخص ليفة من Professional
+A001,50,not_found,,,,low,no matching source
+A001,82,not_found,,,,low,no matching source
+A001,91,not_found,زيت فيتامين إي للبشرة من دي لا كروز – 65 مل,,,low,no matching source
+A001,120,not_found,,,,low,no matching source
+A001,121,not_found,,,,low,no matching source
+A001,153,not_found,,,,low,no matching source
+A001,158,not_found,,,,low,no matching source
+A001,193,not_found,لوشن للجسم بحليب الأفوكادو من كلير – 400 مل,,,low,no matching source
+A002,264,not_found,,,,low,no matching source
+A002,270,not_found,,,,low,no matching source
+A002,271,not_found,,,,low,no matching source
+A002,295,not_found,,,,low,no matching source (barcode results unrelated; also brand field Move On conflicts with title/desc which say Exa)
+A002,296,not_found,بوكس إكسا معجون أسنان بنكهة الكرز مع فرشاة أطفال,,,low,no matching source
+A002,298,not_found,,,,low,no matching source
+A002,300,not_found,,,,low,no matching source
+A002,312,not_found,مرطب شفاه بنكهة فراولة من إكسا – 20 جرام,,,low,no matching source
+A002,319,not_found,,,,low,no matching source
+A002,393,not_found,,,,low,no matching source
+A003,563,not_found,,,,low,no matching source
+A003,566,not_found,,,,low,no matching source
+A003,584,not_found,,,,low,no matching source
+A003,591,not_found,,,,low,no matching source
+A004,746,not_found,صبغة أوليا شعر شوكولاتة ثلجي 4/15 من غارنييه,,,low,no matching source
+A004,747,not_found,,,,low,no matching source
+A004,750,not_found,,,,low,no matching source
+A004,754,not_found,,,,low,no matching source
+A004,794,not_found,,,,low,no matching source
+A005,820,not_found,,,,low,no matching source
+A005,821,not_found,,,,low,no matching source
+A005,841,not_found,,,,low,no matching source
+A005,862,not_found,,,,low,no matching source
+A005,901,not_found,,,,low,no matching source
+A005,940,not_found,,,,low,no matching source
+A006,1026,not_found,صابون هاروجيت الكبريت الإنجليزي – 100 جم,,,low,no matching source
+A006,1076,not_found,,,,low,no matching source
+A006,1079,not_found,,,,low,no matching source
+A006,1088,not_found,,,,low,no matching source
+A006,1129,not_found,,,,low,no matching source
+A006,1138,not_found,,,,low,no matching source
+A006,1146,not_found,,,,low,no matching source
+A006,1169,not_found,,,,low,no matching source
+A006,1188,not_found,,,,low,no matching source
+A006,1051,not_found,,,,low,no matching source
+A006,1058,not_found,,,,low,no matching source
+A006,1080,not_found,,,,low,no matching source
+A006,1094,not_found,,,,low,no matching source
+A006,1120,not_found,,,,low,no matching source
+A006,1127,not_found,,,,low,no matching source
+A006,1139,not_found,,,,low,no matching source
+A006,1150,not_found,,,,low,no matching source
+A006,1068,not_found,,,,low,"barcode results are other Axe variants, no match for the barcode"
+A006,1056,not_found,,,,low,no matching source
+A006,1087,not_found,,,,low,no matching source
+A006,1168,not_found,,,,low,no matching source
+A006,1190,not_found,,,,low,no matching source
+A007,1311,not_found,,,,low,لا نتائج مرتبطة بالباركود
+A007,1316,not_found,,,,low,لا نتائج مرتبطة بالباركود
+A007,1325,not_found,,,,low,لا نتائج مرتبطة بالباركود
+A007,1328,not_found,,,,low,لا نتائج مرتبطة بالباركود
+A007,1330,not_found,,,,low,لا نتائج مرتبطة بالباركود
+A007,1340,not_found,,,,low,لا نتائج مرتبطة بالباركود
+A007,1345,not_found,,,,low,لا نتائج مرتبطة بالباركود
+A007,1346,not_found,,,,low,لا نتائج مرتبطة بالباركود
+A007,1348,not_found,,,,low,لا نتائج مرتبطة بالباركود
+A007,1355,not_found,,,,low,لا نتائج مرتبطة بالباركود
+A007,1359,not_found,,,,low,لا نتائج مرتبطة بالباركود
+A007,1362,not_found,,,,low,لا نتائج مرتبطة بالباركود
+A007,1380,not_found,,,,low,لا نتائج مرتبطة بالباركود
+A007,1202,not_found,,,,low,لا نتائج متعلقة بالمنتج
+A007,1249,not_found,,,,low,لا نتائج متعلقة بالمنتج
+A007,1251,not_found,,,,low,لا نتائج متعلقة بالمنتج
+A007,1262,not_found,,,,low,لا نتائج متعلقة بالمنتج
+A007,1273,not_found,,,,low,لا نتائج متعلقة بالمنتج
+A007,1275,not_found,,,,low,لا نتائج متعلقة بالمنتج
+A007,1289,not_found,,,,low,لا نتائج ذات صلة بالباركود
+A007,1294,not_found,,,,low,لا نتائج ذات صلة بالباركود
+A007,1342,not_found,,,,low,لا نتائج ذات صلة بالباركود
+A007,1343,not_found,,,,low,لا نتائج ذات صلة بالباركود
+A007,1375,not_found,,,,low,لا نتائج ذات صلة بالباركود
+A007,1383,not_found,,,,low,لا نتائج ذات صلة بالباركود
+A008,1522,not_found,,,,low,لا نتائج مرتبطة بالباركود
+A008,1532,not_found,,,,low,النتائج لا تؤكد الباركود أو المنتج
+A008,1476,not_found,,,,low,لا نتائج مرتبطة بالباركود
+A008,1479,not_found,,,,low,لا نتائج مرتبطة بالباركود
+A008,1509,not_found,,,,low,لا نتائج مرتبطة بالباركود
+A008,1518,not_found,,,,low,لا نتائج مرتبطة بالباركود
+A008,1571,not_found,,,,low,لا نتائج متعلقة بالمنتج
+A008,1595,not_found,,,,low,لا نتائج متعلقة بالمنتج
+A008,1401,not_found,,,,low,لا نتائج ذات صلة بالباركود
+A008,1402,not_found,,,,low,لا نتائج ذات صلة بالباركود
+A008,1404,not_found,,,,low,لا نتائج ذات صلة بالباركود
+A008,1424,not_found,,,,low,لا نتائج ذات صلة بالباركود
+A008,1445,not_found,,,,low,لا نتائج ذات صلة بالباركود
+A008,1446,not_found,,,,low,لا نتائج ذات صلة بالباركود
+A008,1458,not_found,,,,low,لا نتائج ذات صلة بالباركود
+A008,1471,not_found,,,,low,لا نتائج ذات صلة بالباركود
+A008,1472,not_found,,,,low,لا نتائج ذات صلة بالباركود
+A008,1475,not_found,,,,low,لا نتائج ذات صلة بالباركود
+A008,1480,not_found,,,,low,لا نتائج ذات صلة بالباركود
+A008,1492,not_found,,,,low,لا مقتطفات ذات صلة بالباركود/الاسم
+A008,1494,not_found,,,,low,لا مقتطفات ذات صلة بالباركود/الاسم
+A008,1497,not_found,,,,low,لا مقتطفات ذات صلة بالباركود/الاسم
+A008,1500,not_found,,,,low,لا مقتطفات ذات صلة بالباركود/الاسم
+A008,1517,not_found,,,,low,لا مقتطفات ذات صلة بالباركود/الاسم
+A008,1519,not_found,,,,low,لا مقتطفات ذات صلة بالباركود/الاسم
+A008,1566,not_found,,,,low,لا مقتطفات ذات صلة بالباركود/الاسم
+A009,1729,not_found,,,,low,لا نتائج مرتبطة بالباركود
+A009,1761,not_found,,,,low,لا نتائج مرتبطة بالباركود
+A009,1621,not_found,,,,low,لا نتائج متعلقة بالمنتج
+A009,1627,not_found,,,,low,لا نتائج متعلقة بالمنتج
+A009,1799,not_found,,,,low,لا نتائج متعلقة بالمنتج
+A009,1601,not_found,,,,low,لا مقتطفات ذات صلة بالباركود/الاسم
+A009,1614,not_found,,,,low,لا مقتطفات ذات صلة بالباركود/الاسم
+A009,1619,not_found,,,,low,لا مقتطفات ذات صلة بالباركود/الاسم
+A009,1620,not_found,,,,low,لا مقتطفات ذات صلة بالباركود/الاسم
+A009,1638,not_found,,,,low,لا مقتطفات ذات صلة بالباركود/الاسم
+A009,1650,not_found,,,,low,لا مقتطفات ذات صلة بالباركود/الاسم
+A009,1653,not_found,,,,low,لا مقتطفات ذات صلة بالباركود/الاسم
+A009,1686,not_found,,,,low,لا مقتطفات ذات صلة بالباركود/الاسم
+A009,1712,not_found,,,,low,لا مقتطفات ذات صلة بالباركود/الاسم
+A009,1737,not_found,,,,low,لا مقتطفات ذات صلة بالباركود/الاسم
+A009,1750,not_found,بلسم اليومي ثيرابي أمينو من سورالي – 300 مل,,,low,مقتطفات لا علاقة لها بالمنتج/الباركود
+A009,1765,not_found,شامبو الشعر تساقط كنترول من بانتين – 190 مل,,,low,مقتطفات لا علاقة لها بالمنتج/الباركود
+A009,1766,not_found,شامبو برو في سموث حريري من بانتين – 190 مل,,,low,مقتطفات لا علاقة لها بالمنتج/الباركود
+A009,1794,not_found,شامبو هيربل إسنس بالبابونج للمعان – 400 مل,,,low,مقتطفات لا علاقة لها بالمنتج/الباركود
+A010,1843,not_found,,,,low,لا نتائج مرتبطة بالباركود
+A010,1803,not_found,كريم سنفرة وتقشير للوجه والجسم من كاب – 75 مل,,,low,مقتطفات لا علاقة لها بالمنتج/الباركود
+A010,1805,not_found,كريم سنفرة للوجه والجسم بخلاصة المشمش من كاب – 500 جم,,,low,مقتطفات لا علاقة لها بالمنتج/الباركود
+A010,1819,not_found,بخاخ مغذي وملمع للشعر بزيت الزيتون وفيتامين إي من كريس – 200 مل,,,low,مقتطفات لا علاقة لها بالمنتج/الباركود
+A010,1828,not_found,كريم تصفيف الشعر ستايل بروتيكت 7×24 سموث لامع وشاين من هوبي – 250 مل,,,low,مقتطفات لا علاقة لها بالمنتج/الباركود
+A010,1906,not_found,,,,low,نتائج لا علاقة لها بالمنتج
+A010,1946,not_found,,,,low,نتائج لا علاقة لها بالمنتج
+A010,1964,not_found,,,,low,لا محتوى في النتائج
+A011,2010,not_found,,,,low,لا نتائج متعلقة بالمنتج
+A011,2003,not_found,,,,low,نتائج لا علاقة لها بالمنتج
+A011,2005,not_found,,,,low,نتائج لا علاقة لها بالمنتج
+A011,2069,not_found,,,,low,مقتطفات لا علاقة لها بالمنتج أو لا نتائج
+A011,2075,not_found,,,,low,مقتطفات لا علاقة لها بالمنتج أو لا نتائج
+A011,2078,not_found,,,,low,مقتطفات لا علاقة لها بالمنتج أو لا نتائج
+A011,2082,not_found,,,,low,مقتطفات لا علاقة لها بالمنتج أو لا نتائج
+A011,2092,not_found,,,,low,مقتطفات لا علاقة لها بالمنتج أو لا نتائج
+A011,2097,not_found,,,,low,مقتطفات لا علاقة لها بالمنتج أو لا نتائج
+A011,2107,not_found,,,,low,مقتطفات لا علاقة لها بالمنتج أو لا نتائج
+A011,2115,not_found,,,,low,مقتطفات لا علاقة لها بالمنتج أو لا نتائج
+A011,2117,not_found,,,,low,مقتطفات لا علاقة لها بالمنتج أو لا نتائج
+A011,2125,not_found,,,,low,مقتطفات لا علاقة لها بالمنتج أو لا نتائج
+A011,2127,not_found,,,,low,مقتطفات لا علاقة لها بالمنتج أو لا نتائج
+A011,2140,not_found,,,,low,مقتطفات لا علاقة لها بالمنتج أو لا نتائج
+A011,2143,not_found,,,,low,مقتطفات لا علاقة لها بالمنتج أو لا نتائج
+A011,2147,not_found,أمبول سيروم فيت سي البروبوليس أدفانسد ريبير من جوجي سيكريت يونج – 10 مل,,,low,لا نتائج ذات صلة بالباركود في المقتطفات
+A011,2148,not_found,أمبول سيروم جلوتا أربوتين من جوجي سيكريت يونج – 10 مل,,,low,لا نتائج ذات صلة بالباركود في المقتطفات
+A011,2172,not_found,زيت جل كالم هيلنج للجسم من فازلين – 200 مل,,,low,لا نتائج ذات صلة بالباركود في المقتطفات
+A012,2216,not_found,شامبو تريشوب عشبي ضد القشرة من تريكاب – 400 مل,,,low,لا نتائج ذات صلة بالباركود في المقتطفات
+A012,2222,not_found,صابون عشبي بالبابايا من بيارى – 75 غ,,,low,لا نتائج ذات صلة بالباركود في المقتطفات
+A012,2224,not_found,صابون عشبي بالحبة السوداء من بيارى – 75 غ,,,low,لا نتائج ذات صلة بالباركود في المقتطفات
+A012,2226,not_found,صابون عشبي بالزعفران من بيارى – 75 غ,,,low,لا نتائج ذات صلة بالباركود في المقتطفات
+A012,2253,not_found,لوشن بيبي سكن مرطب من كيو – 250 مل,,,low,لا نتائج ذات صلة بالباركود في المقتطفات
+A012,2262,not_found,بودرة أطفال بلوسمز برائحة الزهور من جونسون – 200 غ,,,low,لا نتائج ذات صلة بالباركود في المقتطفات
+A012,2263,not_found,بودرة أطفال بلوسمز برائحة الزهور من جونسون – 400 غ,,,low,لا نتائج ذات صلة بالباركود في المقتطفات

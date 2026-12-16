@@ -1,0 +1,42 @@
+{
+ "english": "Mustela",
+ "arabic": "موستيلا",
+ "products": "6",
+ "example": "موستيلا كريم حفاض 1 2 3 Vitamin Barrier 100 مل",
+ "sources": [
+  "https://www.mustelausa.com/?srsltid=AY6E9627d4Y_ZaZqBJ84ywr7oujetvTiwV31F6L-DS0vHOQQa2zqZKf-",
+  "https://en.wikipedia.org/wiki/Weasel"
+ ],
+ "site": "https://www.mustelausa.com/?srsltid=AY6E9627d4Y_ZaZqBJ84ywr7oujetvTiwV31F6L-DS0vHOQQa2zqZKf-",
+ "snippet": "Mustela is the mom and baby skincare brand with clean & gentle products for the delicate skin of newborns, babies, kids, moms-to-be & new moms.",
+ "site_title": "Mom and Baby Skincare Experts - Mustela USA",
+ "site_desc": "Mustela is the mom and baby skincare brand with clean & gentle products for the delicate skin of newborns, babies, kids, moms-to-be & new moms.",
+ "about": "- [Link to header](https://www.mustelausa.com/#shopify-section-header)\n- [Link to main navigation](https://www.mustelausa.com/#header-nav)\n- [Link to second navigation](https://www.mustelausa.com/#header-side-nav)\n- [Link to main content](https://www.mustelausa.com/#homepage)\n- [Link to footer](https://www.mustelausa.com/#footer)\n\nYou may also like\n\n\n[![2 in 1 cleansing gel - Mustela USA - 1](https://www.mustelausa.com/cdn/shop/files/NormalRange-2-in-1-cleansing-gel-v5.webp?v=1699384284&width=500)](https://www.mustelausa.com/products/2-in-1-cleansing-gel)\n\n[2 in 1 cleansing gel](https://www.mustelausa.com/products/2-in-1-cleansing-gel)\n\n$15.50\n\n\n$15.50\n\n\n[![Diaper rash cream 1 2 3 - Mustela USA - 1](https://www.mustelausa.com/cdn/shop/files/Diaper-Cream-FRONT-2000x1500-v2_1.png?v=1791990775&width=500)](https://www.mustelausa.com/products/diaper-rash-cream-1-2-3)\n\n[Diaper rash cream 1 2 3",
+ "wiki": {
+  "about": "Weasels are mammals of the genus Mustela of the family Mustelidae. The genus Mustela includes the least weasels, polecats, stoats, ferrets, and European mink. Members of this genus are small, active predators, with long and slender bodies and short legs. The family Mustelidae, or mustelids, is often referred to as the \"weasel family\". In Great Britain, the term \"weasel\" usually refers to the smallest species, the least weasel (M. nivalis), the smallest carnivoran species.",
+  "img": "https://upload.wikimedia.org/wikipedia/commons/e/e3/Mustela_nivalis_-British_Wildlife_Centre-4.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "url": "https://en.wikipedia.org/wiki/Weasel"
+ },
+ "candidates": [
+  {
+   "file": "mustela_2.png",
+   "src": "https://www.mustelausa.com/cdn/shop/files/Logo.png?v=1613718377&amp;width=500"
+  },
+  {
+   "file": "mustela_3.png",
+   "src": "https://www.mustelausa.com/cdn/shop/files/Logo_Free_DELIVERY.webp?v=1714706063&amp;width=108"
+  },
+  {
+   "file": "mustela_4.png",
+   "src": "https://www.mustelausa.com/cdn/shop/files/Logo_Secure_payment.webp?v=1714706063&amp;width=108"
+  },
+  {
+   "file": "mustela_5.png",
+   "src": "https://www.mustelausa.com/cdn/shop/files/logo-expanscience-laboratoires.png?v=1718012667&amp;width=500"
+  },
+  {
+   "file": "mustela_7.png",
+   "src": "https://upload.wikimedia.org/wikipedia/commons/e/e3/Mustela_nivalis_-British_Wildlife_Centre-4.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+  }
+ ]
+}

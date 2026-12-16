@@ -1,0 +1,30 @@
+{
+ "english": "Bepanthen",
+ "arabic": "بيبانثين",
+ "products": "2",
+ "example": "بيبانثين كريم مرطب للجلد 30 جم",
+ "sources": [
+  "https://www.bepanthen.me/en/",
+  "https://en.wikipedia.org/wiki/Panthenol"
+ ],
+ "site": "https://www.bepanthen.me/en/",
+ "snippet": "Bepanthen is a leading skincare brand in the UAE that offers premium medicated skincare products that address dry skin, sensitive skin, wounds, ...",
+ "site_title": "Bepanthen - Medicated Skin Care Products for Dry Skin, Sensitive Skin, Wounds & Eczema",
+ "site_desc": "Bepanthen is a leading skincare brand in the UAE that offers premium medicated skincare products that address dry skin, sensitive skin, wounds, eczema & all types of skin.",
+ "about": "## For Healthcare Professionals Only\n\nThe information on this site is intended for healthcare professionals in the United States and is not intended for the general public.\n\n**[I am a Healthcare Professional](https://www.bepanthen.me/healthcare-professionals)**\n\n**[I am not a Healthcare Professional](https://www.bepanthen.me/)**\n\n[Skip to main content](https://www.bepanthen.me/en/#main-content)\n\n- English\n- List additional actions\n- [Arabic](https://www.bepanthen.me/ar)\n\n[![Home](https://www.bepanthen.me/sites/g/files/vrxlpx46501/files/bepanthen-logo.png)](https://www.bepanthen.me/en/)\n\n- Learn about your skin\n\n\n  - [Dry & sensitive skin](https://www.bepanthen.me/en/dry-and-sensitive-skin)\n\n\n    - [What is dry skin?](https://www.bepanthen.me/en/dry-and-sensitive-skin/what-is-dry-skin)\n\n    - [How to recognize dry skin?](https://www.bepanthen.me/en/dry-and-sensitive-skin/how-to-recognize-",
+ "wiki": {
+  "about": "Panthenol (also called pantothenol) is the alcohol analog of pantothenic acid (vitamin B5), and is thus a provitamin of B5. In organisms, it is quickly oxidized to pantothenic acid. It is a viscous transparent liquid at room temperature. Panthenol is used in pharmaceutical and children's products as a moisturizer and to hasten wound healing.",
+  "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Dexpanthenol.svg/960px-Dexpanthenol.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "url": "https://en.wikipedia.org/wiki/Panthenol"
+ },
+ "candidates": [
+  {
+   "file": "bepanthen_7.png",
+   "src": "https://www.google.com/s2/favicons?domain=www.bepanthen.me&sz=256"
+  },
+  {
+   "file": "bepanthen_8.png",
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Dexpanthenol.svg/960px-Dexpanthenol.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  }
+ ]
+}

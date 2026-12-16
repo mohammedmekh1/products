@@ -1,0 +1,26 @@
+{
+ "english": "Oral-B",
+ "arabic": "الفم بي",
+ "products": "6",
+ "example": "أورال بي فرشاة أسنان أول راوندر أسود بشعيرات متوسطة 40",
+ "sources": [
+  "https://oralb.com/categories?page=5",
+  "https://en.wikipedia.org/wiki/Oral-B"
+ ],
+ "site": "https://oralb.com/categories?page=5",
+ "snippet": "Shop By Category · Wedding Gift Guide Products · Electric Toothbrushes · iO Series · Genius Series · Smart Series · Pro Series · Twin Packs and Bundles · Replacement ...",
+ "site_title": "Categories - Oral-B",
+ "site_desc": "Pype - Conversation interface",
+ "about": "![close](https://cdn11.bigcommerce.com/s-2idmiil7bp/images/stencil/original/content/deal-template/desktop/close.png)\n\n## ![Sort by](https://cdn11.bigcommerce.com/s-2idmiil7bp/images/stencil/original/content/deal-template/desktop/sort.png) Sort by\n\nDefault\n\nPrice: Low to high\n\nPrice: High to low\n\nA-Z\n\nZ-A\nApply\n\n[Skip to main content](https://oralb.com/categories?page=5#main-content)\n\n[![Oral-B Logo](https://cdn11.bigcommerce.com/s-2idmiil7bp/images/stencil/original/content/eureka/homepage/oralb-logo-d.png)](https://oralb.com/)\n\n![Pause carousel](https://cdn11.bigcommerce.com/s-gh916pkr86/content/eureka/homepage/pause.jpg)\n\n[![search](https://cdn11.bigcommerce.com/s-2idmiil7bp/content/eureka/homepage/search-nav.svg)](https://oralb.com/search.php)[![profile](https://cdn11.bigcommerce.com/s-2idmiil7bp/content/eureka/homepage/person-nav.svg)](https://oralb.com/login.php)\n\n![cart](https://cdn",
+ "wiki": {
+  "about": "Oral-B is an American brand of oral hygiene products currently owned by Procter & Gamble. Its products include toothpastes, toothbrushes, electric toothbrushes, and mouthwashes. The brand was launched in 1950 in California by Robert W. Hutson, who was a pioneer of modern toothbrushes. Oral-B has market availability in 150-170 countries.",
+  "img": "https://upload.wikimedia.org/wikipedia/commons/c/cb/Oral-B_CrossAction_Pro-Health.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "url": "https://en.wikipedia.org/wiki/Oral-B"
+ },
+ "candidates": [
+  {
+   "file": "oral-b_5.png",
+   "src": "https://upload.wikimedia.org/wikipedia/commons/c/cb/Oral-B_CrossAction_Pro-Health.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+  }
+ ]
+}

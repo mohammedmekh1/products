@@ -1,0 +1,42 @@
+{
+ "english": "Feather",
+ "arabic": "فيذر",
+ "products": "1",
+ "example": "فيذر موس حلاقة للوجه Flamingo S - 3 قطع",
+ "sources": [
+  "https://www.feather.co.jp/en/",
+  "https://en.wikipedia.org/wiki/Feather"
+ ],
+ "site": "https://www.feather.co.jp/en/",
+ "snippet": "Feather was the first Japanese company to make replaceable blade razors. Feather carries out thoroughgoing management of all of the products at the factories ...",
+ "site_title": "FEATHER Safety Razor Co., Ltd.MADE IN JAPAN",
+ "site_desc": "",
+ "about": "# [![FEATHER](https://www.feather.co.jp/en/img/common/h_logo.png)](https://www.feather.co.jp/en/)\n\nFEATHER Safety Razor Co., Ltd. MADE IN JAPAN\n\nMENU\n\nALL MENU\n\n|     |     |     |\n| --- | --- | --- |\n| |     |     |\n| --- | --- |\n|  | × | | search |  |\n\nLANGUAGE\n\n- ENGLISH\n- [JAPANESE](https://www.feather.co.jp/)\n\n- [![home](https://www.feather.co.jp/en/img/common/ico_home.png)](https://www.feather.co.jp/en/)\n- [Products](https://www.feather.co.jp/en/#)\n\n\nProducts\n\n\n\nFeather carries out thorough management of the process spanning from production to shipping at our own factories in Japan. Our precision sharpening technology has earned us absolute trust not only in the field of razors, but also professional fields such as barber and beauty, medical care and industrial purpose.\n\n\n\n  - [![Medical Products](https://www.feather.co.jp/en/img/common/dd_nav_img2_1.png)Medical Products](https://w",
+ "wiki": {
+  "about": "Feathers are epidermal growths that form a distinctive outer covering, or plumage, on both avian (bird) and some non-avian dinosaurs and other archosaurs. They are the most complex integumentary structures found in vertebrates and an example of a complex evolutionary novelty. They are among the characteristics that distinguish the extant birds from other living groups.",
+  "img": "https://upload.wikimedia.org/wikipedia/commons/8/80/Types_de_plumes._-_Larousse_pour_tous%2C_-1907-1910-.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "url": "https://en.wikipedia.org/wiki/Feather"
+ },
+ "candidates": [
+  {
+   "file": "feather_0.png",
+   "src": "http://www.feather.co.jp/img/common/img_fb.png"
+  },
+  {
+   "file": "feather_1.png",
+   "src": "http://www.feather.co.jp/img/common/img_fb.png"
+  },
+  {
+   "file": "feather_5.png",
+   "src": "https://www.feather.co.jp/en/img/common/h_logo.png"
+  },
+  {
+   "file": "feather_6.png",
+   "src": "https://www.feather.co.jp/en/img/common/f_logo.png"
+  },
+  {
+   "file": "feather_9.png",
+   "src": "https://upload.wikimedia.org/wikipedia/commons/8/80/Types_de_plumes._-_Larousse_pour_tous%2C_-1907-1910-.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+  }
+ ]
+}

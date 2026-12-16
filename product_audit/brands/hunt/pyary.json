@@ -1,0 +1,28 @@
+{
+ "english": "Pyary",
+ "arabic": "بيارى",
+ "products": "6",
+ "example": "بياري صابون عشبي بالكركم 75 غ",
+ "sources": [
+  "https://www.pyary.com/"
+ ],
+ "site": "https://www.pyary.com/",
+ "snippet": "Our products include PYARY Brand Herbal toilet soap and Herbal cosmetic items. Pyary products entered the export market around 1995. Our main markets ...",
+ "site_title": " Pyary | Home",
+ "site_desc": " ",
+ "about": "[![logo](https://www.pyary.com/images/logo.png)![logo](https://www.pyary.com/images/logo.png)](https://www.pyary.com/index.php)\n\n- [home](https://www.pyary.com/index.php)\n- [Pyary in History](https://www.pyary.com/history.php)\n- [Products](https://www.pyary.com/products.php)\n- [Ayurveda](https://www.pyary.com/ayurveda.php)\n- [Achievements](https://www.pyary.com/achievements.php)\n- [Team Pyary](https://www.pyary.com/team.php)\n- [contact us](https://www.pyary.com/contact-us.php)\n\n[![](https://www.pyary.com/images/m1.png)Home](https://www.pyary.com/index.php) [![](https://www.pyary.com/images/m2.png)Ayurveda](https://www.pyary.com/ayurveda.php) [![](https://www.pyary.com/images/m3.png)Contact Us](https://www.pyary.com/contact-us.php)\n\n- [home](https://www.pyary.com/index.php)\n- [Pyary in History](https://www.pyary.com/history.php)\n- [Products](https://www.pyary.com/products.php)\n- [Ayurveda",
+ "candidates": [
+  {
+   "file": "pyary_4.png",
+   "src": "https://www.pyary.com/images/logo.png"
+  },
+  {
+   "file": "pyary_5.png",
+   "src": "https://www.pyary.com/images/pyary-logo.png"
+  },
+  {
+   "file": "pyary_6.png",
+   "src": "https://www.pyary.com/images/certificate.png"
+  }
+ ]
+}

@@ -1,0 +1,34 @@
+{
+ "english": "Head & Shoulders",
+ "arabic": "هيد آند شولدرز",
+ "products": "14",
+ "example": "هيد آند شولدرز شامبو مضاد للقشرة Classic Clean - 1000 مل",
+ "sources": [
+  "https://headandshoulders.com/en-us",
+  "https://en.wikipedia.org/wiki/Head_%26_Shoulders"
+ ],
+ "site": "https://headandshoulders.com/en-us",
+ "snippet": "H&S is America's #1 dandruff shampoo brand. To get 100% flake free hair, try our product range of shampoos, 2-in-1s, conditioners and hair treatments.",
+ "site_title": "Head & Shoulders",
+ "site_desc": "H&S is America's #1 dandruff shampoo brand. To get 100% flake free hair, try our product range of shampoos, 2-in-1s, conditioners and hair treatments.",
+ "about": "- ![](https://headandshoulders.com/en-us)\n\n- [Hair & Scalp Quiz](https://headandshoulders.com/en-us)\n- [Shop](https://headandshoulders.com/en-us)\n- [Scalp Advice](https://headandshoulders.com/en-us)\n- [Why H&S](https://headandshoulders.com/en-us)\n- [News & Partnerships](https://headandshoulders.com/en-us)\n- ![Discover the right products for you](https://headandshoulders.com/en-us)\n\n\n\n\n\n\n\n\n\n### Discover the right products for you\n\n\n\n[Take quiz](https://headandshoulders.com/en-us)\n\n\n- Shop\n- [View all Products](https://headandshoulders.com/en-us)\n- [Product Type](https://headandshoulders.com/en-us)\n- [Scalp Concern](https://headandshoulders.com/en-us)\n- [Hair Concern](https://headandshoulders.com/en-us)\n- [Hair Type](https://headandshoulders.com/en-us)\n- [Collections](https://headandshoulders.com/en-us)\n- ![Discover the right products for you](https://headandshoulders.com/en-us)\n\n\n\n\n\n\n\n\n\n#",
+ "wiki": {
+  "about": "Head & Shoulders (H&S) is an American brand of anti-dandruff and non-dandruff shampoo produced by parent company Procter & Gamble.",
+  "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Head%26shoulders-Logo.svg/250px-Head%26shoulders-Logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "url": "https://en.wikipedia.org/wiki/Head_%26_Shoulders"
+ },
+ "candidates": [
+  {
+   "file": "head-shoulders_0.png",
+   "src": "http://headandshoulders.com/cdn/shop/files/HS_logo_1color_291x150.png?v=1790699842"
+  },
+  {
+   "file": "head-shoulders_1.png",
+   "src": "http://headandshoulders.com/cdn/shop/files/HS_logo_1color_291x150.png?v=1790699842"
+  },
+  {
+   "file": "head-shoulders_3.png",
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Head%26shoulders-Logo.svg/250px-Head%26shoulders-Logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  }
+ ]
+}

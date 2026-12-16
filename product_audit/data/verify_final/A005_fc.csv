@@ -1,0 +1,23 @@
+﻿n,batch,field,current,correct,source,confidence,reason
+820,5,not_found,,,,low,no matching source
+821,5,not_found,,,,low,no matching source
+831,5,title,جل سينسيبيو منظف رغوي جل موسان للبشرة الحساسة من بيوديرما – 500 مل,جل كريالين المنظف الرغوي للبشرة الحساسة من بيوديرما – 500 مل,https://www.easypara.com/foaming-gel-micellar,low,الباركود 3701129804834 مسجل كـ Créaline Foaming Gel وليس Sensibio
+841,5,not_found,,,,low,no matching source
+843,5,size,100 مل,75 مل,https://www.shoppersdrugmart.ca/bioderma-sebium-exfoliating-gel/p/BB_3701129814727?variantCode=3701129814727,high,"Item #3701129814727 is Sebium Exfoliating Gel 75 mL (Easypara also 75 ml), not 100 ml"
+862,5,not_found,,,,low,no matching source
+869,5,title,جل صن واقي شمس للجسم كريم جاف تاتش عامل حماية 50+ من يوسيرين – 200 مل,جل كريم واقي شمس أويل كونترول دراي تاتش عامل حماية 50+ من يوسيرين – 200 مل,https://life.kiwi/products/eucerin-sun-oil-control-dry-touch-sun-gel-cream-spf50-200ml-6352195-4005800264214,medium,Product is Eucerin Sun Oil Control Dry Touch Gel-Cream SPF50+ 200ml; current title garbled and omits Oil Control
+879,5,title,لوشن الجسم الشيا سموث بزبدة للبشرة الجافة من نيفيا – 625 مل,لوشن الجسم بزبدة الشيا سموث سينسيشن للبشرة الجافة من نيفيا – 625 مل,https://dreamalsharq.com/en/nivea-smooth-sensation-lotion/p111686015,medium,"Product is Nivea Smooth Sensation (Shea Soft) body lotion 625ml; word order garbled (الشيا سموث بزبدة); one listing says almond oil, so only medium"
+879,5,desc,وسيروم الترطيب العميق، مخصص للجسم الجاف.,لوشن مرطب للبشرة الجافة بزبدة الشيا، مخصص للجسم.,https://dreamalsharq.com/en/nivea-smooth-sensation-lotion/p111686015,low,"Desc intro mentions a serum (""سيروم"") which is not supported; product is a body lotion"
+890,5,size,625 مل,500 مل,https://www.ebay.com/itm/306290741300,low,مصادر الباركود تعرض Nivea Cocoa Butter 16.9 oz (500 ml)؛ احتمال اختلاف الإصدار الخليجي
+891,5,title,لوشن للجسم كاكاو زبدة بزبدة للبشرة الجافة من نيفيا – 400 مل,لوشن للجسم كوكو نورش بزبدة الكاكاو وزيت جوز الهند من نيفيا – 400 مل,https://www.ebay.com/itm/305923504860,low,اسم مشوّه؛ المنتج NIVEA Cocoa Nourish Body Lotion 400 ml
+897,5,title,بخاخ مين عميق جاف كلين فيل مزيل عرق للرجال من نيفيا – 150 مل,بخاخ مزيل عرق ديب بلاك كربون دارك وود للرجال من نيفيا – 150 مل,https://www.amazon.eg/-/en/NIVEA-Black-Carbon-Spray-150ml/dp/B0923DDLQW,high,"Barcode 4005900517982 is Nivea Men Deep Black Carbon Dark Wood spray 150ml, not Deep Dry Clean Feel (desc also says carbon/dark wood)"
+901,5,not_found,,,,low,no matching source
+907,5,title,مرطب البطيخ شاين شفاه من لابيللو – 4.8 غ,مرطب شفاه بالبطيخ شاين من لابيللو – 4.8 غ,https://www.ansargallery.com/en/labello-watermelon-shine-lip-balm-4-8g-qatar-4006000005324,medium,Product is Labello Watermelon Shine Lip Balm 4.8g; word order garbled
+931,5,title,صبغة كوليستون شعر دائمة 306/7 شوكولاتة بني من ويلا,صبغة كوليستون شعر دائمة 6/7 شوكولاتة بني من ويلا,https://promise.com.sa/en/koleston-hair-color-kit-50-ml-6-7-chocolate-brown,low,المصادر تذكر الدرجة 6/7 وليس 306/7
+937,5,title,شامبو برو-في ضد تساقط الشعر مضاد من بانتين – 1000 مل,شامبو برو-في ضد تساقط الشعر من بانتين – 1000 مل,https://care-outlet.com/en/products/pantene-anti-hair-fall-shampoo-1l,medium,تكرار ضد ومضاد في العنوان؛ المنتج Pantene Pro-V Anti Hair Fall Shampoo 1L
+940,5,not_found,,,,low,no matching source
+946,5,size,(بدون حجم),40 جم,https://www.kugans.com/products/bigen-beard-colour-b104?srsltid=AY6E960aYPJ7SKKxcEO8LrRfSrD1AMOl7mLQyzMQjwWDJaYv7yp5HQbc,medium,Bigen beard color 104 is 40 g; title has no size
+947,5,size,صبغة لحية وشارب للرجال 105 متوسط بني من بيجين,صبغة لحية وشارب للرجال 105 متوسط بني من بيجين – 40 جم,https://www.kugans.com/products/bigen-beard-colour-b105,medium,العنوان بلا حجم؛ المصدر 40g
+962,5,title,كولونيا اليومي سنت العيون كاندي من بينش – 125 مل,كولونيا ديلي سنت آي كاندي من بينش – 125 مل,https://www.mumzworld.com/global-en/bench-cologne-daily-scent-eye-candy-125ml-38743782-4800417064925,medium,اسم المنتج Daily Scent Eye Candy ترجم حرفياً بشكل مضلل؛ الأصح تعريب الاسم
+983,5,title,صبغة شعر كريمية سبيدي كولور بلسم 881 من بيجين – 80 جم (40+40),صبغة شعر كريمية سبيدي كولور بلسم 881 أسود طبيعي من بيجين – 80 جم (40+40),https://www.ebay.com/itm/317028824551,low,881 هي درجة الأسود الطبيعي Natural Black حسب المقتطف
+983,5,desc,لو تبحثين عن صبغة بنية سريعة التحضير,صبغة شعر كريمية سبيدي كولور بلسم 881 أسود طبيعي من بيجين – 80 جم (40+40)، صبغة سوداء سريعة التحضير بتركيبة بلسم,https://www.ebay.com/itm/317028824551,low,مقدمة الوصف تقول بنية بينما الدرجة 881 أسود طبيعي

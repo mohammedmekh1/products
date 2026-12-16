@@ -1,0 +1,20 @@
+{
+ "english": "Res Q",
+ "arabic": "ريس كيو",
+ "products": "4",
+ "example": "ريس كيو تونك للعناية بالشعر Hair Treatment Tonic Procapil 100 جم",
+ "sources": [
+  "https://skinresq.petalfresh.com/"
+ ],
+ "site": "https://skinresq.petalfresh.com/",
+ "snippet": "SkinResQ Skin ResQ Logo",
+ "site_title": "SkinResQ",
+ "site_desc": "",
+ "about": "![Skin ResQ Logo](https://skinresq.petalfresh.com/logo.png)",
+ "candidates": [
+  {
+   "file": "res-q_0.png",
+   "src": "https://skinresq.petalfresh.com/logo.png"
+  }
+ ]
+}

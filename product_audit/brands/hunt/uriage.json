@@ -1,0 +1,30 @@
+{
+ "english": "Uriage",
+ "arabic": "يرياج",
+ "products": "3",
+ "example": "يورياج مزيل عرق رول أون Gentle للبشرة الحساسة 50 مل",
+ "sources": [
+  "https://www.uriage.com/SA/en/product-line/face-care/need/complexion-skincare",
+  "https://en.wikipedia.org/wiki/Uriage-les-Bains"
+ ],
+ "site": "https://www.uriage.com/SA/en/product-line/face-care/need/complexion-skincare",
+ "snippet": "Cleansers · Hydrating Skincare · Anti-irritation skincare · Repairing skincare · Anti-perspirant care · Scalp care · Intimate hygiene care.",
+ "site_title": "Complexion skincare - Dermo-cosmetic products based on the Thermal Water that meet the needs of all skin types - Uriage",
+ "site_desc": "",
+ "about": "- [The world of Uriage](https://www.uriage.com/SA/en/the-uriage-world)\n- [Skin diagnosis](https://www.uriage.com/SA/en/ordonnances)\n- [The Magazine](https://www.uriage.com/SA/en/blog)\n- [Store Locator](https://www.uriage.com/SA/en/points-of-sale)\n- [Contact](https://www.uriage.com/SA/en/contact-us)\n\n[![Uriage Dermatological Laboratories, from the spring to skincare](https://www.uriage.com/assets/front/logo-95c4e45948cb32dac116aed0eedd6de9.svg)](https://www.uriage.com/SA/en)\n\n- [Thermal Water](https://www.uriage.com/SA/en/the-uriage-water)\n- [Body Care](https://www.uriage.com/SA/en/product-line/body-care)\n\n\n\n\nBody Care\n\n\n\n\n\n\n\nNeed\n\n\n\n  - [Cleansers](https://www.uriage.com/SA/en/product-line/body-care/need/cleansers)\n  - [Hydrating Skincare](https://www.uriage.com/SA/en/product-line/body-care/need/hydrating-skincare)\n  - [Anti-irritation skincare](https://www.uriage.com/SA/en/product-line/",
+ "wiki": {
+  "about": "Uriage-les-Bains is a spa town in France, at 414 m (1,358 ft) above sea level. Uriage is attached to the communes of Saint-Martin-d'Uriage and Vaulnaveys-le-Haut and is located in the department of Isère, beneath the ski resort of Chamrousse. The inhabitants are called the Uriageois (es). Uriage does not have the status of a municipality.",
+  "img": null,
+  "url": "https://en.wikipedia.org/wiki/Uriage-les-Bains"
+ },
+ "candidates": [
+  {
+   "file": "uriage_1.png",
+   "src": "https://www.uriage.com/apple-touch-icon.png"
+  },
+  {
+   "file": "uriage_4.png",
+   "src": "https://www.google.com/s2/favicons?domain=www.uriage.com&sz=256"
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "english": "Lux",
+ "arabic": "لوكس",
+ "products": "3",
+ "example": "لوكس شاور جل سوفت روز مع ليفة 250 مل",
+ "sources": [
+  "https://www.unilever.com/brands/personal-care/lux/",
+  "https://en.wikipedia.org/wiki/Lux"
+ ],
+ "site": "https://www.unilever.com/brands/personal-care/lux/",
+ "snippet": "We harness the power of nature to craft our pampering beauty products. That's why, at LUX, we are committed to protecting the beautiful planet we live on.",
+ "site_title": "LUX | Unilever",
+ "site_desc": "LUX - Inspiring women to rise above everyday sexist judgements and express their beauty and femininity unapologetically.",
+ "about": "[Skip to content](https://www.unilever.com/brands/personal-care/lux/#main)\n\nDefault Theme\n\nDefaultLightDark\n\n[What is a theme? (Opens in new window)](https://notices.unilever.com/corporate/en/sustainability/#what-is-a-theme)\n\nUnilever Global [Change location](https://www.unilever.com/location-selector/)\n\n[![Unilever logo - go to homepage](https://www.unilever.com/core-assets/logos/logo-wordmark.svg)](https://www.unilever.com/)\n\n[Menu](https://www.unilever.com/brands/personal-care/lux/#uco-header-menu)\n\n- Our company\n\n\n[Skip to Latest news stories](https://www.unilever.com/brands/personal-care/lux/#uco-header-menu-0-1) [Back](https://www.unilever.com/brands/personal-care/lux/#uco-header-menu-0-0)\n\n## Our company\n\n\n\n  - ![](https://www.unilever.com/content-images/92ui5egz/production/aed0e76715b584d2eae9b46fcfacabafa0ce7a88-1920x1080.jpg?rect=3,0,1914,1080&w=140&h=79&fit=crop&auto=format)\n\n",
+ "wiki": {
+  "about": "The lux is the unit of illuminance, or luminous flux per unit area, in the International System of Units (SI). It is equal to one lumen per square metre. In photometry, this is used as a measure of the irradiance, as perceived by the spectrally unequally responding human eye, of light that hits or passes through a surface. It is analogous to the radiometric unit watt per square metre, but with the power at each wavelength weighted according to the luminosity function, a model of human visual brightness perception, standardized by the CIE and ISO. In English, \"lux\" is used as both the singular and plural form.\nThe word is derived from the Latin word for \"light\", lux.",
+  "img": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Lux_meter.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "url": "https://en.wikipedia.org/wiki/Lux"
+ },
+ "candidates": [
+  {
+   "file": "lux_0.png",
+   "src": "https://www.unilever.com/content-images/92ui5egz/production/78ad2bde1d1366776ad298d63ed36d893e396a69-1920x1080.png?rect=0,36,1920,1008&w=1200&h=630&fm=jpg"
+  },
+  {
+   "file": "lux_1.png",
+   "src": "https://www.unilever.com/content-images/92ui5egz/production/78ad2bde1d1366776ad298d63ed36d893e396a69-1920x1080.png?rect=0,36,1920,1008&w=1200&h=630&fm=jpg"
+  },
+  {
+   "file": "lux_5.png",
+   "src": "https://www.unilever.com/content-images/92ui5egz/production/a1d8b62f1c7003a58f822c819249c68991017e0e-1920x1080.jpg?rect=0,3,1920,1075&amp;w=150&amp;h=84&amp;fit=crop&amp;auto=format"
+  },
+  {
+   "file": "lux_6.png",
+   "src": "https://www.google.com/s2/favicons?domain=www.unilever.com&sz=256"
+  },
+  {
+   "file": "lux_7.png",
+   "src": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Lux_meter.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+  }
+ ]
+}

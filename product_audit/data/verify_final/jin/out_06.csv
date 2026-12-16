@@ -1,0 +1,15 @@
+﻿n,batch,field,current,correct,source,confidence,reason
+1876,10,size,200 مل,150 مل,,low,مقتطف يذكر Rexona Antibacterial Invisible 150ml فقط ولا يؤكد 200 مل
+1886,10,size,100 مل,150 غ,,low,مقتطف Spicy Fresh Red Gel 150g
+1906,10,not_found,,,,low,نتائج لا علاقة لها بالمنتج
+1946,10,not_found,,,,low,نتائج لا علاقة لها بالمنتج
+1956,10,type,كريم,سيروم,,medium,Arencia Retinal Booster Shot مذكور كسيروم/علاج مركز
+1957,10,type,كريم,سيروم,,medium,Vitamin C Booster Shot Serum
+1963,10,size,17 قطعة,16 قطعة,,medium,المقتطف: Zombie Pack & Activator Kit 16pcs
+1964,10,not_found,,,,low,لا محتوى في النتائج
+1966,10,title,تونر سكين 1004 مدغشقر سنتيلا – 400 مل,تونر مدغشقر سنتيلا تونينغ من سكين 1004 – 400 مل,,medium,الماركة تقطع اسم المنتج؛ الاسم Madagascar Centella Toning Toner
+1986,10,size,30 مل,30 غ,,medium,المصادر: 30g / 1.05 oz
+2003,11,not_found,,,,low,نتائج لا علاقة لها بالمنتج
+2005,11,not_found,,,,low,نتائج لا علاقة لها بالمنتج
+2008,11,title,"سيروم (فايف وفروة الرأس والحواجب الشعر, من فايف لاب – 15 مل",سيروم ريفايف ثيرابي للشعر وفروة الرأس والحواجب من فايف لاب – 15 مل,,medium,"العنوان الحالي مشوه؛ المنتج ViveLab Revive Therapy Hair, Scalp & Brow"
+2009,11,title,"سيروم (فايف والحواجب ريفايف ثيرابي الشعر, من فايف لاب – 10 جم",سيروم ريفايف ثيرابي للرموش والحواجب من فايف لاب – 10 جم,,medium,العنوان الحالي مشوه؛ المنتج ViveLab Revive Therapy Lash & Brow Serum 10g

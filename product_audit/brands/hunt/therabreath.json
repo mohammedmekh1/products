@@ -1,0 +1,20 @@
+{
+ "english": "TheraBreath",
+ "arabic": "ثيرابريث",
+ "products": "1",
+ "example": "TheraBreath غسول فم Fresh Breath Oral Rinse - 473 مل",
+ "sources": [
+  "https://en.wikipedia.org/wiki/TheraBreath_(brand)"
+ ],
+ "wiki": {
+  "about": "TheraBreath is an American brand of oral care products that is headquartered in Los Angeles, California. The company's products treat issues related to halitosis. The company is known as The Breath Co. in the United Kingdom.",
+  "img": "https://upload.wikimedia.org/wikipedia/commons/7/7c/TheraBreath-logo.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "url": "https://en.wikipedia.org/wiki/TheraBreath_(brand)"
+ },
+ "candidates": [
+  {
+   "file": "therabreath_0.png",
+   "src": "https://upload.wikimedia.org/wikipedia/commons/7/7c/TheraBreath-logo.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+  }
+ ]
+}

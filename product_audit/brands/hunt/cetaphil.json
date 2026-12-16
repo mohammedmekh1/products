@@ -1,0 +1,42 @@
+{
+ "english": "Cetaphil",
+ "arabic": "سيتافيل",
+ "products": "4",
+ "example": "سيتافيل كريم مرطب للبشرة الجافة والحساسة 453 غرام",
+ "sources": [
+  "https://www.cetaphil.com/us/",
+  "https://en.wikipedia.org/wiki/Cetaphil"
+ ],
+ "site": "https://www.cetaphil.com/us/",
+ "snippet": "Cetaphil is a dermatologist-recommended brand offering sensitive skincare products that improve skin resilience and protect against various skin concerns.",
+ "site_title": "\n    Recommended Skincare Brand for Sensitive Skin | Cetaphil US\n",
+ "site_desc": "Cetaphil is a dermatologist-recommended brand offering sensitive skincare products that improve skin resilience and protect against various skin concerns.",
+ "about": "[Skip to main content](https://www.cetaphil.com/us/#site-main) [Skip to footer content](https://www.cetaphil.com/us/#footercontent)\n\n[NEW Nourishing & Hydrating Line!](https://www.cetaphil.com/us/products/product-range/nourishing-and-hydrating.html)\n\n[Find a Store](https://www.cetaphil.com/on/demandware.store/Sites-Galderma-US-Site/en_US/Stores-Find?showMap=true&isForm=true#store-locator)\n\n[JOIN THE CLUB](https://www.cetaphil.com/us/en_US/cetaphil-coupon.html)\n\n###### SIGN UP & SAVE\n\nSign up to the Cetaphil Club email and receive inside offers.\n\nYou’ll have access to the latest promotions, special offers and skin care tools.\n\n\n[JOIN THE CLUB](https://www.cetaphil.com/us/en_US/cetaphil-coupon.html)\n\n![Toggle navigation](https://www.cetaphil.com/on/demandware.static/Sites-Galderma-US-Site/-/default/dwc6f14511/images/mob_menu.svg)\n\n[![Cetaphil US](https://www.cetaphil.com/dw/image/v2/bggn_p",
+ "wiki": {
+  "about": "Cetaphil or is a line of skin care products from the Swiss company Galderma, including cleansers, bar soap, cream, lotion, and moisturizers. It was developed in 1947 in Texas and it is sold at grocery stores and pharmacies across the United States, Canada, India, and Nepal. Cetaphil products are also available in pharmacies in approximately 100 countries including in Australia, Hong Kong, South Korea, Indonesia, the Philippines, South Africa, Singapore, and some European, Latin American and Caribbean countries.",
+  "img": null,
+  "url": "https://en.wikipedia.org/wiki/Cetaphil"
+ },
+ "candidates": [
+  {
+   "file": "cetaphil_0.png",
+   "src": "https://www.cetaphil.com/on/demandware.static/Sites-Galderma-US-Site/-/default/dwbbe976d5/images/Cetaphil_Logo_285.png"
+  },
+  {
+   "file": "cetaphil_1.png",
+   "src": "https://www.cetaphil.com/on/demandware.static/Sites-Galderma-US-Site/-/default/dwbbe976d5/images/Cetaphil_Logo_285.png"
+  },
+  {
+   "file": "cetaphil_4.png",
+   "src": "https://www.cetaphil.com/on/demandware.static/Sites-Galderma-US-Site/-/default/dw2f53fdcd/images/favicons/favicon-196x196.png"
+  },
+  {
+   "file": "cetaphil_5.png",
+   "src": "https://www.cetaphil.com/on/demandware.static/Sites-Galderma-US-Site/-/default/dw9c84f162/images/favicons/favicon-96x96.png"
+  },
+  {
+   "file": "cetaphil_9.png",
+   "src": "https://www.google.com/s2/favicons?domain=www.cetaphil.com&sz=256"
+  }
+ ]
+}

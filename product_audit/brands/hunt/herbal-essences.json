@@ -1,0 +1,34 @@
+{
+ "english": "Herbal Essences",
+ "arabic": "هيربل إسنس",
+ "products": "12",
+ "example": "هيربال إسنسز شامبو بالبابونج للمعان 400 مل",
+ "sources": [
+  "https://herbalessences.com/en-us",
+  "https://en.wikipedia.org/wiki/Herbal_Essences"
+ ],
+ "site": "https://herbalessences.com/en-us",
+ "snippet": "Herbal Essences does beautiful things for your hair & your head. Try hair care and styling products from Herbal Essences!",
+ "site_title": "Hair Care and Styling Products | Herbal Essences",
+ "site_desc": "Herbal Essences does beautiful things for your hair & your head. Try hair care and styling products from Herbal Essences!",
+ "about": "- Menu\n\n\n- [Shop Now](https://herbalessences.com/en-us/)\n- [About Us](https://herbalessences.com/en-us/)\n- [Articles](https://herbalessences.com/en-us/)\n- [Newsroom](https://herbalessences.com/en-us/)\n- [FAQS](https://herbalessences.com/en-us/)\n\n- Select Location\n\n- [Contact us](https://herbalessences.com/en-us/)\n\n- Back to Main Menu\n\n- Shop Now\n- [Benefit](https://herbalessences.com/en-us/)\n- [Ingredients](https://herbalessences.com/en-us/)\n- [Product Form](https://herbalessences.com/en-us/)\n- [Shop All](https://herbalessences.com/en-us/)\n\n- Back to Main Menu\n\n- Shop Now\n\n- Benefit\n- [Repair & Smooth](https://herbalessences.com/en-us/)\n- [Volume & Shine](https://herbalessences.com/en-us/)\n- [Hydrate & Fight Frizz](https://herbalessences.com/en-us/)\n- [Define & Shine Curls](https://herbalessences.com/en-us/)\n- [Nourish & Balance Scalp](https://herbalessences.com/en-us/)\n- [Color-Treated]",
+ "wiki": {
+  "about": "Herbal Essences is a brand of hair care products line by Procter & Gamble. The brand was founded in 1971 as the single shampoo Clairol Herbal Essence Shampoo. There are 29 collections of varying hair care products, each designed to have a different effect on the user's hair.",
+  "img": "https://upload.wikimedia.org/wikipedia/en/1/14/Herbal_Essences_Hair_Care.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "url": "https://en.wikipedia.org/wiki/Herbal_Essences"
+ },
+ "candidates": [
+  {
+   "file": "herbal-essences_0.png",
+   "src": "http://herbalessences.com/cdn/shopifycloud/storefront/assets/no-image-100-2a702f30_small.gif"
+  },
+  {
+   "file": "herbal-essences_1.png",
+   "src": "http://herbalessences.com/cdn/shopifycloud/storefront/assets/no-image-100-2a702f30_small.gif"
+  },
+  {
+   "file": "herbal-essences_3.png",
+   "src": "https://upload.wikimedia.org/wikipedia/en/1/14/Herbal_Essences_Hair_Care.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+  }
+ ]
+}

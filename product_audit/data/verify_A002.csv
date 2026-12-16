@@ -1,0 +1,40 @@
+n,field,current,correct,source,confidence
+214,size,"هايلايتر درجة ستار آيلاند من أوفرا كوزمتكس - بدون حجم","7 جم","ofracosmetics.com/products/highlighter-star-island (7g)",high
+216,size,"هايلايتر درجة سبيس بيبي من أوفرا كوزمتكس - بدون حجم","7 جم","ofracosmetics.com/products/highlighter-space-baby (7g)",high
+219,not_found,"باليت هايلايتر جلو آب من أوفرا كوزمتكس - الحجم","","لم يظهر المنتج في نتائج البحث",low
+243,not_found,"ستيك واقٍ من الشمس عامل حماية 50+ للوجه والرقبة من شيسيدو","","لم يظهر منتج مطابق في نتائج البحث",low
+256,not_found,"بودرة شفافة لتثبيت المكياج من لورا مرسييه - الحجم","","لم يظهر المنتج في نتائج البحث",low
+259,size,"مرطب شفاه جلسرين أوريجنال من إكسا - بدون حجم","10 جم","gomla.sa/en/product/exa-original-glycerin-lip-balm-10-gm",medium
+261,title,"مرطب شفاه جلسرين توت من إكسا","مرطب شفاه جلسرين بنكهة الفراولة من إكسا - 10 جم","duniaalosra.com/en/exa-glycerin-strawberry-lip-balm-paraben-free---10g-745604460019/p2089057727",medium
+265,title,"جلي الصبار الوفيرا مرطب للبشرة من إكسا - 425 مل + 115 مل","جل الصبار الألوفيرا المرطب للبشرة من إكسا - 540 مل (425 مل + 115 مل)","rozy.com.sa (exa Pure Aloe Vera Gel, 540ml family size, SKU 745604460774)",medium
+268,claim,"يُستخدم للشعر وفروة الرأس","DELETE","care-outlet.com/products/exa-bitter-almond-oil-125ml (لا يذكر استخداماً للشعر)؛ gomla.sa يدرج زيت اللوز المر كزيت جسم",medium
+287,size,"غسول للوجه بلبان الذكر الطبيعي من إكسا - 125 مل","150 مل (غسول ميسيلار رغوي بلبان الذكر)","care-outlet.com/products/exa-frankincense-micellar-foaming-face-wash-150ml (SKU مختلف؛ المطابقة ضعيفة)",low
+288,size,"ماء الورد الطبيعي بخلاصة لبان الذكر من إكسا - 130 مل","190 مل","rozy.com.sa (EXA Natural Rose Water Spray with Frankincense, 190 ml, SKU 745604462419)",medium
+289,not_found,"كريم للوجه بلبان الذكر الطبيعي من إكسا - الحجم","","لم يظهر المنتج في نتائج البحث",low
+293,brand,"Move On","EXA","rozy.com.sa و gomla.sa: منتجات إكسا (اسم العلامة في العنوان نفسه)",medium
+293,claim,"بخلاصة فيتامين سي والكركم","DELETE","لم يظهر ما يؤكد فيتامين C؛ ظهر Exa Sugar Scrub Turmeric فقط في gomla.sa",low
+294,brand,"Move On","EXA","gomla.sa/en/product/exa-sugar-scrub-turmeric-600g (علامة EXA)",medium
+294,claim,"بالنياسيناميد كما في الاسم","DELETE","لم يظهر ما يؤكد النياسيناميد في المنتج",low
+295,brand,"Move On","EXA","rozy.com.sa/products/exa-box-kids-toothpaste-strawberry-with-brush-and-gift (علامة EXA)",medium
+295,not_found,"بوكس إكسا معجون أسنان بنكهة الفراولة مع فرشاة أطفال - الحجم","","لم يظهر الحجم في المقتطفات",low
+296,brand,"Move On","EXA","نفس مصدر n295 (علامة EXA)",medium
+296,not_found,"بوكس إكسا معجون أسنان بنكهة الكرز مع فرشاة أطفال - الحجم","","لم يظهر منتج الكرز في المقتطفات",low
+304,brand,"Move On","EXA","rozy.com.sa و gomla.sa: منتجات إكسا",medium
+304,not_found,"زيت إكسا الورد الطبيعي المركز للبشرة - الحجم","","لم يظهر الحجم في المقتطفات",low
+318,not_found,"زيت الجسم الطبيعي بفيتامين إي من إكسا - 200 مل","","لم يظهر المنتج في نتائج البحث",low
+332,not_found,"لوشن واقي من الشمس إكسبرت صن SPF 50+ للوجه والجسم من شيسيدو - 150 مل","","لم يظهر المنتج في نتائج البحث",low
+345,size,"سيروم متعدد الببتيدات للرموش والحواجب من ذا أورديناري - بدون حجم","5 مل","niceonesa.com/en/the-ordinary-multi-peptide-lash-and-brow-serum-5-ml",medium
+350,claim,"درجة NC35 ضمن سلسلة الدرجات المحايدة","درجة NC35 ضمن سلسلة الدرجات الدافئة الذهبية","macys.com (MAC Studio Fix Fluid, NC35 light to medium beige with peachy golden undertone); حرف NC = تحت دافئ/ذهبي",high
+351,size,"مرطب ومضيء ستروب كريم درجة جولدلايت من ماك - بدون حجم","50 مل","breuninger.com/at/marken/mac/strobe-cream/1001067592/p (Inhalt: 50ml)",high
+352,size,"مرطب ومضيء ستروب كريم درجة بيتشلايت من ماك - بدون حجم","50 مل","breuninger.com/at/marken/mac/strobe-cream/1001067592/p (Inhalt: 50ml)",high
+367,claim,"يحتوي على صبار أزرق عضوي","يحتوي على أغافي أزرق (Blue Agave) للترطيب والتنعيم","pdcwellness.com Cantu 2026 product brochure (Weightless Collection: Contains Blue Agave)",high
+368,not_found,"سيروم 10% جلايكوليك حمض + لاكتيك مقشر للوجه من أدفانسد كلينيكالز - 52 مل","","لم يظهر المنتج؛ ظهرت صفحة الشركة فقط",low
+371,not_found,"بودرة تثبيت سائبة بدون لون من آر سي إم إيه - الحجم","","لم يظهر المنتج في نتائج البحث",low
+373,size,"ملمع شفاه جلوس بومب عالمي لومينايزر من فنتي بيوتي - بدون حجم","9 مل (0.3 أونصة)","fentybeauty.com/products/gloss-bomb-universal-lip-luminizer-riri-1 (Fill Weight 0.3 oz / 9 mL)",high
+374,title,"كريم مرطب كيرل أكتيفيتور للشعر المجعد 12 أونصة سائلة من كانتو - 12","كريم مرطب كيرل أكتيفيتور للشعر المجعد من كانتو - 355 مل (12 أونصة سائلة)","vitacost.com/products/cantu-shea-butter-moisturizing-curl-activator-cream-12-fl-oz-355-ml-108734 (355 ml)",high
+375,size,"كريم الشيا زبدة جوز الهند تجعيد لتجعيد الشعر بجوز من كانتو - بدون حجم","355 مل (12 أونصة)","heb.com (Cantu Shea Butter Coconut Curling Cream 12, ea) - ظهر في قائمة المنتجات المشابهة",medium
+376,title,"بخاخ شاين ثبات ميست لإبراز لمعة الشعر من كانتو - 237 مل","بخاخ كانتو للتكييف بدون غسل (Leave-in Conditioning Mist) - 237 مل","pdcwellness.com Cantu 2026 product brochure (LEAVE-IN CONDITIONING MIST 237ml)",medium
+384,not_found,"كريم بزبدة الشيا لتمويج الشعر الطبيعي من كانتو - الحجم","","لم يظهر المنتج؛ ظهر Shea Butter Wave Whip Curling Mousse فقط",low
+388,title,"شامبو خالي من الكبريتات منظف كريمي من كانتو - 709 غ (25 أونصة سائلة)","شامبو خالٍ من الكبريتات منظف كريمي من كانتو - 709 جم (25 أونصة)","لم يتأكد؛ الوحدة 'أونصة سائلة' لا تطابق 709 غ (الوزن)",low
+393,not_found,"جل تصفيف بزبدة الشيا وزيت الخروع الأسود الجامايكي من كانتو - الحجم","","لم يظهر المنتج في نتائج البحث",low
+400,not_found,"سيروم أدفانسد كلينيكالز بالريتينول - 52 مل","","لم يظهر المنتج؛ ظهرت صفحة الشركة فقط",low

@@ -1,0 +1,26 @@
+{
+ "english": "Vicks",
+ "arabic": "فيكس",
+ "products": "1",
+ "example": "فيكس فابوروب مرهم موضعي 50 غ",
+ "sources": [
+  "https://vicks.com/en-us",
+  "https://en.wikipedia.org/wiki/Vicks"
+ ],
+ "site": "https://vicks.com/en-us",
+ "snippet": "Discover Vicks Cough, Cold, Flu, Pain and allergy medicine to get effective relief for symptoms like sinus & nasal congestion, sore throat, fever, and more.",
+ "site_title": "Cough, Cold, Flu, Pain & Allergy Relief Medicine | Vicks",
+ "site_desc": "Discover Vicks Cough, Cold, Flu, Pain and allergy medicine to get effective relief for symptoms like sinus & nasal congestion, sore throat, fever, and more.",
+ "about": "[Skip to content](https://vicks.com/en-us#main)\n\n[![](data:image/svg+xml,%3csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20version=%271.1%27%20width=%27100%27%20height=%27100%27/%3e)![Vicks Logo](https://images.ctfassets.net/xuuihvmvy6c9/3QfrhPwtGtI5Zr4iFYhv8C/c4ad2cf890349e49a59dbe8e17b5732c/Vicks-Logo.png?fm=avif&q=95)](https://vicks.com/en-us \"Vicks - logo\")\n\nSearch Icon\n\n[PRODUCTS](https://vicks.com/en-us# \"PRODUCTS\")\n\n×\n\n[View All](https://vicks.com/en-us/shop-products \"View All - PRODUCTS\")\n\nBY COLLECTION\n\n- [NyQuil™](https://vicks.com/en-us/shop-products/nyquil \"NyQuil™\")\n- [DayQuil™](https://vicks.com/en-us/shop-products/dayquil \"DayQuil™\")\n- [DayQuil™ & NyQuil™ Combo Packs](https://vicks.com/en-us/shop-products/dayquil-and-nyquil-combo-packs \"DayQuil™ & NyQuil™ Combo Packs\")\n- [Vicks Vapo](https://vicks.com/en-us/shop-products/vapo \"Vicks Vapo\")\n- [VapoFreeze™](https://vicks.com",
+ "wiki": {
+  "about": "Vicks is an American brand of over-the-counter medications owned by the American companies Procter & Gamble and Kaz Incorporated. Vicks manufactures NyQuil and its sister medication, DayQuil as well as other medications in the \"Quil\" line. Vicks also produces the Formula 44 brand of cough medicines, cough drops, Vicks VapoRub, and a number of inhaled breathing treatments. For much of its history, Vicks products were manufactured by the family-owned company Richardson-Vicks, Inc., based in Greensboro, North Carolina. Richardson-Vicks, Inc., was eventually sold to Procter & Gamble in 1985. Procter & Gamble divested the Vicks VapoSteam U.S. liquid inhalant business and sold it to Helen of Troy in 2015.",
+  "img": "https://upload.wikimedia.org/wikipedia/commons/6/65/VicksLogo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "url": "https://en.wikipedia.org/wiki/Vicks"
+ },
+ "candidates": [
+  {
+   "file": "vicks_4.png",
+   "src": "https://upload.wikimedia.org/wikipedia/commons/6/65/VicksLogo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+  }
+ ]
+}

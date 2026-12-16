@@ -1,0 +1,46 @@
+n,field,current,correct,source,confidence
+4,not_found,"ماسكارا فوليوم إكسبريس كولوسال ووتربروف أسود - الحجم","","لم يظهر الحجم في المقتطفات؛ وُجد الإصدار المقاوم للماء Classic Black على cvs.com وmaybelline.com",low
+5,size,"ماسكارا ميبيلين نيويورك سوداء - بدون حجم","9.2 مل (0.31 أونصة)","target.com/p/maybelline-volum-express-the-colossal-washable-mascara; ulta.com/p/volum-express-colossal-mascara",high
+10,title,"ماسكارا ميبيلين نيويورك سموكي","ماسكارا ميبيلين نيويورك فوليوم إكسبريس كولوسال سموكي بلاك","maybelline.de Volum Express The Colossal (Dangerous Smoky Black)",medium
+10,not_found,"ماسكارا ميبيلين نيويورك سموكي - الحجم","","لم يظهر الحجم في المقتطفات",low
+12,size,"ماسكارا سكاي هاي برغندي - بدون حجم","7.1 مل (0.24 أونصة سائلة)","maybelline.com/eye-makeup/mascara/lash-sensational-sky-high-washable-mascara-makeup?variant=Burgundy%2BHaze",high
+17,size,"ماسكارا لاش سينسيشنال سكاي هاي - بدون حجم","7.1 مل (0.24 أونصة سائلة)","maybelline.com/eye-makeup/mascara/lash-sensational-sky-high-washable-mascara-makeup",high
+21,not_found,"ماسكارا فوليوم ميليون لاشز بانوراما من لوريال باريس - الحجم","","لم يظهر الحجم في المقتطفات (loreal-paris)",low
+25,size,"برايمر رموش ملون سنسيشنال سكاي عالي أسود - بدون حجم","7.7 مل (0.26 أونصة)","vitacost.com/products/maybelline-lash-sensational-sky-high-tinted-primer-810-soft-black-0-26-fl-oz-7-7-ml-127686",high
+29,not_found,"كونسيلر سائل فيت مي 05 آيفوري","","لم يظهر هذه الدرجة في نتائج البحث",low
+33,size,"ماسكارا لاش سينسيشنال سكاي هاي أسود - بدون حجم","7.1 مل (0.24 أونصة سائلة)","maybelline.com/eye-makeup/mascara/lash-sensational-sky-high-washable-mascara-makeup",high
+38,size,"ماسكارا لاش سينسيشنال سكاي هاي أخضر ألتيتيود - بدون حجم","7.2 مل","asda.com/groceries/product/mascara/mascara-lash-sensational-sky-high-lengthening-green-altitude-72ml/9270318",high
+39,not_found,"مؤكسد ويلوكسون بيرفكت كريمي 6% (20 فوليوم) - 60 مل","","لم يظهر المنتج في نتائج البحث؛ ادعاء التركيز غير مؤكد",low
+48,not_found,"رول أون مضاد للتعرق من كيو في - 80 جم","","لم يظهر المنتج في نتائج البحث؛ الوحدة (جم) لرول أون تحتاج تحقق",low
+52,not_found,"كريم مرطب بالكولاجين والإيلاستين من سانت آيفز - الحجم","","لم يظهر المنتج في نتائج البحث",low
+60,not_found,"كريم للجسم بزبدة الكاكاو من بالمرز - 100 جم (كريم أم بلسم؟)","","palmers.com: لم يظهر منتج كريم جسم بحجم 100 جم؛ الظاهر كريم قدمين ولوشن وزيت وجرة صلبة (بلسم). الشكل غير مؤكد",low
+61,not_found,"كريم للجسم بزبدة الكاكاو من بالمرز - 200 جم (كريم أم بلسم؟)","","نفس مصدر n60: لم يتأكد الشكل ولا الحجم 200 جم في موقع بالمرز",low
+71,claim,"بفيتامين E والنعناع بحسب وصف العلامة","زبدة الكاكاو والنعناع وزبدة المانجو","palmers.com/products/foot-magic (Cocoa Butter, Peppermint, Mango Butter); au.palmers.com/products/palmer-s-cocoa-butter-foot-magic-60g",high
+84,not_found,"بودرة مضغوطة ستاي مات شفافة غير لامعة من كلينيك - الحجم","","لم يظهر المنتج في نتائج البحث",low
+91,not_found,"زيت فيتامين إي للبشرة من دي لا كروز - 65 مل","","لم يظهر المنتج في نتائج البحث",low
+92,claim,"يصلح لليدين والمرفقين","يُستخدم على الوجه أو الرقبة كمرطب ليلي، وبعد التعرض للشمس أو الرياح","dlclabs.com/products/de-la-cruz-vitamin-e-cream-0-42-oz-12-g (Use daily on face or neck; night cream; after sun or wind)",high
+100,not_found,"مزيل عرق ستيك ألترا ماكس غير معطر من آرم آند هامر - الحجم","","لم يظهر المنتج في نتائج البحث",low
+101,not_found,"مزيل عرق ستيك ألترا ماكس صلب بدون عطر من آرم آند هامر - 73 جم","","لم يظهر المنتج في نتائج البحث؛ ادعاء مضاد التعرق غير مؤكد",low
+106,not_found,"ضمادات ماكسيمم قوة لتنظيف الوجه بحمض الساليسيليك 2% من ستريديكس - 55 قطعة","","لم يظهر المنتج؛ ادعاء التركيز غير مؤكد",low
+107,not_found,"محدد عيون آي ستوديو دائم دراما من ميبيلين - الحجم","","لم يظهر المنتج في نتائج البحث",low
+115,not_found,"كريم الأصلي هيلنج للبشرة الجافة من يوسيرين - الحجم","","لم يتأكد اسم Original Healing؛ ظهر Eucerin Original Cream 440 جم في en.eucerin.ca",low
+118,size,"كريم الإكزيما ريليف الجسم بدون رائحة من يوسيرين - بدون حجم","226 جم","en.eucerin.ca/campaigns/eczema-relief (Eucerin Eczema Relief Cream 226 G)",medium
+122,size,"لوشن جسم للأطفال من يوسيرين - بدون حجم","400 مل (13.5 أونصة)","cvs.com/shop/eucerin-baby-body-lotion-13-5-oz-prodid-1030497",high
+127,not_found,"كريم لتنعيم البشرة الخشنة باليوريا من يوسيرين - الحجم","","لم يتأكد الحجم؛ ظهرت منتجات UreaRepair 30% Urea للبقع الخشنة",low
+136,size,"لوشن الجسم الأصلي للبشرة الجافة من يوسيرين - بدون حجم","473 مل","en.eucerin.ca/products/body (Eucerin Original Lotion 473 ML)",high
+137,not_found,"كريم لليدين من يوسيرين - الحجم","","لم يظهر منتج مطابق في نتائج البحث",low
+147,title,"جل مرطب للتصفيف تثبيت إضافي من شاين 'إن جام - 454 جم","جل تصفيف مرطب بتثبيت إضافي من شاين 'إن جام - 454 جم (16 أونصة)","ewg.org/skindeep/browse/brands/13066-Shine_N_Jam (Extra Hold Conditioning Styling & Braiding Gel, 16 oz)",medium
+154,not_found,"باليت أحمر خدود فانتك بلاش درجة آيلاند هوتي GBL421 من إل إيه جيرل","","لم يظهر المنتج؛ العنوان يحوي اسماً إنجليزياً (title:latin)",low
+155,not_found,"باليت أحمر خدود فانتك بلاش درجة بلاشد بيب - الحجم","","لم يظهر المنتج في نتائج البحث",low
+163,not_found,"أحمر خدود سائل أفتر جلو درجة بريزن من نارس - الحجم","","لم يظهر المنتج في نتائج البحث",low
+169,claim,"بلا لون، بريق طبيعي لامع","بريق طبيعي لامع مع صبغة خفيفة بحسب قائمة المكونات","vaseline.com/us/en/products/lip-care/vaseline-lip-therapy-original-mini.html (Ingredients: Petrolatum, Yellow 5 Lake)",high
+171,not_found,"كريم مرطب كولاجين بريميوم سكين برائحة الكمثرى من ميسون طبيعي - 57 جم","","لم يظهر المنتج في نتائج البحث",low
+172,not_found,"بلسم بيبي الإكزيما ثيرابي الليل للأطفال من أفينو - 312 غ","","لم يظهر المنتج في نتائج البحث",low
+174,not_found,"بخاخ توتال ميراكل حماية الشعر من الحرارة من أوسي - 252 مل","","لم يظهر المنتج في نتائج البحث",low
+178,size,"كونسيلر راديانت كريمي درجة الزنجبيل من نارس - بدون حجم","6 مل (0.22 أونصة)","narscosmetics.com/USA/ginger-radiant-creamy-concealer/0607845012351.html",high
+179,size,"كونسيلر راديانت كريمي درجة كراميل من نارس - بدون حجم","6 مل (0.22 أونصة)","narscosmetics.com/USA/caramel-radiant-creamy-concealer/0607845012375.html",high
+181,size,"كريم أساس طبيعي راديانت طويل الثبات درجة دوفيل من نارس - بدون حجم","30 مل","narscosmetics.co.uk (Natural Radiant Longwear Foundation, Size 30 ml); الشيد Deauville في القائمة (المكتوب Dolevil هو على الأرجح دوفيل)",high
+183,size,"كريم أساس طبيعي راديانت طويل الثبات درجة باتاجونيا من نارس - بدون حجم","30 مل","narscosmetics.co.uk (Natural Radiant Longwear Foundation, Size 30 ml)",high
+186,size,"كريم أساس طبيعي راديانت طويل الثبات درجة برشلونة من نارس - بدون حجم","30 مل","narscosmetics.co.uk/en/barcelona-natural-radiant-longwear-foundation/0607845066156.html",high
+187,not_found,"ماسكارا نارس كلايمكس أسود - الحجم","","لم يظهر المنتج في نتائج البحث",low
+191,not_found,"فرشاة تونج لسان ذا الأصلي قطعة واحدة (Move On) - الحجم/الماركة","","لم يظهر منتج مطابق؛ النتائج فرش ألسنة عامة",low
