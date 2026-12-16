@@ -29,7 +29,7 @@ idx={int(r['n']):r for r in csv.DictReader(open('product_audit/data/master_index
 items=[]
 for x in json.load(open(pk,encoding='utf-8')):
     if not x.get('upload_ready'): continue
-    r=idx.get(x['n']) or {'range':'old','barcode':str(x['barcode']).lstrip('0'),'sku':''}
+    r=idx.get(x['n']) or {'range':'new','barcode':str(x['barcode']).lstrip('0'),'sku':''}
     imgs=[base+f for f in x.get('images',[])][:5] if base.startswith('https://') else []
     items.append(dict(old=(r.get('range')=='old'),images=imgs,alt=x.get('image_alt',''),qty=int(x['quantity']),n=x['n'],
         barcode=r['barcode'],gtin=x.get('gtin') or '',price=int(float(x['price_sar'])),name=x['name_ar'],
