@@ -35,6 +35,13 @@ for x in json.load(open(pk,encoding='utf-8')):
         barcode=r['barcode'],gtin=x.get('gtin') or '',price=int(float(x['price_sar'])),name=x['name_ar'],
         brand=(x.get('brand_en') or x.get('brand_ar','')),brandAr=x.get('brand_ar',''),description=faq_acc(x['description_html']),
         mt=x['seo_title'],md=x['meta_description'],skus=['MNT-'+r['barcode'],'MNT-R%d'%x['n'],r['sku']]))
+import os
+if os.environ.get('URLONLY'):
+    keep={int(v) for v in os.environ['URLONLY'].split(',')}
+    items=[i for i in items if i['n'] in keep]
+    for i in items:
+        sl=re.sub(r'[^\u0600-\u06FFA-Za-z0-9]+','-',i['name']).strip('-')[:70].strip('-')
+        i['urlOnly']=True; i['images']=[]; i['slug']=sl+'-mnt-'+i['barcode'].lstrip('0')
 items.sort(key=lambda i:i['n'])
 data=json.dumps(items,ensure_ascii=False).replace('<','\\u003c')
 html=open('product_audit/tools/sync_template.html',encoding='utf8').read().replace('__BATCH__',batch).replace('__DATA__',data)

@@ -78,6 +78,7 @@ async function lookup(x){
 }
 function diff(x,p){
   const u={},ch=[];
+  if(x.urlOnly){const m0=p.metadata||{};if((m0.url||'')!==x.slug){u.metadata_url=x.slug;ch.push('metadata_url')}return {u,ch,oldPrice:(p.price&&typeof p.price==='object'?p.price.amount:p.price)}}
   if(p.name!==x.name){u.name=x.name;ch.push('name')}
   if((p.description||'')!==x.description){u.description=x.description;ch.push('description')}
   const m=p.metadata||{};
