@@ -79,11 +79,11 @@ async function run(){$('go').disabled=true;$('stop').disabled=false;stop=false;
  await resolveBrands();let errs=0;
  for(let k=0;k<Q.length&&!stop;k++){const x=Q[k],ref=db.doc(DBK+'/n'+x.id);let prev=null;try{const s=await wr(()=>ref.get());if(s.exists)prev=s.data()}catch{}
   $('pb').style.width=(100*(k+1)/Q.length)+'%';$('st').textContent=(k+1)+' / '+Q.length;
-  if(prev&&(prev.st!=='fail'||!redo)){C.skipped++;chips();continue}
-  try{const r=await one(x);errs=0;C[r.st]++;await wr(()=>ref.set({...r,id:x.id,t:Date.now()}));log((r.st==='updated'?'✓ ':'• ')+x.id+' '+(r.name||'')+(r.did?' — '+r.did:'')+(r.im&&r.im!=='صورة مضافة'?' | '+r.im:''),r.st==='updated'?'ok':'')}
+  if(prev&&prev.v===2&&(prev.st!=='fail'||!redo)){C.skipped++;chips();continue}
+  try{const r=await one(x);errs=0;C[r.st]++;await wr(()=>ref.set({...r,id:x.id,v:2,t:Date.now()}));log((r.st==='updated'?'✓ ':'• ')+x.id+' '+(r.name||'')+(r.did?' — '+r.did:'')+(r.im&&r.im!=='صورة مضافة'?' | '+r.im:''),r.st==='updated'?'ok':'')}
   catch(e){const m=String((e&&e.message)||e).slice(0,300);C.fail++;log('✗ '+x.id+' — '+m,'bad');
    if(e&&['not_granted','needs_reauth','server_not_connected','consent_required','capability_disabled'].includes(e.code)){log('توقف: يلزم منح الإذن لموصل سلة.','warn');break}
-   if(transient(e)){if(++errs>=4){log('توقف بعد 4 أخطاء متتالية من سلة. أعد التشغيل لاحقاً.','warn');break}}else{try{await wr(()=>ref.set({st:'fail',err:m,id:x.id,t:Date.now()}))}catch{}}}
+   if(transient(e)){if(++errs>=4){log('توقف بعد 4 أخطاء متتالية من سلة. أعد التشغيل لاحقاً.','warn');break}}else{try{await wr(()=>ref.set({st:'fail',err:m,id:x.id,v:2,t:Date.now()}))}catch{}}}
   chips();await sleep(250)}
  $('st').textContent='انتهى ('+Object.values(C).reduce((a,b)=>a+b,0)+')';$('go').disabled=false;$('stop').disabled=true}
 $('go').onclick=()=>{redo=false;run()};$('redo').onclick=()=>{redo=true;run()};$('stop').onclick=()=>{stop=true};chips();
