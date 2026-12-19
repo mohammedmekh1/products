@@ -37,6 +37,28 @@ async function resolveBrands(){const names=[...new Set(Q.map(x=>x.b).filter(Bool
   if(!BR[b])miss.push(b)}
  log('الماركات: ربط '+(names.length-miss.length)+' من '+names.length+(miss.length?' | لم تُعثر في المتجر (تُترك): '+miss.join('، '):''),miss.length?'warn':'ok')}
 const cleanA=h=>h.replace(/<a href=""[^>]*>([\s\S]*?)<\/a>/g,'$1').replace(/<p>\s*<strong>\s*<\/strong>\s*<\/p>/g,'').replace(/<strong>\s*<\/strong>/g,'');
+function cleanDesc(h){
+ let s=String(h||'');if(!/تسوق\s*المزيد/.test(s))return s;
+ // فقرات <p> أو <div> أو <li> أو عناوين تحوي العبارة
+ s=s.replace(/<(p|div|li|h[1-6])\b[^>]*>(?:(?!<\/\1>)[\s\S])*?تسوق\s*المزيد(?:(?!<\/\1>)[\s\S])*?<\/\1>/g,'');
+ // إن بقيت العبارة نصاً حراً: احذف من بدايتها حتى نهاية السطر/الوسم
+ s=s.replace(/تسوق\s*المزيد[^<\n]*/g,'');
+ // نظّف عناصر فارغة وقوائم فارغة
+ s=s.replace(/<(p|div|li|ul|ol|strong|b|a)\b[^>]*>\s*(?:<br\s*\/?>|&nbsp;|\s)*<\/\1>/g,'').replace(/<(ul|ol)\b[^>]*>\s*<\/\1>/g,'');
+ return s.trim();
+}
+const UN={'ml':'مل','مل':'مل','ملل':'مل','ملي':'مل','g':'جم','gm':'جم','gr':'جم','جم':'جم','غم':'جم','جرام':'جرام','غرام':'جرام','oz':'oz'};
+const UNITS='ml|مل|ملل|ملي|gm|gr|جم|غم|جرام|غرام|g';
+function fixName(name){
+ const o=String(name||'');let s=o.replace(/\s+/g,' ').trim();
+ // الوحدة قبل الرقم: «مل 100» أو «ml 100» => «100 مل»
+ s=s.replace(new RegExp('(^|\\s)('+UNITS+')\\s*[:\\-]?\\s*(\\d+(?:[.,]\\d+)?)(?![\\d\\w])','gi'),(m,sp,u,n)=>sp+n+' '+(UN[u.toLowerCase()]||u));
+ // الرقم ملصوق بالوحدة: «100مل» أو «100ml» => «100 مل»
+ s=s.replace(new RegExp('(\\d+(?:[.,]\\d+)?)\\s*('+UNITS+')(?![A-Za-z\\u0600-\\u06ff])','gi'),(m,n,u)=>n+' '+(UN[u.toLowerCase()]||u));
+ // الإنجليزية «ml» بنهاية الاسم محوّلة أعلاه؛ أزل تكرار «مل مل»
+ s=s.replace(/(\d)\s+(مل|جم|جرام)\s+\2/g,'$1 $2');
+ return s===o?null:s;
+}
 async function one(x){
  const g=await call('products_get',{product:x.id});const p=find(g,'data')||g;if(!p||!p.id)throw new Error('لم يُقرأ المنتج');
  const ux={},chx=[],did=[];
@@ -44,6 +66,8 @@ async function one(x){
  if(x.s&&p.require_shipping!==true){ux.require_shipping=true;chx.push('require_shipping');did.push('شحن')}
  if(x.b&&BR[x.b]&&!(p.brand&&p.brand.id)){ux.brand_id=BR[x.b];chx.push('brand_id');did.push('ماركة')}
  if(x.n&&/<a href=""/.test(p.description||'')){const d=cleanA(p.description);if(d!==p.description){ux.description=d;chx.push('description');did.push('وصف')}}
+ {const dd=String(p.description||'');const base=ux.description!==undefined?ux.description:dd;if(/تسوق\s*المزيد/.test(base)){const nd=cleanDesc(base);if(nd&&nd!==dd){ux.description=nd;if(!chx.includes('description'))chx.push('description');did.push('حذف تسوق المزيد')}}
+  const nn=fixName(p.name);if(nn&&nn!==p.name&&!String(p.sku||'').startsWith('DEL-')){ux.name=nn;chx.push('name');did.push('الحجم: '+nn)}}
  if(chx.length){const pr=await call('products_update_propose',{product:p.id,update:chx,...ux});const tok=find(pr,'confirm_token');if(!tok)throw new Error('لا رمز تأكيد: '+JSON.stringify(pr).slice(0,200));
   await call('products_update_apply',{product_id:p.id,confirm_token:tok})}
  let im='';if(x.i){if((p.images||[]).length||p.main_image)im='له صورة';else{try{await call('product_image_add',{product:p.id,image_url:x.i,alt:String(x.a||p.name||'').replace(/[^\u0600-\u06FFA-Za-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim().slice(0,120)});im='صورة مضافة';C.img++;did.push('صورة')}catch(e){im='فشل الصورة: '+String(e.message||e).slice(0,120)}}}
