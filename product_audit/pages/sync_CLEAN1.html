@@ -54,6 +54,13 @@ function fixName(name){
  s=s.replace(new RegExp('(\\d+(?:[.,]\\d+)?)\\s*('+UNITS+')(?![A-Za-z\\u0600-\\u06ff])','gi'),(m,n,u)=>n+' '+(UN[u.toLowerCase()]||u));
  // الإنجليزية «ml» بنهاية الاسم محوّلة أعلاه؛ أزل تكرار «مل مل»
  s=s.replace(/(\d)\s+(مل|جم|جرام)\s+\2/g,'$1 $2');
+ // إن سبق الحجم كلمة إنجليزية مباشرة يختلط العرض في RTL: انقل الحجم إلى ما بعد آخر كلمة عربية قبل الإنجليزية
+ {const m=s.match(/(\d+(?:[.,]\d+)?) (مل|جم|جرام|oz)(?![\u0600-\u06ff])/);
+  if(m){const i=m.index,before=s.slice(0,i).trimEnd();
+   if(/[A-Za-z]$/.test(before)){const rest=(before+' '+s.slice(i+m[0].length)).trim();
+    const ar=[...rest.matchAll(/[\u0600-\u06ff]+/g)].filter(a=>a.index<before.length);
+    if(ar.length){const a=ar[ar.length-1],e=a.index+a[0].length;s=(rest.slice(0,e)+' '+m[0]+' '+rest.slice(e)).replace(/\s+/g,' ').trim()}
+    else return null}}}
  return s===o?null:s;
 }
 const rows=[];
