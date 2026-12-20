@@ -13,9 +13,9 @@ button:focus-visible{outline:3px solid var(--fg);outline-offset:2px}
 #log{max-height:460px;overflow:auto;font-size:13px;line-height:1.7;display:grid;gap:2px}.ok{color:var(--ok)}.bad{color:var(--bad)}.warn{color:var(--warn)}
 </style></head><body><main>
 <div class="card"><h1>تنظيف الأوصاف والأسئلة المنسدلة (CLEAN1)</h1>
-<p><b>1) فحص:</b> يمر على كل منتجات المتجر (منشور/مخفي/نفد) ولا يغيّر شيئاً، ويحفظ قائمة التغييرات المقترحة.<br>
-<b>2) تطبيق:</b> ينفّذ التغييرات المحفوظة فقط: حذف سطر الدعوة للتسوق («تسوق المزيد من المنتجات…» وما شابهه) من الوصف، وإزالة الروابط الفارغة، وتحويل «الأسئلة الشائعة» إلى أسئلة منسدلة. لا يغيّر الاسم ولا السعر ولا الحالة ولا أي حقل آخر، ولا يمسّ المنتجات التي تبدأ SKU بـ DEL-.</p>
-<div class="row"><button id="scan" type="button">1) فحص</button><button id="apply" type="button" disabled>2) تطبيق التغييرات</button><button id="stop" type="button" class="sec" disabled>إيقاف</button></div>
+<p><b>1) فحص:</b> يمر على كل منتجات المتجر (منشور/مخفي/نفد) ولا يغيّر شيئاً، ويعرض ما سيتغيّر.<br>
+<b>2) تطبيق:</b> يمر مرة ثانية وينفّذ التغييرات: حذف سطر الدعوة للتسوق («تسوق المزيد من المنتجات…» وما شابهه) من الوصف، وإزالة الروابط الفارغة، وتحويل «الأسئلة الشائعة» إلى أسئلة منسدلة. لا يغيّر الاسم ولا السعر ولا الحالة ولا أي حقل آخر، ولا يمسّ المنتجات التي تبدأ SKU بـ DEL-.</p>
+<div class="row"><button id="scan" type="button">1) فحص</button><button id="apply" type="button">2) تطبيق التغييرات</button><button id="stop" type="button" class="sec" disabled>إيقاف</button></div>
 <div class="bar"><i id="pb"></i></div><div id="st" style="color:var(--muted)">جاهز.</div><div class="chips" id="chips"></div></div>
 <div class="card"><div id="log"></div></div></main>
 <script>
@@ -61,41 +61,26 @@ function scanProduct(p){
  if(String(p.sku||'').startsWith('DEL-'))return null;
  const d=String(p.description||'');const nd=fixDesc(d);return nd!==d?{desc:nd}:null}
 
-async function scan(){$('scan').disabled=true;$('apply').disabled=true;$('stop').disabled=false;stop=false;
- try{db=await claude.use('db');mcp=await claude.use('mcp')}catch(e){}
- if(!db||!mcp){log('الصفحة لا تصل إلى سلة أو إلى الحفظ. افتحها من claude.ai وأنت مسجّل الدخول.','bad');$('scan').disabled=false;return}
- for(const k of Object.keys(C))C[k]=0;
- let errs=0;
+async function sweep(doApply){$('scan').disabled=true;$('apply').disabled=true;$('stop').disabled=false;stop=false;
+ if(!mcp){try{mcp=await claude.use('mcp')}catch(e){}}
+ if(!mcp){log('الصفحة لا تصل إلى سلة. افتحها من claude.ai وأنت مسجّل الدخول.','bad');$('scan').disabled=false;return}
+ for(const k of Object.keys(C))C[k]=0;let errs=0;
  for(const stt of ['sale','hidden','out']){
   let page=1,tp=1;
   while(page<=tp&&!stop){
    try{const r=await call('products_list',{status:stt,per_page:50,page});const data=find(r,'data')||[];const pg=find(r,'pagination')||{};tp=pg.totalPages||1;errs=0;
-    for(const p of data){C['منتجات']++;const f=scanProduct(p);if(f){C['وصف يحتاج تعديل']++;
-      await wr(()=>db.doc(DBK+'/n'+p.id).set({id:p.id,old:p.name,st:'pending',t:Date.now()}));
-      log('وصف '+p.id+': '+p.name,'warn')}}
-    $('st').textContent='الحالة '+stt+' — صفحة '+page+' / '+tp;$('pb').style.width=(100*page/tp)+'%';chips();page++;await sleep(200)}
-   catch(e){log('✗ '+stt+' ص'+page+': '+String((e&&e.message)||e).slice(0,200),'bad');if(e&&['not_granted','needs_reauth','server_not_connected','consent_required','capability_disabled'].includes(e.code)){log('يلزم منح الإذن لموصل سلة.','warn');stop=true;break}
-    if(++errs>=4){log('توقف بعد أخطاء متتالية. أعد الفحص.','warn');stop=true;break}await sleep(3000)}}}
- $('st').textContent='انتهى الفحص: '+C['منتجات']+' منتجاً. راجع القائمة ثم اضغط تطبيق.';$('scan').disabled=false;$('stop').disabled=true;$('apply').disabled=false}
-
-async function applyAll(){$('scan').disabled=true;$('apply').disabled=true;$('stop').disabled=false;stop=false;
- if(!db||!mcp){try{db=await claude.use('db');mcp=await claude.use('mcp')}catch(e){}}
- if(!db||!mcp){log('الصفحة لا تصل إلى سلة.','bad');$('apply').disabled=false;return}
- let docs=[];try{const l=await wr(()=>db.collection(DBK).get());l.forEach?l.forEach(d=>docs.push(d.data())):docs=(l.docs||[]).map(d=>d.data())}catch(e){log('تعذّر قراءة القائمة المحفوظة: '+e.message,'bad')}
- docs=docs.filter(d=>d&&d.st==='pending');C['طُبّق']=0;C['أخطاء']=0;let errs=0;
- for(let k=0;k<docs.length&&!stop;k++){const x=docs[k];$('pb').style.width=(100*(k+1)/docs.length)+'%';$('st').textContent=(k+1)+' / '+docs.length;
-  try{const g=await call('products_get',{product:x.id});const p=find(g,'data')||g;if(!p||!p.id)throw new Error('لم يُقرأ المنتج');
-   if(String(p.sku||'').startsWith('DEL-')){await wr(()=>db.doc(DBK+'/n'+x.id).set({...x,st:'skip',t:Date.now()}));continue}
-   const upd=[],inp={product:p.id};
-   const dd=String(p.description||'');const nd=fixDesc(dd);if(nd&&nd!==dd){upd.push('description');inp.description=nd}
-   if(!upd.length){await wr(()=>db.doc(DBK+'/n'+x.id).set({...x,st:'done',did:'لا تغيير',t:Date.now()}));continue}
-   inp.update=upd;const pr=await call('products_update_propose',inp);const tok=find(pr,'confirm_token');if(!tok)throw new Error('لا رمز تأكيد');
-   await call('products_update_apply',{product_id:p.id,confirm_token:tok});
-   await wr(()=>db.doc(DBK+'/n'+x.id).set({...x,st:'done',did:upd.join('+'),t:Date.now()}));C['طُبّق']++;errs=0;log('✓ '+x.id+' ['+upd.join('+')+'] '+(inp.name||p.name),'ok')}
-  catch(e){const m=String((e&&e.message)||e).slice(0,250);C['أخطاء']++;log('✗ '+x.id+' — '+m,'bad');
-   if(e&&['not_granted','needs_reauth','server_not_connected','consent_required','capability_disabled'].includes(e.code)){log('يلزم منح الإذن.','warn');break}
-   if(transient(e)&&++errs>=4){log('توقف بعد أخطاء متتالية. أعد التطبيق.','warn');break}}
-  chips();await sleep(250)}
- $('st').textContent='انتهى التطبيق: '+C['طُبّق']+' محدَّث، '+C['أخطاء']+' أخطاء.';$('scan').disabled=false;$('apply').disabled=false;$('stop').disabled=true}
-$('scan').onclick=scan;$('apply').onclick=applyAll;$('stop').onclick=()=>{stop=true};chips();
+    for(const p of data){if(stop)break;C['منتجات']++;const f=scanProduct(p);if(!f)continue;C['وصف يحتاج تعديل']++;
+     if(!doApply){log('وصف '+p.id+': '+p.name,'warn');continue}
+     try{const pr=await call('products_update_propose',{product:p.id,update:['description'],description:f.desc});const tok=find(pr,'confirm_token');if(!tok)throw new Error('لا رمز تأكيد');
+      await call('products_update_apply',{product_id:p.id,confirm_token:tok});C['طُبّق']++;log('✓ '+p.id+' '+p.name,'ok')}
+     catch(e){C['أخطاء']++;log('✗ '+p.id+' — '+String((e&&e.message)||e).slice(0,200),'bad');
+      if(e&&['not_granted','needs_reauth','server_not_connected','consent_required','capability_disabled'].includes(e.code)){log('يلزم منح الإذن.','warn');stop=true;break}}
+     chips();await sleep(250)}
+    $('st').textContent=(doApply?'تطبيق — ':'فحص — ')+stt+' — صفحة '+page+' / '+tp;$('pb').style.width=(100*page/tp)+'%';chips();page++;await sleep(200)}
+   catch(e){log('✗ '+stt+' ص'+page+': '+String((e&&e.message)||e).slice(0,200),'bad');
+    if(e&&['not_granted','needs_reauth','server_not_connected','consent_required','capability_disabled'].includes(e.code)){log('يلزم منح الإذن لموصل سلة.','warn');stop=true;break}
+    if(++errs>=4){log('توقف بعد أخطاء متتالية. أعد المحاولة.','warn');stop=true;break}await sleep(3000)}}}
+ $('st').textContent=(doApply?'انتهى التطبيق: ':'انتهى الفحص: ')+C['منتجات']+' منتجاً مفحوصاً، '+C['وصف يحتاج تعديل']+' يحتاج تعديلاً'+(doApply?'، '+C['طُبّق']+' طُبّق، '+C['أخطاء']+' أخطاء. أعد التطبيق مرة ثانية للتأكد أن الصفر يتبقى.':'.');
+ $('scan').disabled=false;$('apply').disabled=false;$('stop').disabled=true}
+$('scan').onclick=()=>sweep(false);$('apply').onclick=()=>sweep(true);$('stop').onclick=()=>{stop=true};chips();
 </script></body></html>
