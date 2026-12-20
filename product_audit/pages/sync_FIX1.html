@@ -65,7 +65,12 @@ async function one(x){
  const g=await call('products_get',{product:x.id});const p=find(g,'data')||g;if(!p||!p.id)throw new Error('لم يُقرأ المنتج');
  const ux={},chx=[],did=[];
  if(x.c){const cur=(p.categories||[]).map(c=>Number(c.id||c));const add=x.c.filter(c=>!cur.includes(c));if(add.length){ux.categories=[...cur,...add];chx.push('categories');did.push('تصنيفات+'+add.length)}}
- if(x.s&&p.require_shipping!==true){ux.require_shipping=true;chx.push('require_shipping');did.push('شحن')}
+ if(x.s&&p.require_shipping!==true){ux.require_shipping=true;chx.push('require_shipping');did.push('شحن');
+  // سلة ترفض require_shipping دون حقل الوزن (422) ولا ترسله إن لم يتغيّر: نبدّل الوحدة مع بقاء الوزن الفعلي نفسه
+  const w=Number(p.weight)||0,u=p.weight_type||'g';
+  if(w>0){if(u==='kg'){ux.weight=Math.round(w*1000);ux.weight_type='g'}else if(u==='g'){ux.weight=w/1000;ux.weight_type='kg'}else{ux.weight=w+1;ux.weight_type=u}}
+  else{ux.weight=500;ux.weight_type='g'}
+  chx.push('weight','weight_type')}
  if(x.b&&BR[x.b]&&!(p.brand&&p.brand.id)){ux.brand_id=BR[x.b];chx.push('brand_id');did.push('ماركة')}
  if(x.n&&/<a href=""/.test(p.description||'')){const d=cleanA(p.description);if(d!==p.description){ux.description=d;chx.push('description');did.push('وصف')}}
  {const dd=String(p.description||'');const base=ux.description!==undefined?ux.description:dd;const nd=fixDesc(base);if(nd&&nd!==dd){ux.description=nd;if(!chx.includes('description'))chx.push('description');did.push('وصف: سطر التسوق/أسئلة منسدلة')}}
