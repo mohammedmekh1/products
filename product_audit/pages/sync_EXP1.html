@@ -18,7 +18,7 @@ button:focus-visible{outline:3px solid var(--fg);outline-offset:2px}
 <div class="bar"><i id="pb"></i></div><div id="st" style="color:var(--muted)">جاهز.</div><div class="chips" id="chips"></div></div>
 <div class="card"><div id="log"></div></div></main>
 <script>
-const SV='sallaclaude',DBK='exp1r1';
+const SV='sallaclaude',DBK='exp1r2';
 const $=id=>document.getElementById(id);
 let stop=false,db=null,mcp=null;const C={'منتجات':0,'صفحات':0,'أخطاء':0};
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -39,7 +39,7 @@ async function run(){$('go').disabled=true;$('stop').disabled=false;stop=false;
    try{let s=null;try{s=await wr(()=>ref.get())}catch{}
     if(s&&s.exists){const d=s.data();tp=d.tp||tp;C['منتجات']+=d.n;C['صفحات']++;page++;chips();continue}
     const r=await call('products_list',{status:stt,per_page:50,page});const data=find(r,'data')||[];const pg=find(r,'pagination')||{};tp=pg.totalPages||1;
-    const rows=data.filter(p=>!String(p.sku||'').startsWith('DEL-')).map(p=>[p.id,p.sku||'',p.barcode||'',p.name,(p.brand&&p.brand.name)||'',(p.categories||[]).map(c=>c.name).join('|'),(p.images||[]).length,p.status]);
+    const rows=data.filter(p=>!String(p.sku||'').startsWith('DEL-')).map(p=>[p.id,p.sku||'',p.barcode||'',p.name,(p.brand&&p.brand.name)||'',(p.categories||[]).map(c=>c.name).join('|'),(p.images||[]).length,p.status,((p.images||[]).find(i=>i.main)||(p.images||[])[0]||{}).url||p.main_image||'']);
     await wr(()=>ref.set({rows,n:rows.length,tp,st:stt,page,t:Date.now()}));
     C['منتجات']+=rows.length;C['صفحات']++;errs=0;$('st').textContent=stt+' — صفحة '+page+' / '+tp;$('pb').style.width=(100*page/tp)+'%';chips();page++;await sleep(200)}
    catch(e){C['أخطاء']++;log('✗ '+stt+' ص'+page+': '+String((e&&e.message)||e).slice(0,200),'bad');
