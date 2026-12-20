@@ -26,7 +26,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 function log(t,c){const d=document.createElement('div');d.textContent=t;if(c)d.className=c;$('log').prepend(d)}
 function chips(){$('chips').replaceChildren(...Object.entries({'محدَّث':C.updated,'بلا تغيير':C.noop,'صور مضافة':C.img,'سابقاً':C.skipped,'أخطاء':C.fail}).map(([k,v])=>{const s=document.createElement('span');s.className='chip';s.textContent=k+' '+v;return s}))}
 function find(o,k){if(!o||typeof o!=='object')return;if(k in o)return o[k];for(const v of Object.values(o)){const r=find(v,k);if(r!==undefined)return r}}
-const transient=e=>/server error|trouble|upstream|timeout|temporar|unavailable|rate|429|502|503|504/i.test(String((e&&e.message)||e));
+const transient=e=>/server error|trouble|upstream|timeout|temporar|unavailable|rate|429|502|503|504|request failed|network|fetch|failed to|ECONN|reset/i.test(String((e&&e.message)||e));
 async function call(tool,input){for(let i=0;;i++){try{const r=await mcp.callTool(SV,tool,input,{cache:false});let p=r.payload??r.structuredContent;if(p===undefined){const t=(r.content||[]).find(b=>b.type==='text');if(t){try{p=JSON.parse(t.text)}catch{p=t.text}}}
  if(r.isError||(typeof p==='string'&&/^Error/i.test(p)))throw new Error(typeof p==='string'?p:JSON.stringify(p).slice(0,300));return p}
  catch(e){if(i>=4||!transient(e))throw e;await sleep(e&&e.retryAfterMs||3000*(i+1))}}}

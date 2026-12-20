@@ -25,7 +25,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 function log(t,c){const d=document.createElement('div');d.textContent=t;if(c)d.className=c;$('log').prepend(d)}
 function chips(){$('chips').replaceChildren(...Object.entries(C).map(([k,v])=>{const s=document.createElement('span');s.className='chip';s.textContent=k+' '+v;return s}))}
 function find(o,k){if(!o||typeof o!=='object')return;if(k in o)return o[k];for(const v of Object.values(o)){const r=find(v,k);if(r!==undefined)return r}}
-const transient=e=>/server error|trouble|upstream|timeout|temporar|unavailable|rate|429|502|503|504/i.test(String((e&&e.message)||e));
+const transient=e=>/server error|trouble|upstream|timeout|temporar|unavailable|rate|429|502|503|504|request failed|network|fetch|failed to|ECONN|reset/i.test(String((e&&e.message)||e));
 async function call(tool,input){for(let i=0;;i++){try{const r=await mcp.callTool(SV,tool,input,{cache:false});let p=r.payload??r.structuredContent;if(p===undefined){const t=(r.content||[]).find(b=>b.type==='text');if(t){try{p=JSON.parse(t.text)}catch{p=t.text}}}
  if(r.isError||(typeof p==='string'&&/^Error/i.test(p)))throw new Error(typeof p==='string'?p:JSON.stringify(p).slice(0,300));return p}
  catch(e){if(i>=4||!transient(e))throw e;await sleep(e&&e.retryAfterMs||3000*(i+1))}}}
@@ -44,7 +44,7 @@ async function run(){$('go').disabled=true;$('stop').disabled=false;stop=false;
     C['منتجات']+=rows.length;C['صفحات']++;errs=0;$('st').textContent=stt+' — صفحة '+page+' / '+tp;$('pb').style.width=(100*page/tp)+'%';chips();page++;await sleep(200)}
    catch(e){C['أخطاء']++;log('✗ '+stt+' ص'+page+': '+String((e&&e.message)||e).slice(0,200),'bad');
     if(e&&['not_granted','needs_reauth','server_not_connected','consent_required','capability_disabled'].includes(e.code)){log('يلزم منح الإذن.','warn');stop=true;break}
-    if(++errs>=4){log('توقف بعد أخطاء متتالية. أعد التشغيل.','warn');stop=true;break}await sleep(3000)}}}
+    if(++errs>=4){log('تُخطّيت الصفحة '+stt+' ص'+page+' بعد 4 محاولات. أعد التشغيل في النهاية فيكمل الناقص فقط.','warn');errs=0;page++;continue}await sleep(4000*errs)}}}
  $('st').textContent='انتهى: '+C['منتجات']+' منتجاً. أخبرني لأجهّز القائمة.';$('go').disabled=false;$('stop').disabled=true}
 $('go').onclick=run;$('stop').onclick=()=>{stop=true};chips();
 </script></body></html>
