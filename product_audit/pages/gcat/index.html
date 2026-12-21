@@ -46,7 +46,9 @@ function show(id){cur=id;const g=G.find(x=>x.id==id),rows=P.filter(p=>gid(p)==id
  const opts=G.map(x=>`<option value="${x.id}">${esc(x.ar.split(' > ').slice(-2).join(' › '))} (${x.id})</option>`).join('');
  document.getElementById('m').innerHTML=`<div class="card"><h2 style="margin:0 0 6px;font-size:17px">${esc(g.ar.split(' > ').slice(-1)[0])} <small style="color:#888">#${g.id}</small></h2>
  <div class="path">${esc(g.en)}</div><div class="path" dir="rtl" style="text-align:right">${esc(g.ar)}</div>
- <p class="note">الخطوة: انسخ كلمة البحث ← الصقها في بحث المنتجات في لوحة سلة ← حدّد الكل ← عيّن التصنيف أعلاه ← ارجع وعلّم المنتجات «أُنجز». افتح أي منتج بزر «سلة» إن أردت تعديله منفرداً.</p>
+ <p class="note">الأدق: صفِّ في سلة بقسم المتجر (أو الماركة) ثم ابحث بالكلمة ضمن النتيجة. الخطوة: انسخ الاسم/الكلمة ← استخدمه في تصفية أو بحث لوحة سلة ← حدّد الكل ← عيّن التصنيف أعلاه ← ارجع وعلّم المنتجات «أُنجز». افتح أي منتج بزر «سلة» إن أردت تعديله منفرداً.</p>
+ <div class="kw">فلتر بقسم المتجر: ${(g.cats||[]).map(k=>`<span data-k="${esc(k[0])}" title="انسخ الاسم">${esc(k[0])} · ${k[1]} من ${k[2]}</span>`).join('')||'—'}</div>
+ <div class="kw">فلتر بالماركة: ${(g.brands||[]).map(k=>`<span data-k="${esc(k[0])}" title="انسخ الاسم">${esc(k[0])} · ${k[1]} من ${k[2]}</span>`).join('')||'—'}</div>
  <div class="kw">كلمات بحث مقترحة: ${g.kw.length?g.kw.map(k=>`<span data-k="${esc(k[0])}" title="${k[1]} منتج، دقة ${Math.round(k[2]*100)}%">${esc(k[0])} · ${k[1]}</span>`).join(''):'<i style="color:#888">لا كلمة موحّدة؛ استخدم قائمة SKU</i>'}</div></div>
  <div class="card"><input type="text" id="q" placeholder="فلتر داخل المجموعة..." style="width:240px">
  <button id="cs">نسخ كل SKU الظاهر</button> <button id="cn">نسخ الأسماء</button> <button id="ad">علّم الظاهر أُنجز</button> <button id="au">إلغاء الإنجاز</button>
