@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تصنيف المنتجات جماعياً — سلة وجوجل</title>
+<meta name="claude:search" content="أداة عمل لتصنيف منتجات متجر عطور وعناية جماعياً: مجموعات حسب تصنيف جوجل الرسمي، كلمات بحث جاهزة للصق في بحث سلة، قائمة منتجات كل مجموعة مع روابط لوحة سلة، وعلامة إنجاز لكل منتج. قائمة عمل أو لوحة مهام.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Segoe UI",Tahoma,sans-serif;background:#f6f5f2;color:#222}
+header{padding:12px 16px;background:#1f2a37;color:#fff;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header h1{font-size:17px;margin:0}header .s{font-size:13px;opacity:.85}
+.wrap{display:flex;min-height:calc(100vh - 54px)}
+aside{width:340px;max-width:42vw;border-inline-start:1px solid #ddd;background:#fff;overflow:auto;max-height:calc(100vh - 54px);position:sticky;top:0}
+aside input{width:calc(100% - 16px);margin:8px;padding:8px;border:1px solid #ccc;border-radius:8px}
+.g{padding:9px 12px;border-bottom:1px solid #eee;cursor:pointer;font-size:13px}.g:hover{background:#f3f6ff}.g.on{background:#e4ecff}
+.g b{display:block;font-size:13px}.g small{color:#666}.bar{height:4px;background:#e5e5e5;border-radius:3px;margin-top:5px}.bar i{display:block;height:4px;background:#2e9e5b;border-radius:3px}
+main{flex:1;padding:14px;min-width:0}
+.card{background:#fff;border:1px solid #e2e2e2;border-radius:12px;padding:12px;margin-bottom:12px}
+.kw span{display:inline-block;background:#fff3d6;border:1px solid #e8cf8f;border-radius:16px;padding:3px 10px;margin:3px;cursor:pointer;font-size:13px}
+button{padding:6px 12px;border:1px solid #bbb;border-radius:8px;background:#fff;cursor:pointer;font-size:13px}button.p{background:#1f6feb;color:#fff;border-color:#1f6feb}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:6px;border-bottom:1px solid #eee;text-align:start;vertical-align:top}
+tr.d td{opacity:.45}.path{font-size:12px;color:#444;direction:ltr;text-align:left}
+input[type=text],select{padding:7px;border:1px solid #ccc;border-radius:8px;font-size:13px}
+.note{font-size:13px;line-height:1.7;color:#444}
+@media(max-width:760px){.wrap{flex-direction:column}aside{width:100%;max-width:none;max-height:240px;position:static}}
+</style>
+</head>
+<body>
+<header><h1>تصنيف المنتجات جماعياً</h1><span class="s" id="tot"></span><button id="mine" style="margin-inline-start:auto">نسخ تعديلاتي (CSV)</button></header>
+<div class="wrap">
+<aside><input id="gq" type="text" placeholder="ابحث في المجموعات..."><div id="gl"></div></aside>
+<main id="m"></main>
+</div>
+<script>
+let G=[],P=[],cur=null,done={},over={};
+try{done=JSON.parse(localStorage.gc_done||'{}');over=JSON.parse(localStorage.gc_over||'{}')}catch(e){}
+const save=()=>{try{localStorage.gc_done=JSON.stringify(done);localStorage.gc_over=JSON.stringify(over)}catch(e){}};
+const gid=p=>over[p[0]]??p[3];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+async function copy(t,btn){try{await navigator.clipboard.writeText(t);if(btn){const o=btn.textContent;btn.textContent='تم النسخ ✓';setTimeout(()=>btn.textContent=o,1200)}}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(_){}a.remove()}}
+function stats(){const c={},d={};P.forEach(p=>{const g=gid(p);c[g]=(c[g]||0)+1;if(done[p[0]])d[g]=(d[g]||0)+1});return{c,d}}
+function side(){const{c,d}=stats(),q=document.getElementById('gq').value.trim();
+ document.getElementById('gl').innerHTML=G.filter(g=>!q||(g.ar+g.en+g.id).includes(q)).map(g=>{const n=c[g.id]||0,k=d[g.id]||0;return `<div class="g ${cur==g.id?'on':''}" data-i="${g.id}"><b>${esc(g.ar.split(' > ').slice(-2).join(' › '))}</b><small>${g.id} · ${n} منتج · أُنجز ${k}</small><div class="bar"><i style="width:${n?100*k/n:0}%"></i></div></div>`}).join('');
+ document.getElementById('tot').textContent=`${P.length} منتج — أُنجز ${Object.keys(done).filter(k=>done[k]).length}`}
+function show(id){cur=id;const g=G.find(x=>x.id==id),rows=P.filter(p=>gid(p)==id);
+ const opts=G.map(x=>`<option value="${x.id}">${esc(x.ar.split(' > ').slice(-2).join(' › '))} (${x.id})</option>`).join('');
+ document.getElementById('m').innerHTML=`<div class="card"><h2 style="margin:0 0 6px;font-size:17px">${esc(g.ar.split(' > ').slice(-1)[0])} <small style="color:#888">#${g.id}</small></h2>
+ <div class="path">${esc(g.en)}</div><div class="path" dir="rtl" style="text-align:right">${esc(g.ar)}</div>
+ <p class="note">الخطوة: انسخ كلمة البحث ← الصقها في بحث المنتجات في لوحة سلة ← حدّد الكل ← عيّن التصنيف أعلاه ← ارجع وعلّم المنتجات «أُنجز». افتح أي منتج بزر «سلة» إن أردت تعديله منفرداً.</p>
+ <div class="kw">كلمات بحث مقترحة: ${g.kw.length?g.kw.map(k=>`<span data-k="${esc(k[0])}" title="${k[1]} منتج، دقة ${Math.round(k[2]*100)}%">${esc(k[0])} · ${k[1]}</span>`).join(''):'<i style="color:#888">لا كلمة موحّدة؛ استخدم قائمة SKU</i>'}</div></div>
+ <div class="card"><input type="text" id="q" placeholder="فلتر داخل المجموعة..." style="width:240px">
+ <button id="cs">نسخ كل SKU الظاهر</button> <button id="cn">نسخ الأسماء</button> <button id="ad">علّم الظاهر أُنجز</button> <button id="au">إلغاء الإنجاز</button>
+ <span id="cnt" class="note"></span><div style="overflow:auto;margin-top:8px"><table><thead><tr><th></th><th>الاسم</th><th>SKU</th><th>نقل لمجموعة</th><th></th></tr></thead><tbody id="tb"></tbody></table></div></div>`;
+ const draw=()=>{const q=document.getElementById('q').value.trim().toLowerCase(),v=rows.filter(p=>!q||p[2].toLowerCase().includes(q)||p[1].toLowerCase().includes(q)).slice(0,600);
+  document.getElementById('cnt').textContent=` ${v.length}${v.length==600?'+ (أول 600)':''} من ${rows.length}`;
+  document.getElementById('tb').innerHTML=v.map(p=>`<tr class="${done[p[0]]?'d':''}"><td><input type="checkbox" data-d="${p[0]}" ${done[p[0]]?'checked':''}></td><td>${esc(p[2])}</td><td>${esc(p[1])}</td><td><select data-mv="${p[0]}"><option value="">—</option>${opts}</select></td><td><a href="https://s.salla.sa/products/${p[0]}" target="_blank">سلة</a></td></tr>`).join('');
+  window._v=v};draw();
+ document.getElementById('q').oninput=draw;
+ document.getElementById('cs').onclick=e=>copy(window._v.map(p=>p[1]).join('\n'),e.target);
+ document.getElementById('cn').onclick=e=>copy(window._v.map(p=>p[2]).join('\n'),e.target);
+ document.getElementById('ad').onclick=()=>{window._v.forEach(p=>done[p[0]]=1);save();draw();side()};
+ document.getElementById('au').onclick=()=>{window._v.forEach(p=>delete done[p[0]]);save();draw();side()};
+ document.getElementById('m').onclick=e=>{const k=e.target.dataset.k;if(k)copy(k,e.target)};
+ document.getElementById('m').onchange=e=>{const t=e.target;if(t.dataset.d){done[t.dataset.d]=t.checked?1:0;save();t.closest('tr').className=t.checked?'d':'';side()}
+  if(t.dataset.mv&&t.value){over[t.dataset.mv]=+t.value;save();show(id);side()}};
+ side()}
+document.getElementById('gl').onclick=e=>{const g=e.target.closest('.g');if(g)show(+g.dataset.i)};
+document.getElementById('gq').oninput=side;
+document.getElementById('mine').onclick=e=>copy('id,google_product_category_id\n'+P.map(p=>p[0]+','+gid(p)).join('\n'),e.target);
+Promise.all([fetch('groups.json').then(r=>r.json()),fetch('products.json').then(r=>r.json())]).then(([g,p])=>{G=g;P=p;side();show(G[0].id)});
+</script>
+</body></html>
