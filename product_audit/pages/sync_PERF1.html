@@ -48,7 +48,7 @@ function faqAcc(h){
 }
 /* عدد كتل الأسئلة خارج details */
 function openQ(h){const d=new DOMParser().parseFromString('<div id="r">'+h+'</div>','text/html').getElementById('r');
- return [...d.querySelectorAll('p,li,div,h1,h2,h3,h4,h5,h6')].filter(e=>!e.querySelector('p,li,div,h1,h2,h3,h4,h5,h6')&&!e.closest('details')&&/[؟?]\s*$/.test(e.textContent.trim())&&e.textContent.trim().length>3).length}
+ return [...d.querySelectorAll('p,li,div,h1,h2,h3,h4,h5,h6')].filter(e=>{if(e.querySelector('p,li,div,h1,h2,h3,h4,h5,h6')||e.closest('details'))return false;const t=e.textContent.replace(/\s+/g,' ').trim();if(!/[؟?]\s*$/.test(t)||t.length<=3)return false;return !(t.replace(/[:：؟?\s]+$/,'').trim() in HEADS)}).length}
 const HEADS={'وصف المنتج':1,'المميزات':1,'لمن يناسب':'q','طريقة الاستخدام':1,'الاسم العالمي':1,'العلامة التجارية':1,'التصنيف':1,'الحجم':1,'العائلة العطرية':1,'معلومات المنتج':1,'نبذة عن العلامة التجارية':1,'نبذة هن الماركة':'نبذة عن العلامة التجارية','نبذة عن الماركة':'نبذة عن العلامة التجارية','لماذا تشتري من Montnero':'q','أسئلة شائعة':'n','الأسئلة الشائعة':'أسئلة شائعة','التركيز':1,'الجنس':1,'الاسم':1,'الأسم':'الاسم'};
 const SPEC=['الاسم العالمي','الاسم','الأسم','الجنس','الحجم','التركيز','العلامة التجارية','التصنيف','العائلة العطرية'];
 const MARK=/^[\s:：•·\-–—*#▪●■✔✓★]+/;
@@ -83,7 +83,7 @@ function perfFormat(html){
   const nh='<p><strong>'+ES(txt)+'</strong></p>';
   if(e.outerHTML!==nh){e.outerHTML=nh;ch=true}}
  return ch?root.innerHTML:html}
-function isPerf(p){return /العطور/.test((p.categories||[]).map(c=>c.name).join('|'))||/^عطر/.test(String(p.name||''))}
+function isPerf(p){return /عطر|عطور|بوكس|توزيعات|بخور|دهن عود/.test((p.categories||[]).map(c=>c.name).join('|')+'|'+String(p.name||''))}
 function fixDesc(h,perf){let s=faqAcc(h);if(perf)s=perfFormat(s);return s}
 function scanProduct(p){
  if(String(p.sku||'').startsWith('DEL-'))return null;
