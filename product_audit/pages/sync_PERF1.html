@@ -1,0 +1,117 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="claude:search" content="تنسيق أوصاف العطور في مونتنيرو">
+<title>تنسيق أوصاف العطور PERF1</title>
+<style>
+:root{--bg:#f2f5f6;--card:#fff;--fg:#17242a;--muted:#587078;--accent:#0b6e7a;--on-accent:#fff;--line:#d9e2e5;--ok:#1b7f4a;--bad:#b3261e;--warn:#955f00;--chip:#e7eff1}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1a1e;--card:#172429;--fg:#e4eef1;--muted:#93aab1;--accent:#4cc3d1;--on-accent:#06262b;--line:#27393f;--ok:#62d492;--bad:#ff8f86;--warn:#e6b955;--chip:#1f3238;color-scheme:dark}}
+body{background:var(--bg);color:var(--fg);font-family:Tahoma,system-ui,sans-serif;padding:28px 16px}
+main{max-width:820px;margin:0 auto;display:grid;gap:14px}.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;display:grid;gap:12px;min-width:0}
+h1{font-size:20px;margin:0}p{margin:0;color:var(--muted);line-height:1.8}.row{display:flex;gap:10px;flex-wrap:wrap}
+button{font:inherit;font-size:15px;background:var(--accent);color:var(--on-accent);border:0;border-radius:8px;padding:10px 16px;cursor:pointer}button:disabled{opacity:.5}button.sec{background:transparent;color:var(--fg);border:1px solid var(--line)}
+button:focus-visible{outline:3px solid var(--fg);outline-offset:2px}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden}.bar>i{display:block;height:100%;background:var(--accent);width:0}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{background:var(--chip);border-radius:999px;padding:4px 12px;font-size:13px;font-variant-numeric:tabular-nums}
+#log{max-height:460px;overflow:auto;font-size:13px;line-height:1.7;display:grid;gap:2px}.ok{color:var(--ok)}.bad{color:var(--bad)}.warn{color:var(--warn)}
+</style></head><body><main>
+<div class="card"><h1>تنسيق أوصاف العطور والأسئلة المنسدلة (PERF1)</h1>
+<p><b>1) فحص (بدون أي تغيير):</b> يمر على كل المنتجات ويعرض عدد ما سيتغيّر ومعاينة قبل/بعد لأول 8 منتجات.<br>
+<b>2) تطبيق:</b> للعطور فقط: حذف عنوان «الوصف :» وعلامات البداية (: * •)، وتوحيد العناوين الفرعية (المميزات، لمن يناسب؟، طريقة الاستخدام، نبذة عن العلامة التجارية…) بخط غامق والنقطتان ملتصقتان، وتوحيد أسطر المواصفات (الاسم | الحجم | التركيز…) بمفتاح غامق. ولكل المنتجات: تحويل الأسئلة الشائعة الموجودة فعلاً إلى أسئلة منسدلة. لا يضيف أي سؤال أو نص جديد، والمنتج الذي ليس فيه أسئلة يبقى بلا أسئلة. لا يغيّر الاسم ولا السعر ولا الحالة، ولا يمسّ SKU الذي يبدأ بـ DEL-. المنتجات التي فيها أسئلة بتنسيق لا يمكن تحويله آلياً تُسجَّل «يدوي» مع رقمها.</p>
+<div class="row"><button id="scan" type="button">1) فحص</button><button id="apply" type="button">2) تطبيق التغييرات</button><button id="stop" type="button" class="sec" disabled>إيقاف</button></div>
+<div class="bar"><i id="pb"></i></div><div id="st" style="color:var(--muted)">جاهز.</div><div class="chips" id="chips"></div></div>
+<div class="card"><div id="log"></div></div></main>
+<script>
+const SV='sallaclaude',DBK='perf1r1';
+const $=id=>document.getElementById(id);
+let stop=false,db=null,mcp=null;const C={'منتجات':0,'عطور':0,'وصف يحتاج تعديل':0,'أسئلة حُوّلت':0,'أسئلة يدوي':0,'طُبّق':0,'أخطاء':0};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+function log(t,c){const d=document.createElement('div');d.textContent=t;if(c)d.className=c;$('log').prepend(d)}
+function chips(){$('chips').replaceChildren(...Object.entries(C).map(([k,v])=>{const s=document.createElement('span');s.className='chip';s.textContent=k+' '+v;return s}))}
+function find(o,k){if(!o||typeof o!=='object')return;if(k in o)return o[k];for(const v of Object.values(o)){const r=find(v,k);if(r!==undefined)return r}}
+const transient=e=>/server error|trouble|upstream|timeout|temporar|unavailable|rate|429|502|503|504|request failed|network|fetch|failed to|ECONN|reset/i.test(String((e&&e.message)||e));
+async function call(tool,input){for(let i=0;;i++){try{const r=await mcp.callTool(SV,tool,input,{cache:false});let p=r.payload??r.structuredContent;if(p===undefined){const t=(r.content||[]).find(b=>b.type==='text');if(t){try{p=JSON.parse(t.text)}catch{p=t.text}}}
+ if(r.isError||(typeof p==='string'&&/^Error/i.test(p)))throw new Error(typeof p==='string'?p:JSON.stringify(p).slice(0,300));return p}
+ catch(e){if(i>=4||!transient(e))throw e;await sleep(e&&e.retryAfterMs||3000*(i+1))}}}
+async function wr(fn){for(let i=0;i<4;i++){try{return await fn()}catch(e){if(i===3)throw e;await sleep(1500*(i+1))}}}
+
+/* ---- منطق التنسيق ---- */
+const ptxt=h=>h.replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' ').replace(/\s+/g,' ').trim();
+const DSTYLE='border:1px solid #e3e3e3;border-radius:14px;padding:12px 16px;margin:8px 0;background:#fff';
+function faqAcc(h){
+ let s=String(h||'');if(/<details/.test(s))return s;
+ const pr=/<p\b[^>]*>((?:(?!<\/p>)[\s\S])*?)<\/p>/g;const ps=[];let m;while((m=pr.exec(s)))ps.push({s:m.index,e:m.index+m[0].length,t:ptxt(m[1]),raw:m[0]});
+ const hi=ps.findIndex(p=>/^(ال)?أسئلة\s*شائعة\s*:?$/.test(p.t)||/^الأسئلة\s*الشائعة\s*:?$/.test(p.t));if(hi<0)return s;
+ let j=hi+1;const items=[];
+ while(j+1<ps.length&&/[؟?]\s*$/.test(ps[j].t)&&!/[؟?]\s*$/.test(ps[j+1].t)&&ps[j].s>=ps[j-1].e&&s.slice(ps[j-1].e,ps[j].s).trim()===''){items.push([ps[j].t,ps[j+1].t]);j+=2}
+ if(items.length<2)return s;
+ const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+ const acc='<p><strong>أسئلة شائعة</strong></p>'+items.map(([q,a])=>'<details style="'+DSTYLE+'"><summary style="cursor:pointer;font-weight:600">'+esc(q)+'</summary><p style="margin:8px 0 0">'+esc(a)+'</p></details>').join('');
+ return s.slice(0,ps[hi].s)+acc+s.slice(ps[j-1].e);
+}
+/* عدد كتل الأسئلة خارج details */
+function openQ(h){const d=new DOMParser().parseFromString('<div id="r">'+h+'</div>','text/html').getElementById('r');
+ return [...d.querySelectorAll('p,li,div,h1,h2,h3,h4,h5,h6')].filter(e=>!e.querySelector('p,li,div,h1,h2,h3,h4,h5,h6')&&!e.closest('details')&&/[؟?]\s*$/.test(e.textContent.trim())&&e.textContent.trim().length>3).length}
+const HEADS={'وصف المنتج':1,'المميزات':1,'لمن يناسب':'q','طريقة الاستخدام':1,'الاسم العالمي':1,'العلامة التجارية':1,'التصنيف':1,'الحجم':1,'العائلة العطرية':1,'معلومات المنتج':1,'نبذة عن العلامة التجارية':1,'نبذة هن الماركة':'نبذة عن العلامة التجارية','نبذة عن الماركة':'نبذة عن العلامة التجارية','لماذا تشتري من Montnero':'q','أسئلة شائعة':'n','الأسئلة الشائعة':'أسئلة شائعة','التركيز':1,'الجنس':1,'الاسم':1,'الأسم':'الاسم'};
+const SPEC=['الاسم العالمي','الاسم','الأسم','الجنس','الحجم','التركيز','العلامة التجارية','التصنيف','العائلة العطرية'];
+const MARK=/^[\s:：•·\-–—*#▪●■✔✓★]+/;
+const ES=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function perfFormat(html){
+ const doc=new DOMParser().parseFromString('<div id="r">'+html+'</div>','text/html');const root=doc.getElementById('r');let ch=false;
+ const leaf=()=>[...root.querySelectorAll('p,li,div,h1,h2,h3,h4,h5,h6')].filter(e=>!e.querySelector('p,li,div,h1,h2,h3,h4,h5,h6')&&!e.closest('details'));
+ let bl=leaf();
+ // 1) عنوان «الوصف» وعلامات البداية
+ let first=bl.find(e=>e.textContent.trim());
+ if(first){const k=first.textContent.replace(/\s+/g,' ').replace(/[:：\s]+$/,'').trim();
+  if(k==='الوصف'&&first.tagName!=='LI'){first.remove();ch=true;first=null}}
+ if(!first||!first.isConnected){bl=leaf();first=bl.find(e=>e.textContent.trim())}
+ if(first){const t=first.textContent.trim();
+  if(MARK.test(t)){
+   if(t.replace(MARK,'')===''){first.remove();ch=true}
+   else{const w=doc.createTreeWalker(first,4);let n;while((n=w.nextNode())){if(n.nodeValue.trim()){const nv=n.nodeValue.replace(MARK,'');if(nv!==n.nodeValue){n.nodeValue=nv;ch=true}break}}}}}
+ // 2) العناوين وأسطر المواصفات
+ for(const e of leaf()){
+  if(!e.isConnected||e.closest('details'))continue;
+  const t=e.textContent.replace(/\s+/g,' ').trim();if(!t||t.length>400)continue;
+  const tag=e.tagName;
+  const sm=t.match(new RegExp('^('+SPEC.join('|')+')\\s*[|:：]\\s*(\\S.*)$'));
+  if(sm&&(tag==='LI'||tag==='P')&&t.length<200&&/\|/.test(t.slice(sm[1].length,sm[1].length+4))){
+   const key=sm[1]==='الأسم'?'الاسم':sm[1];const nh='<strong>'+key+'</strong> | '+ES(sm[2].trim());
+   if(e.innerHTML!==nh||e.hasAttribute('style')||e.hasAttribute('class')){e.innerHTML=nh;e.removeAttribute('style');e.removeAttribute('class');ch=true}continue}
+  if(tag==='LI'||t.length>60)continue;
+  const key=t.replace(/[:：؟?\s]+$/,'').trim();if(!(key in HEADS))continue;
+  const v=HEADS[key];const name=(typeof v==='string'&&v.length>1)?v:key;
+  const colon=(v==='q'||v==='n'||name==='أسئلة شائعة')?(v==='q'?'؟':''):':';
+  const txt=name+(v==='q'?(/[؟?]\s*$/.test(t)?'؟':''):colon);
+  const nh='<p><strong>'+ES(txt)+'</strong></p>';
+  if(e.outerHTML!==nh){e.outerHTML=nh;ch=true}}
+ return ch?root.innerHTML:html}
+function isPerf(p){return /العطور/.test((p.categories||[]).map(c=>c.name).join('|'))||/^عطر/.test(String(p.name||''))}
+function fixDesc(h,perf){let s=faqAcc(h);if(perf)s=perfFormat(s);return s}
+function scanProduct(p){
+ if(String(p.sku||'').startsWith('DEL-'))return null;
+ const d=String(p.description||'');const perf=isPerf(p);const f=faqAcc(d);const nd=perf?perfFormat(f):f;
+ const info={faqDone:f!==d,perf,rem:openQ(nd)>=2};
+ if(nd===d)return info.rem?{manual:true}:null;
+ return{desc:nd,before:d,...info}}
+let shown=0,manual=[];
+async function sweep(doApply){$('scan').disabled=true;$('apply').disabled=true;$('stop').disabled=false;stop=false;
+ if(!mcp){try{mcp=await claude.use('mcp')}catch(e){}}
+ if(!mcp){log('الصفحة لا تصل إلى سلة. افتحها من claude.ai وأنت مسجّل الدخول.','bad');$('scan').disabled=false;return}
+ for(const k of Object.keys(C))C[k]=0;let errs=0;shown=0;manual=[];
+ for(const stt of ['sale','hidden','out']){
+  let page=1,tp=1;
+  while(page<=tp&&!stop){
+   try{const r=await call('products_list',{status:stt,per_page:50,page});const data=find(r,'data')||[];const pg=find(r,'pagination')||{};tp=pg.totalPages||1;errs=0;
+    for(const p of data){if(stop)break;C['منتجات']++;if(isPerf(p))C['عطور']++;const f=scanProduct(p);if(!f)continue;if(f.manual){C['أسئلة يدوي']++;manual.push(p.id);log('يدوي (أسئلة بتنسيق غير قابل للتحويل) '+p.id+': '+p.name,'bad');continue}C['وصف يحتاج تعديل']++;if(f.faqDone)C['أسئلة حُوّلت']++;if(f.rem){C['أسئلة يدوي']++;manual.push(p.id);log('يدوي بعد التعديل '+p.id,'bad')}
+     if(!doApply){log('وصف '+p.id+': '+p.name,'warn');if(shown<8){shown++;const dd=document.createElement('details');const sm=document.createElement('summary');sm.textContent='معاينة '+p.id;const pre=document.createElement('pre');pre.style.cssText='white-space:pre-wrap;font-size:12px;direction:rtl';pre.textContent='قبل:\n'+f.before.slice(0,1500)+'\n\nبعد:\n'+f.desc.slice(0,1500);dd.append(sm,pre);$('log').prepend(dd)}continue}
+     try{const pr=await call('products_update_propose',{product:p.id,update:['description'],description:f.desc});const tok=find(pr,'confirm_token');if(!tok)throw new Error('لا رمز تأكيد');
+      await call('products_update_apply',{product_id:p.id,confirm_token:tok});C['طُبّق']++;log('✓ '+p.id+' '+p.name,'ok')}
+     catch(e){C['أخطاء']++;log('✗ '+p.id+' — '+String((e&&e.message)||e).slice(0,200),'bad');
+      if(e&&['not_granted','needs_reauth','server_not_connected','consent_required','capability_disabled'].includes(e.code)){log('يلزم منح الإذن.','warn');stop=true;break}}
+     chips();await sleep(250)}
+    $('st').textContent=(doApply?'تطبيق — ':'فحص — ')+stt+' — صفحة '+page+' / '+tp;$('pb').style.width=(100*page/tp)+'%';chips();page++;await sleep(200)}
+   catch(e){log('✗ '+stt+' ص'+page+': '+String((e&&e.message)||e).slice(0,200),'bad');
+    if(e&&['not_granted','needs_reauth','server_not_connected','consent_required','capability_disabled'].includes(e.code)){log('يلزم منح الإذن لموصل سلة.','warn');stop=true;break}
+    if(++errs>=4){log('توقف بعد أخطاء متتالية. أعد المحاولة.','warn');stop=true;break}await sleep(3000)}}}
+ $('st').textContent=(doApply?'انتهى التطبيق: ':'انتهى الفحص: ')+C['منتجات']+' منتجاً مفحوصاً، '+C['وصف يحتاج تعديل']+' يحتاج تعديلاً'+(doApply?'، '+C['طُبّق']+' طُبّق، '+C['أخطاء']+' أخطاء. أعد التطبيق مرة ثانية للتأكد أن الصفر يتبقى.':'.');
+ $('scan').disabled=false;$('apply').disabled=false;$('stop').disabled=true}
+$('scan').onclick=()=>sweep(false);$('apply').onclick=()=>sweep(true);$('stop').onclick=()=>{stop=true};chips();
+</script></body></html>
