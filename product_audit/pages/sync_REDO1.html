@@ -74,10 +74,10 @@ $('b2').onclick=()=>loop('إنشاء',async x=>{
  if(good.length===imgs.length){count('يدوي');log('يدوي (الصورة المعيبة لم تعد موجودة أو تغيّرت): '+x.id+' '+x.n,'warn',admin(x.id));return}
  if(!good.length||bad.has(file(good[0].url))||!imgs.some(m=>m.main&&!bad.has(file(m.url)))){count('يدوي');log('يدوي (لا صورة رئيسية سليمة): '+x.id+' '+x.n,'warn',admin(x.id));return}
  if(c&&c.creating&&!c.id){count('يدوي');log('محاولة إنشاء سابقة غير مؤكدة، ابحث في سلة عن نسخة مكررة ثم أنشئ يدوياً: '+x.id+' '+x.n,'warn',admin(x.id));return}
- const price=(d.regular_price&&d.regular_price.amount)||d.price.amount;
+ if(d.sale_price&&d.sale_price.amount>0){count('يدوي');log('يدوي (عليه سعر مخفّض): '+x.id+' '+x.n,'warn',admin(x.id));return}
+ const price=(d.pre_tax_price&&d.pre_tax_price.amount)||d.price.amount;
  if(!c||!c.id){
   const f={description:d.description,quantity:d.quantity,status:'hidden',weight:d.weight,weight_type:d.weight_type,require_shipping:d.require_shipping};
-  if(d.sale_price&&d.sale_price.amount>0)f.sale_price=d.sale_price.amount;
   if(d.brand&&d.brand.id)f.brand_id=d.brand.id;
   if((d.categories||[]).length)f.categories=d.categories.map(k=>k.id);
   if(d.metadata&&d.metadata.title)f.metadata_title=d.metadata.title;
