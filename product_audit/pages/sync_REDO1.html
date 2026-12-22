@@ -93,7 +93,9 @@ async function make(x){
  const gross=p=>(p.taxed_price||p.price).amount;
  if(Math.abs(gross(n)-gross(d))>0.05){log('السعر لا يطابق، راجعه: '+c.id+' الأصلي '+gross(d)+' الجديد '+gross(n),'bad',admin(c.id));throw new Error('اختلاف السعر')}
  for(let j=c.imgs;j<good.length;j++){const m=good[j];const a={product:c.id,image_url:m.url,main:j===0,sort:j};if(m.alt)a.alt=m.alt.slice(0,62);
-  await call('product_image_add',a);c.imgs=j+1;await put('copy/'+x.id,c);await sleep(300)}
+  try{await call('product_image_add',a)}catch(e){if(!/invalid_fields/i.test(String(e.message||e)))throw e;
+   await call('product_image_add',{product:c.id,image_url:m.url,main:j===0})}
+  c.imgs=j+1;await put('copy/'+x.id,c);await sleep(300)}
  c.done=true;await put('copy/'+x.id,c);count('أُنشئ');log('✓ '+x.id+' ← '+c.id+' ('+good.length+' صورة)','ok',admin(c.id))}
 $('b2').onclick=()=>loop('إنشاء',make);
 $('b5').onclick=()=>loop('إنشاء وإظهار',async x=>{await make(x);const c=await get('copy/'+x.id),bk=await get('bk/'+x.id);
