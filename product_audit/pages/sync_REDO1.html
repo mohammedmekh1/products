@@ -60,7 +60,7 @@ async function loop(label,fn){if(busy)return;busy=true;stop=false;C={};$('chips'
  busy=false;document.querySelectorAll('button').forEach(b=>b.disabled=b.id==='stop')}
 $('b1').onclick=()=>loop('حفظ وإخفاء',async x=>{
  let bk=await get('bk/'+x.id);
- if(!bk){const d=await product(x.id);delete d.services_blocks;let variants=null;if((d.options||[]).length||(d.skus||[]).length)variants=await call('products_variants_list',{product:x.id});
+ if(!bk){let d;try{d=await product(x.id)}catch(e){if(/no longer exists|غير متوفر/i.test(String(e.message||e))){count('محذوف بلا نسخة');log('حُذف قبل الحفظ، استعده من محذوفات سلة ثم أعد المحاولة: '+x.id+' '+x.n,'bad');return}throw e}delete d.services_blocks;let variants=null;if((d.options||[]).length||(d.skus||[]).length)variants=await call('products_variants_list',{product:x.id});
   bk={d,variants,was:d.status,t:Date.now()};await put('bk/'+x.id,bk);count('حُفظ')}
  const d=await product(x.id);if(d.status==='hidden'){count('مخفي');return}
  await update(x.id,{status:'hidden'});count('أُخفي');await sleep(200)});
@@ -88,18 +88,16 @@ $('b2').onclick=()=>loop('إنشاء',async x=>{
   const id=r&&r.data&&r.data.id;if(!id)throw new Error('لم يرجع رقم المنتج الجديد');
   c={creating:true,id,imgs:0};await put('copy/'+x.id,c)}
  let n=await product(c.id);
- const want=d.price.amount;
- if(Math.abs(n.price.amount-want)>0.05){
-  const alt=d.pre_tax_price&&d.pre_tax_price.amount;
-  if(alt&&!(d.sale_price&&d.sale_price.amount>0))await update(c.id,{price:alt});
-  n=await product(c.id);if(Math.abs(n.price.amount-want)>0.05){log('السعر لا يطابق، راجعه: '+c.id+' الأصلي '+want+' الجديد '+n.price.amount,'bad',admin(c.id));throw new Error('اختلاف السعر')}}
+ if(n.status!=='hidden'){await update(c.id,{status:'hidden'});n=await product(c.id)}
+ const gross=p=>(p.taxed_price||p.price).amount;
+ if(Math.abs(gross(n)-gross(d))>0.05){log('السعر لا يطابق، راجعه: '+c.id+' الأصلي '+gross(d)+' الجديد '+gross(n),'bad',admin(c.id));throw new Error('اختلاف السعر')}
  for(let j=c.imgs;j<good.length;j++){const m=good[j];const a={product:c.id,image_url:m.url,main:j===0,sort:j};if(m.alt)a.alt=m.alt.slice(0,62);
   await call('product_image_add',a);c.imgs=j+1;await put('copy/'+x.id,c);await sleep(300)}
  c.done=true;await put('copy/'+x.id,c);count('أُنشئ');log('✓ '+x.id+' ← '+c.id+' ('+good.length+' صورة)','ok',admin(c.id))});
 $('ls').onclick=()=>loop('القائمة',async x=>{const bk=await get('bk/'+x.id);const c=await get('copy/'+x.id);if(!bk){count('لم يُحفظ بعد');return}if(c&&c.done)return;count('محفوظ');log('للحذف: '+x.id+' '+x.n,'warn',admin(x.id))});
 $('b4').onclick=()=>loop('إظهار',async x=>{
  const c=await get('copy/'+x.id);if(!c||!c.done||c.shown)return;
- let gone=false;try{await product(x.id)}catch(e){if(/not.?found|404|does not exist|غير موجود|لا يوجد/i.test(String(e.message||e)))gone=true;else throw e}
+ let gone=false;try{await product(x.id)}catch(e){if(/not.?found|404|does not exist|no longer exists|غير موجود|غير متوفر|لا يوجد/i.test(String(e.message||e)))gone=true;else throw e}
  if(!gone){count('القديم لم يُحذف');return}
  const bk=await get('bk/'+x.id),d=bk.d;
  for(const k of ['sku','gtin','mpn'])if(d[k]){try{await update(c.id,{[k]:d[k]})}catch(e){log('تعذر نقل '+k+' إلى '+c.id+': '+String(e.message||e).slice(0,120),'bad',admin(c.id));throw e}}
