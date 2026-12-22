@@ -51,7 +51,7 @@ async function loop(label,fn){if(busy)return;busy=true;stop=false;C={};$('chips'
  try{db=await claude.use('db');mcp=await claude.use('mcp')}catch(e){}
  if(!db||!mcp)log('افتح الصفحة من claude.ai وأنت مسجّل الدخول.','bad');
  else for(;k<items.length&&!stop;k++){const x=items[k];
-  try{await fn(x);fails=0}
+  try{for(let t=0;;t++){try{await fn(x);break}catch(e){if(t>=2||!transient(e))throw e;await sleep(6000*(t+1))}}fails=0}
   catch(e){count('أخطاء');try{await db.doc('err/'+x.id).set({m:String((e&&e.message)||e).slice(0,600),code:(e&&e.code)||null,t:Date.now()})}catch(_){}log('✗ '+x.id+' — '+String((e&&e.message)||e).slice(0,200),'bad',admin(x.id));
    if(denied(e)){log('يلزم منح الإذن لموصل سلة.','warn');break}
    if(++fails>=8){log('توقف بعد أخطاء متتالية.','warn');break}}
@@ -67,6 +67,9 @@ $('b1').onclick=()=>loop('إخفاء',async x=>{const bk=await get('bk/'+x.id);i
 async function sameSku(sku,oldId){if(!sku)return null;const r=await call('products_list',{keyword:sku});const l=((r&&r.data)||[]).filter(p=>p.sku===sku&&p.id!==oldId);return l.length?l[0].id:null}
 async function moveCodes(c,d){for(const k of ['sku','gtin','mpn'])if(d[k]){const n=await product(c.id);if(n[k]===d[k])continue;
   try{await update(c.id,{[k]:d[k]})}catch(e){throw new Error('تعذر نقل '+k+' إلى '+c.id+': '+String(e.message||e).slice(0,200))}}}
+// Salla rejects main+sort:0 with invalid_fields: the main image is sent without sort
+async function addImage(id,url,j){const a=j===0?{product:id,image_url:url,main:true}:{product:id,image_url:url,sort:j};
+ try{await call('product_image_add',a)}catch(e){if(!/invalid_fields/i.test(String(e.message||e)))throw e;delete a.sort;await call('product_image_add',a)}}
 $('b2').onclick=()=>loop('إنشاء',async x=>{
  const bk=await get('bk/'+x.id);if(!bk){count('بلا نسخة محفوظة');return}
  let c=await get('copy/'+x.id);if(c&&c.done&&c.skud){count('منشأ سابقاً');return}
@@ -97,7 +100,7 @@ $('b2').onclick=()=>loop('إنشاء',async x=>{
  const gross=p=>(p.taxed_price||p.price).amount;
  if(Math.abs(gross(n)-gross(d))>0.05)throw new Error('اختلاف السعر في '+c.id+': '+gross(d)+' مقابل '+gross(n));
  if(!c.done){
-  for(let j=(n.images||[]).length;j<good.length;j++){await call('product_image_add',{product:c.id,image_url:good[j].url,main:j===0,sort:j});await sleep(300)}
+  for(let j=(n.images||[]).length;j<good.length;j++){await addImage(c.id,good[j].url,j);await sleep(300)}
   n=await product(c.id);if(!(n.images||[]).length)throw new Error('المنتج '+c.id+' بلا صور');
   c.imgs=n.images.length;c.done=true;await put('copy/'+x.id,c)}
  await moveCodes(c,d);
