@@ -1,0 +1,63 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تصحيح تصنيف الشحن المجاني</title>
+<style>
+:root{--bg:#f2f5f6;--card:#fff;--fg:#17242a;--muted:#587078;--accent:#0b6e7a;--on:#fff;--line:#d9e2e5;--ok:#1b7f4a;--bad:#b3261e;--chip:#e7eff1}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1a1e;--card:#172429;--fg:#e4eef1;--muted:#93aab1;--accent:#4cc3d1;--on:#06262b;--line:#27393f;--ok:#62d492;--bad:#ff8f86;--chip:#1f3238;color-scheme:dark}}
+body{background:var(--bg);color:var(--fg);font-family:Tahoma,system-ui,sans-serif;padding:28px 16px}
+main{max-width:760px;margin:0 auto;display:grid;gap:14px}.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;display:grid;gap:12px;min-width:0}
+h1{font-size:20px;margin:0}p{margin:0;color:var(--muted);line-height:1.8}.row{display:flex;gap:10px;flex-wrap:wrap}
+button{font:inherit;font-size:15px;background:var(--accent);color:var(--on);border:0;border-radius:8px;padding:10px 16px;cursor:pointer}button:disabled{opacity:.5}button.sec{background:transparent;color:var(--fg);border:1px solid var(--line)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{background:var(--chip);border-radius:999px;padding:4px 12px;font-size:13px}
+#log{max-height:460px;overflow:auto;font-size:13px;line-height:1.7;display:grid;gap:2px}.ok{color:var(--ok)}.bad{color:var(--bad)}
+</style></head><body><main>
+<div class="card"><h1>تصنيف «شحن مجاني»: لما فوق 299 ريالاً فقط</h1>
+<p>يمر على كل المنتجات. يزيل التصنيف مما سعره 299 فأقل (شامل الضريبة)، ويضيفه لما فوق 299. لا يغيّر سعراً ولا حالة.</p>
+<p>ابدأ بـ«احسب فقط» لترى العدد، ثم «طبّق». أبقِ الصفحة مفتوحة، وإن توقفت اضغط «طبّق» من جديد.</p>
+<div class="row"><button id="dry" type="button">احسب فقط</button><button id="go" type="button">طبّق</button><button id="undo" class="sec" type="button">تراجع</button><button id="stop" class="sec" type="button" disabled>إيقاف</button></div>
+<div id="st" style="color:var(--muted)">جاهز.</div><div class="chips" id="chips"></div></div>
+<div class="card"><div id="log"></div></div></main>
+<script>
+const SV='sallaclaude',FREE=2097581875,LIMIT=299;
+const $=id=>document.getElementById(id);
+let stop=false,busy=false,db=null,mcp=null,C={};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+function log(t,c){const d=document.createElement('div');d.textContent=t;if(c)d.className=c;$('log').prepend(d)}
+function count(k){C[k]=(C[k]||0)+1;$('chips').replaceChildren(...Object.entries(C).map(([k,v])=>{const s=document.createElement('span');s.className='chip';s.textContent=k+' '+v;return s}))}
+const transient=e=>/server error|trouble|upstream|timeout|temporar|unavailable|rate|429|502|503|504|request failed|network|fetch|reset/i.test(String((e&&e.message)||e));
+const denied=e=>e&&['not_granted','needs_reauth','server_not_connected','consent_required','capability_disabled','approval_denied'].includes(e.code);
+async function call(tool,input){for(let i=0;;i++){try{const r=await mcp.callTool(SV,tool,input,{cache:false});let p=r.payload??r.structuredContent;if(p===undefined){const t=(r.content||[]).find(b=>b.type==='text');if(t){try{p=JSON.parse(t.text)}catch{p=t.text}}}
+ if(r.isError||(typeof p==='string'&&/^Error/i.test(p)))throw new Error(typeof p==='string'?p:JSON.stringify(p).slice(0,300));return p}
+ catch(e){if(tool==='products_update_apply'||i>=4||!transient(e))throw e;await sleep(e.retryAfterMs||3000*(i+1))}}}
+function find(o,k){if(!o||typeof o!=='object')return;if(k in o)return o[k];for(const v of Object.values(o)){const r=find(v,k);if(r!==undefined)return r}}
+async function setCats(id,cats){const pr=await call('products_update_propose',{product:id,update:['categories'],categories:cats});const t=find(pr,'confirm_token');if(!t)throw new Error('لا رمز تأكيد');await call('products_update_apply',{product_id:id,confirm_token:t})}
+// true: should be in the category, false: should not, null: the sale price makes it unclear
+function wants(p){const full=(p.taxed_price||p.price).amount;const sale=(p.sale_price&&p.sale_price.amount)||0;if(!sale)return full>LIMIT;
+ const a=sale>LIMIT,b=sale*1.15>LIMIT;return a===b?a:null}
+async function one(p,apply){const ids=(p.categories||[]).map(c=>c.id);const has=ids.includes(FREE),w=wants(p);
+ if(w===null){count('يدوي');log('يدوي (سعر مخفّض قرب الحد): '+p.id+' '+p.name);return}
+ if(w===has){count('صحيح');return}
+ if(!apply){count(w?'سيُضاف':'سيُزال');return}
+ const next=w?[...ids,FREE]:ids.filter(i=>i!==FREE);
+ if(!next.length){count('يدوي');log('يدوي (ليس له تصنيف آخر): '+p.id+' '+p.name);return}
+ let ref=db.doc('chg/'+p.id),old=await ref.get();if(!old.exists)await ref.set({had:has});
+ await setCats(p.id,next);count(w?'أُضيف':'أُزيل')}
+async function start(fn){if(busy)return;busy=true;stop=false;C={};$('chips').replaceChildren();document.querySelectorAll('button').forEach(b=>b.disabled=b.id!=='stop');
+ try{db=await claude.use('db');mcp=await claude.use('mcp');if(!db||!mcp)throw new Error('افتح الصفحة من claude.ai وأنت مسجّل الدخول');await fn()}
+ catch(e){log(String((e&&e.message)||e),'bad');$('st').textContent='توقف بسبب خطأ.'}
+ busy=false;document.querySelectorAll('button').forEach(b=>b.disabled=b.id==='stop')}
+async function walk(apply){let pages=1,done=0,fails=0;
+ for(let page=1;page<=pages&&!stop;page++){const r=await call('products_list',{page,per_page:50});pages=(r.pagination&&r.pagination.totalPages)||1;
+  for(const p of r.data||[]){if(stop)break;
+   try{await one(p,apply);fails=0}catch(e){count('أخطاء');log('✗ '+p.id+' — '+String(e.message||e).slice(0,200),'bad');try{await db.doc('err/'+p.id).set({m:String(e.message||e).slice(0,500),t:Date.now()})}catch(_){}
+    if(denied(e)){log('يلزم منح الإذن لموصل سلة.','bad');stop=true}else if(++fails>=8){log('توقف بعد أخطاء متتالية.','bad');stop=true}}
+   $('st').textContent='صفحة '+page+' / '+pages+' — منتج '+(++done)}}
+ $('st').textContent=(stop?'توقف. ':'انتهى. ')+'فُحص '+done;
+ try{await db.doc('run/last').set({apply,done,stopped:stop,counts:C,t:Date.now()})}catch(_){}}
+$('dry').onclick=()=>start(()=>walk(false));
+$('go').onclick=()=>start(()=>walk(true));
+$('undo').onclick=()=>start(async()=>{let q=await db.collection('chg').get();const docs=q.docs||[];let n=0;
+ for(const s of docs){if(stop)break;const id=+s.id,had=s.data().had;const r=await call('products_get',{product:id});const ids=(r.data.categories||[]).map(c=>c.id);
+  if(ids.includes(FREE)!==had){await setCats(id,had?[...ids,FREE]:ids.filter(i=>i!==FREE));count('أُعيد')}
+  $('st').textContent='تراجع '+(++n)+' / '+docs.length}});
+$('stop').onclick=()=>{stop=true};
+</script></body></html>
