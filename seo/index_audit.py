@@ -17,8 +17,12 @@ def classify(url):
         return "تصنيف مخفي", "احذفه من الفهرس: أداة الإزالة، وأبلغ دعم سلة أنه ما زال في خريطة الموقع"
     if path == "/en" or path.startswith("/en/"):
         return "نسخة إنجليزية", "إن لم تكن هناك ترجمة: عطّل اللغة الإنجليزية من إعدادات سلة"
+    if re.search(r"/brand-\d+|/brands(?:/|$)", path):
+        return "ماركة", "صفحة ماركة: أضف لها وصفاً، وإلا فلا إجراء"
     if "?" in path:
         return "رابط بمعاملات", "طبيعي إن كان canonical يشير للصفحة الأصلية، لا إجراء"
+    if re.search(r"\s", url.strip()):
+        return "رابط منتج فيه مسافات", "تحقق أن canonical يشير لرابط بشرطات؛ إن كان كذلك فأبلغ دعم سلة أن hreflang يشير للرابط ذي المسافات"
     if re.search(r"/p\d+(?:$|[/#])", path):
         return "منتج", "تحقق أنه منشور ومتوفر، وحسّن وصفه، ثم اطلب فهرسته"
     if cat:
@@ -40,6 +44,15 @@ def texts(path):
             yield os.path.basename(path), f.read()
 
 
+def issue(path):
+    """اسم المشكلة من «البيانات الوصفية» داخل تصدير Search Console."""
+    if path.lower().endswith(".zip"):
+        for _, text in texts(path):
+            for row in csv.reader(io.StringIO(text)):
+                if len(row) > 1 and row[0] in ("المشكلة", "Issue"):
+                    return row[1]
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("files", nargs="+")
@@ -49,10 +62,13 @@ def main():
     rows = {}
     for p in a.files:
         for name, text in texts(p):
-            reason = a.reason or os.path.splitext(os.path.basename(p))[0]
+            reason = a.reason or issue(p) or os.path.splitext(os.path.basename(p))[0]
             for line in csv.reader(io.StringIO(text)):
                 for cell in line:
-                    for url in URL_RE.findall(cell):
+                    cell = cell.strip()
+                    # خلية الرابط تؤخذ كاملة: بعض الروابط فيها مسافات وأسطر
+                    urls = [cell] if URL_RE.match(cell) else URL_RE.findall(cell)
+                    for url in urls:
                         rows[(reason, url)] = classify(url)
     if not rows:
         sys.exit("لا توجد روابط montnero.com في الملفات. صدّر جدول سبب محدد من تقرير «الصفحات».")
