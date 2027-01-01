@@ -12,7 +12,7 @@ button{font:inherit;font-size:15px;background:var(--accent);color:var(--on);bord
 #log{max-height:200px;overflow:auto;font-size:13px;line-height:1.7;display:grid;gap:2px}.ok{color:var(--ok)}.bad{color:var(--bad)}
 </style></head><body><main>
 <div class="card"><h1>أوصاف 250 عطراً: راجع ثم طبّق</h1>
-<p>يحدّث الوصف وعنوان ووصف محركات البحث فقط. لا يغيّر اسماً ولا سعراً ولا حالة. يحفظ الوصف السابق للتراجع، ويتخطى أي منتج تغيّر وصفه منذ النسخة المحفوظة.</p>
+<p>يحدّث الوصف وعنوان ووصف محركات البحث، وينقل العطر إلى قسم الرجالي أو النسائي أو للجنسين إن ثبت أن قسمه خاطئ. لا يغيّر اسماً ولا سعراً ولا حالة. يحفظ الوصف السابق للتراجع، ويتخطى أي منتج تغيّر وصفه منذ النسخة المحفوظة.</p>
 <p>المنتجات التي عليها تحذير أحمر غير محددة: تأكد من العبوة قبل تحديدها. افتح «عرض الوصف» لمراجعة عينة.</p>
 <div class="row"><button id="go" type="button">طبّق المحدد</button><button id="undo" class="sec" type="button">تراجع</button><button id="stop" class="sec" type="button" disabled>إيقاف</button></div>
 <div id="st" style="color:var(--muted)">جاهز.</div><div class="chips" id="chips"></div><div id="log"></div></div>
@@ -34,11 +34,16 @@ function find(o,k){if(!o||typeof o!=='object')return;if(k in o)return o[k];for(c
 const ta=document.createElement('textarea');
 const txt=h=>{ta.innerHTML=String(h||'').replace(/<[^>]+>/g,' ');return ta.value.replace(/\s+/g,' ').trim()};
 async function write(id,f){const clear=Object.keys(f).filter(k=>!f[k]);const set=Object.fromEntries(Object.entries(f).filter(([k,v])=>v));const pr=await call('products_update_propose',{product:id,update:Object.keys(set),...set,...(clear.length?{clear}:{})});const t=find(pr,'confirm_token');if(!t)throw new Error('لا رمز تأكيد');await call('products_update_apply',{product_id:id,confirm_token:t})}
+const GC={men:659924954,women:1899153115,unisex:1126163748};
+// move only when the store files it under a different gender than the verified one
+function newCats(p,g){const ids=(p.categories||[]).map(c=>c.id),has=Object.values(GC).filter(i=>ids.includes(i));if(!g||!has.length||(has.length===1&&has[0]===GC[g]))return null;return [...ids.filter(i=>!Object.values(GC).includes(i)),GC[g]]}
 async function one(x){const p=(await call('products_get',{product:x.id})).data;const cur=txt(p.description);
- if(cur===txt(x.description)){count('مطبّق سابقاً');return}
- if(cur!==x.old){count('تغيّر، تُخطّي');log('تغيّر وصفه منذ النسخة المحفوظة: '+x.id+' '+x.name);return}
- const m=p.metadata||{};const ref=db.doc('bk/'+x.id);if(!(await ref.get()).exists)await ref.set({description:p.description||'',metadata_title:m.title||'',metadata_description:m.description||''});
- await write(x.id,{description:x.description,metadata_title:x.metadata_title,metadata_description:x.metadata_description});count('طُبّق')}
+ const cats=newCats(p,x.gender);const done=cur===txt(x.description);
+ if(done&&!cats){count('مطبّق سابقاً');return}
+ if(!done&&cur!==x.old){count('تغيّر، تُخطّي');log('تغيّر وصفه منذ النسخة المحفوظة: '+x.id+' '+x.name);return}
+ const m=p.metadata||{};const ref=db.doc('bk/'+x.id);if(!(await ref.get()).exists)await ref.set({description:p.description||'',metadata_title:m.title||'',metadata_description:m.description||'',...(cats?{categories:p.categories.map(c=>c.id)}:{})});
+ else if(cats){const o=(await ref.get()).data();if(!o.categories)await ref.set({...o,categories:p.categories.map(c=>c.id)})}
+ await write(x.id,{...(done?{}:{description:x.description,metadata_title:x.metadata_title,metadata_description:x.metadata_description}),...(cats?{categories:cats}:{})});count('طُبّق');if(cats)count('نُقل قسمه')}
 for(const x of DATA){const d=document.createElement('div');d.className='item';const l=document.createElement('label');const c=document.createElement('input');c.type='checkbox';c.checked=!x.hold;c.dataset.id=x.id;const n=document.createElement('span');n.textContent=x.name;const a=document.createElement('a');a.href='https://s.salla.sa/products/'+x.id;a.target='_blank';a.textContent='فتح';l.append(c,n,a);d.append(l);
  if(x.hold){const w=document.createElement('div');w.className='warn';w.textContent='تحقق: '+x.hold;d.append(w)}
  const det=document.createElement('details');const s=document.createElement('summary');s.textContent='عرض الوصف';det.append(s);
